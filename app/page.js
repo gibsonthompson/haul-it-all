@@ -294,11 +294,12 @@ function DemolitionSection() {
     <section id="demolition" className="scroll-mt-20 border-y-[3px] border-ink bg-ink text-bone">
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
         <p className="eyebrow text-green">Demolition</p>
-        <h2 className="mt-3 max-w-2xl font-display text-5xl sm:text-6xl">DON'T JUST CLEAR IT. TEAR IT DOWN.</h2>
+        <h2 className="mt-3 max-w-2xl font-display text-5xl sm:text-6xl">SOME CLUTTER IS NAILED DOWN.</h2>
         <p className="mt-4 max-w-xl text-base leading-relaxed text-bone/75">
-          Some things have to come down before the space works again. Interior
-          gut-outs, sheds, decks, fences, concrete, and more. We handle the
-          teardown and haul every scrap away, leaving a clean, swept site behind.
+          The rotting deck, the leaning shed, the fence nobody has touched in
+          years, the wall standing between you and the room you want. We remove
+          it and haul every piece off, so the space is finally clear and ready
+          to use.
         </p>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {demolitionServices.map((d) => (
