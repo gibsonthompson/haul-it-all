@@ -294,7 +294,7 @@ function DemolitionSection() {
     <section id="demolition" className="scroll-mt-20 border-y-[3px] border-ink bg-ink text-bone">
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
         <p className="eyebrow text-green">Demolition</p>
-        <h2 className="mt-3 max-w-2xl font-display text-5xl sm:text-6xl">SOME CLUTTER IS NAILED DOWN.</h2>
+        <h2 className="mt-3 max-w-2xl font-display text-5xl sm:text-6xl">THE SHED, THE DECK, THE FENCE. GONE.</h2>
         <p className="mt-4 max-w-xl text-base leading-relaxed text-bone/75">
           The rotting deck, the leaning shed, the fence nobody has touched in
           years, the wall standing between you and the room you want. We remove
