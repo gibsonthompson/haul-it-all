@@ -10,16 +10,28 @@ const body = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken", dis
 export const metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name}: Junk Removal & Dumpster Rental in ${site.regionLabel}`,
+    default: `${site.name}: Junk Removal, Dumpster Rental & Demolition in Metro Atlanta`,
     template: `%s · ${site.name}`,
   },
   description:
-    "Same-week junk removal and driveway-friendly dumpster rentals across Gainesville, Flowery Branch, Oakwood, and North Georgia. Upfront flat pricing, on-time crews, donation-first disposal.",
+    "Same-week junk removal, 16 ft driveway dumpster rental, and demolition across metro Atlanta and North Georgia. Upfront flat pricing, on-time crews, and donation-first disposal.",
+  applicationName: site.name,
   alternates: { canonical: "/" },
   openGraph: {
-    title: `${site.name}: Junk Removal & Dumpster Rental`,
-    description: "Upfront pricing, on-time crews, and we keep what we can out of the landfill. Serving Gainesville and North Georgia.",
-    url: site.url, siteName: site.name, type: "website", images: ["/og.jpg"],
+    title: `${site.name}: Junk Removal, Dumpster Rental & Demolition`,
+    description:
+      "Upfront flat pricing, on-time crews, and we keep what we can out of the landfill. Serving metro Atlanta and North Georgia.",
+    url: site.url,
+    siteName: site.name,
+    locale: "en_US",
+    type: "website",
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: `${site.name}: Junk Gone. Space Back.` }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${site.name}: Junk Removal, Dumpster Rental & Demolition`,
+    description: "Same-week junk removal, dumpster rental, and demolition across metro Atlanta and North Georgia.",
+    images: ["/og.jpg"],
   },
 };
 

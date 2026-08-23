@@ -8,12 +8,12 @@ import { JsonLd } from "@/lib/schema";
 import { site, demolitionServices } from "@/lib/site";
 
 export const metadata = {
-  title: "Demolition Services in Metro Atlanta | Haul It All",
+  title: "Demolition Services in Metro Atlanta",
   description:
     "Interior demolition, shed and deck teardown, fence and concrete removal, and more across metro Atlanta and North Georgia. We tear it down and haul every scrap away. Free, flat-rate quotes.",
   alternates: { canonical: `${site.url}/demolition` },
   openGraph: {
-    title: "Demolition Services in Metro Atlanta | Haul It All",
+    title: "Demolition Services in Metro Atlanta",
     description:
       "Interior gut-outs, sheds, decks, fences, concrete, and more. Teardown plus full debris haul-away, one crew, one flat price.",
     url: `${site.url}/demolition`,
