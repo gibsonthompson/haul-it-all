@@ -5,7 +5,8 @@ import SiteFooter from "@/components/SiteFooter";
 import QuoteForm from "@/components/QuoteForm";
 import Icon from "@/components/Icon";
 import { Bear } from "@/components/Brand";
-import { JsonLd } from "@/lib/schema";
+import { JsonLd, ORG_ID, servedAreas } from "@/lib/schema";
+import CityLinks from "@/components/CityLinks";
 import { site } from "@/lib/site";
 import { dumpsterServiceSlugs, getDumpsterService } from "@/lib/dumpsterServicesData";
 
@@ -13,8 +14,9 @@ export function generateStaticParams() {
   return dumpsterServiceSlugs.map((slug) => ({ slug }));
 }
 
-export function generateMetadata({ params }) {
-  const svc = getDumpsterService(params.slug);
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const svc = getDumpsterService(slug);
   if (!svc) return {};
   return {
     title: svc.metaTitle,
@@ -30,8 +32,9 @@ export function generateMetadata({ params }) {
   };
 }
 
-export default function DumpsterServicePage({ params }) {
-  const svc = getDumpsterService(params.slug);
+export default async function DumpsterServicePage({ params }) {
+  const { slug } = await params;
+  const svc = getDumpsterService(slug);
   if (!svc) notFound();
 
   const url = `${site.url}/dumpster-rental/${svc.slug}`;
@@ -44,8 +47,8 @@ export default function DumpsterServicePage({ params }) {
         name: svc.name,
         serviceType: svc.name,
         description: svc.metaDescription,
-        provider: { "@type": "LocalBusiness", name: site.name, telephone: site.phone, url: site.url },
-        areaServed: { "@type": "GeoCircle", geoMidpoint: { "@type": "GeoCoordinates", latitude: site.geo?.lat, longitude: site.geo?.lng }, geoRadius: site.geo?.radiusMeters },
+        provider: { "@id": ORG_ID },
+        areaServed: servedAreas(),
         url,
       },
       {
@@ -145,7 +148,7 @@ export default function DumpsterServicePage({ params }) {
         <section className="border-b-[3px] border-ink bg-ink text-bone">
           <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
             <p className="eyebrow text-green">Simple as it should be</p>
-            <h2 className="mt-3 font-display text-5xl sm:text-6xl">HOW IT WORKS.</h2>
+            <h2 className="mt-3 font-display text-5xl sm:text-6xl">How It Works.</h2>
             <ol className="mt-12 grid gap-8 md:grid-cols-3">
               {svc.how.map((s) => (
                 <li key={s.n}>
@@ -162,7 +165,7 @@ export default function DumpsterServicePage({ params }) {
         <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
           <div className="frame bg-bone p-8 sm:p-10">
             <p className="eyebrow text-green-deep">No games, no surprise fees</p>
-            <h2 className="mt-3 font-display text-4xl text-ink sm:text-5xl">FLAT RATE. TONNAGE UP FRONT.</h2>
+            <h2 className="mt-3 font-display text-4xl text-ink sm:text-5xl">Flat Rate. Tonnage Up Front.</h2>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-soft">
               The national outfits are famous for a low sticker price and a stack of fees on the invoice. We do it the other way. One flat rate, your tonnage allowance included and any per-ton overage stated before you book, and a text when your dumpster is on the way so you are never left guessing.
             </p>
@@ -181,6 +184,16 @@ export default function DumpsterServicePage({ params }) {
           </div>
         </section>
 
+        {/* Towns */}
+        <section className="border-t-[3px] border-ink bg-ink text-bone">
+          <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+            <p className="eyebrow text-green">Near you</p>
+            <h2 className="mt-3 font-display text-4xl sm:text-5xl">{svc.name} Near You</h2>
+            <p className="mt-3 max-w-2xl text-base text-bone/75">Available in 25 towns across the north Atlanta suburbs and North Georgia, with same-week scheduling.</p>
+            <div className="mt-8"><CityLinks label={svc.name} dark /></div>
+          </div>
+        </section>
+
         {/* Quote band */}
         <QuoteBand />
 
@@ -189,7 +202,7 @@ export default function DumpsterServicePage({ params }) {
           <div className="mx-auto max-w-3xl px-4 py-20 sm:px-6">
             <div className="text-center">
               <p className="eyebrow text-green-deep">Questions</p>
-              <h2 className="mt-3 font-display text-5xl text-ink sm:text-6xl">GOOD TO KNOW.</h2>
+              <h2 className="mt-3 font-display text-5xl text-ink sm:text-6xl">Good To Know.</h2>
             </div>
             <div className="mt-10 space-y-4">
               {svc.faqs.map((f) => (
@@ -235,12 +248,12 @@ function QuoteBand() {
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
           <p className="eyebrow text-ink/70">Free, no obligation</p>
-          <h2 className="mt-3 font-display text-5xl text-ink sm:text-6xl">RESERVE YOUR DUMPSTER.</h2>
+          <h2 className="mt-3 font-display text-5xl text-ink sm:text-6xl">Reserve Your Dumpster.</h2>
           <p className="mt-4 max-w-md text-base leading-relaxed text-ink/80">
             Tell us your project and dates. We confirm the right size and a flat, all-in price with tonnage included, no surprises on the invoice.
           </p>
         </div>
-        <QuoteForm />
+        <QuoteForm defaultService="Dumpster Rental" />
       </div>
     </section>
   );

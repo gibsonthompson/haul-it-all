@@ -3,17 +3,18 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import QuoteForm from "@/components/QuoteForm";
 import Icon from "@/components/Icon";
-import { Bear, Stars } from "@/components/Brand";
-import { JsonLd } from "@/lib/schema";
+import { Bear } from "@/components/Brand";
+import { JsonLd, ORG_ID, servedAreas } from "@/lib/schema";
+import CityLinks from "@/components/CityLinks";
 import { site, demolitionServices } from "@/lib/site";
 
 export const metadata = {
-  title: "Demolition Services in Metro Atlanta",
+  title: "Demolition & Haul-Away in North Atlanta, GA",
   description:
-    "Interior demolition, shed and deck teardown, fence and concrete removal, and more across metro Atlanta and North Georgia. We tear it down and haul every scrap away. Free, flat-rate quotes.",
+    "Shed, deck, fence, and small slab demolition plus interior gut-outs across north Atlanta and North Georgia. Demo and haul-away in one visit, flat pricing.",
   alternates: { canonical: `${site.url}/demolition` },
   openGraph: {
-    title: "Demolition Services in Metro Atlanta",
+    title: "Demolition & Haul-Away in North Atlanta & North Georgia",
     description:
       "Interior gut-outs, sheds, decks, fences, concrete, and more. Teardown plus full debris haul-away, one crew, one flat price.",
     url: `${site.url}/demolition`,
@@ -66,14 +67,8 @@ export default function DemolitionPage() {
         name: "Demolition Services",
         description:
           "Residential and light commercial demolition with full debris haul-away across metro Atlanta and North Georgia: interior demolition, shed and garage teardown, deck and porch removal, fence removal, concrete removal, hot tub and pool removal.",
-        provider: {
-          "@type": "LocalBusiness",
-          name: site.name,
-          telephone: site.phone,
-          url: site.url,
-          areaServed: site.regionLabel,
-        },
-        areaServed: site.regionLabel,
+        provider: { "@id": ORG_ID },
+        areaServed: servedAreas(),
         url: `${site.url}/demolition`,
       },
       {
@@ -110,10 +105,11 @@ export default function DemolitionPage() {
                 <span className="text-ink">Demolition</span>
               </nav>
               <span className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-bone px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wide text-ink">
-                Metro Atlanta & North Georgia
+                North Atlanta & North Georgia
               </span>
-              <h1 className="mt-5 font-display text-[3.4rem] text-ink sm:text-7xl lg:text-8xl">
-                TEAR IT DOWN.<br />HAUL IT OFF.
+              <h1 className="mt-5 font-display text-ink">
+                <span className="block text-2xl text-ink/75 sm:text-3xl">Demolition In North Atlanta</span>
+                <span className="mt-2 block text-[3.2rem] leading-[0.92] sm:text-7xl">The Shed, The Deck, The Fence. Gone.</span>
               </h1>
               <p className="mt-5 max-w-lg text-lg font-medium leading-relaxed text-ink/80">
                 Interior gut-outs, sheds, decks, fences, and concrete. One crew
@@ -129,7 +125,7 @@ export default function DemolitionPage() {
                 </a>
               </div>
               <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-bold text-ink">
-                <span className="flex items-center gap-2"><Stars /> Debris haul-away included</span>
+                <span className="flex items-center gap-2"><Icon name="truck" className="h-4 w-4" /> Debris haul-away included</span>
                 <span className="flex items-center gap-2"><Icon name="shield" className="h-4 w-4" /> Licensed & insured</span>
               </div>
             </div>
@@ -143,12 +139,12 @@ export default function DemolitionPage() {
         <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
           <div className="max-w-2xl">
             <p className="eyebrow text-green-deep">What we demolish</p>
-            <h2 className="mt-3 font-display text-5xl text-ink sm:text-6xl">FROM ONE WALL TO THE WHOLE STRUCTURE.</h2>
+            <h2 className="mt-3 font-display text-5xl text-ink sm:text-6xl">From One Wall To The Whole Structure.</h2>
             <p className="mt-4 text-base leading-relaxed text-ink-soft">Residential and light commercial teardown, done cleanly and hauled off in the same visit.</p>
           </div>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {demolitionServices.map((d) => (
-              <div key={d.name} className="flex gap-4 rounded-2xl border-2 border-ink bg-bone p-5">
+              <div key={d.name} className="flex gap-4 rounded-2xl border-2 border-ink bg-bone p-5 lg:flex-col lg:gap-3">
                 <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border-2 border-ink bg-green text-ink"><Icon name={d.icon} className="h-6 w-6" /></span>
                 <div>
                   <h3 className="font-display text-lg tracking-tight text-ink">{d.name}</h3>
@@ -163,7 +159,7 @@ export default function DemolitionPage() {
         <section className="border-y-[3px] border-ink bg-ink text-bone">
           <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
             <p className="eyebrow text-green">How it works</p>
-            <h2 className="mt-3 font-display text-5xl sm:text-6xl">CONTROLLED TEARDOWN, CLEAN FINISH.</h2>
+            <h2 className="mt-3 font-display text-5xl sm:text-6xl">Controlled Teardown, Clean Finish.</h2>
             <ol className="mt-12 grid gap-8 md:grid-cols-3">
               {demoSteps.map((s) => (
                 <li key={s.n}>
@@ -181,7 +177,7 @@ export default function DemolitionPage() {
           <div className="grid items-center gap-10 frame bg-white p-8 sm:p-12 md:grid-cols-[1.15fr_0.85fr]">
             <div>
               <p className="eyebrow text-green-deep">Done right, done safe</p>
-              <h2 className="mt-3 font-display text-4xl text-ink sm:text-5xl">PERMITS, UTILITIES, AND OLDER HOMES.</h2>
+              <h2 className="mt-3 font-display text-4xl text-ink sm:text-5xl">Permits, Utilities, And Older Homes.</h2>
               <p className="mt-4 text-base leading-relaxed text-ink-soft">
                 Good demolition is careful demolition. We flag anything that needs
                 a permit or a utility disconnect before we swing a hammer, and on
@@ -201,12 +197,22 @@ export default function DemolitionPage() {
           </div>
         </section>
 
+        {/* Towns */}
+        <section className="border-t-[3px] border-ink bg-ink text-bone">
+          <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+            <p className="eyebrow text-green">Near you</p>
+            <h2 className="mt-3 font-display text-4xl sm:text-5xl">Demolition Near You</h2>
+            <p className="mt-3 max-w-2xl text-base text-bone/75">Shed, deck, and fence removal plus interior demolition in 25 towns across the north Atlanta suburbs and North Georgia.</p>
+            <div className="mt-8"><CityLinks label="Demolition" dark /></div>
+          </div>
+        </section>
+
         {/* FAQ */}
         <section className="border-t-[3px] border-ink bg-bone">
           <div className="mx-auto max-w-3xl px-4 py-20 sm:px-6">
             <div className="text-center">
               <p className="eyebrow text-green-deep">Questions</p>
-              <h2 className="mt-3 font-display text-5xl text-ink sm:text-6xl">DEMOLITION, ANSWERED.</h2>
+              <h2 className="mt-3 font-display text-5xl text-ink sm:text-6xl">Demolition, Answered.</h2>
             </div>
             <div className="mt-10 space-y-4">
               {demoFaqs.map((f) => (
@@ -224,7 +230,7 @@ export default function DemolitionPage() {
           <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[0.9fr_1.1fr]">
             <div>
               <p className="eyebrow text-ink/70">Free, no obligation</p>
-              <h2 className="mt-3 font-display text-5xl text-ink sm:text-6xl">GET YOUR DEMO QUOTE.</h2>
+              <h2 className="mt-3 font-display text-5xl text-ink sm:text-6xl">Get Your Demo Quote.</h2>
               <p className="mt-4 max-w-md text-base leading-relaxed text-ink/80">
                 Tell us what's coming down and send a photo if you have one. We'll
                 come back with a real, flat price for the teardown and the
@@ -236,7 +242,7 @@ export default function DemolitionPage() {
                 </a>
               </div>
             </div>
-            <QuoteForm />
+            <QuoteForm defaultService="Demolition" />
           </div>
         </section>
       </main>

@@ -9,7 +9,7 @@ import { site } from "@/lib/site";
 export const metadata = {
   title: "What Can (and Can't) Go in a Dumpster?",
   description:
-    "What you can and cannot put in a roll-off dumpster in North Georgia. Accepted household and construction debris, plus prohibited and hazardous items.",
+    "What you can and cannot put in a dumpster in north Atlanta and North Georgia. Accepted household and construction debris, plus prohibited and hazardous items.",
   alternates: { canonical: "/what-can-go-in-a-dumpster" },
   openGraph: {
     title: `What Can Go in a Dumpster? · ${site.name}`,
@@ -72,7 +72,7 @@ export default function WhatCanGoInDumpsterPage() {
               <span className="mt-4 inline-flex items-center gap-2 rounded-full border-2 border-ink bg-bone px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wide text-ink">
                 Loading guide
               </span>
-              <h1 className="mt-5 font-display text-[2.7rem] leading-[0.95] text-ink sm:text-6xl lg:text-7xl">WHAT CAN GO IN A DUMPSTER?</h1>
+              <h1 className="mt-5 font-display text-[2.7rem] leading-[0.95] text-ink sm:text-6xl lg:text-7xl">What Can Go In A Dumpster?</h1>
               <p className="mt-5 max-w-2xl text-lg font-medium leading-relaxed text-ink/80">
                 Most everyday junk and debris is fair game. A short list of hazardous items is not. Here is what goes in, what stays out, and what to do with the rest.
               </p>
@@ -84,7 +84,7 @@ export default function WhatCanGoInDumpsterPage() {
         <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <div className="max-w-3xl">
             <p className="eyebrow text-green-deep">Load it up</p>
-            <h2 className="mt-3 font-display text-4xl text-ink sm:text-5xl">WHAT YOU CAN TOSS IN.</h2>
+            <h2 className="mt-3 font-display text-4xl text-ink sm:text-5xl">What You Can Toss In.</h2>
             <p className="mt-4 text-base leading-relaxed text-ink-soft">Most of what a home or job site produces is welcome. Keep heavy debris like concrete in its own smaller box, and you are set.</p>
           </div>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -105,7 +105,7 @@ export default function WhatCanGoInDumpsterPage() {
           <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
             <div className="max-w-3xl">
               <p className="eyebrow text-green">Keep these out</p>
-              <h2 className="mt-3 font-display text-4xl sm:text-5xl">WHAT CAN'T GO IN.</h2>
+              <h2 className="mt-3 font-display text-4xl sm:text-5xl">What Can't Go In.</h2>
               <p className="mt-4 text-base leading-relaxed text-bone/80">
                 These items are prohibited from dumpsters and standard landfills for safety and environmental reasons. Putting them in can mean extra fees or a rejected load, so they need the right disposal path.
               </p>
@@ -130,7 +130,7 @@ export default function WhatCanGoInDumpsterPage() {
           <div className="mx-auto max-w-3xl px-4 py-20 sm:px-6">
             <div className="text-center">
               <p className="eyebrow text-green-deep">Questions</p>
-              <h2 className="mt-3 font-display text-5xl text-ink sm:text-6xl">WHAT'S ALLOWED?</h2>
+              <h2 className="mt-3 font-display text-5xl text-ink sm:text-6xl">What's Allowed?</h2>
             </div>
             <div className="mt-10 space-y-4">
               {FAQS.map((f) => (
@@ -176,12 +176,12 @@ function QuoteBand() {
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
           <p className="eyebrow text-ink/70">Free, no obligation</p>
-          <h2 className="mt-3 font-display text-5xl text-ink sm:text-6xl">NOT SURE? ASK US.</h2>
+          <h2 className="mt-3 font-display text-5xl text-ink sm:text-6xl">Not Sure? Ask Us.</h2>
           <p className="mt-4 max-w-md text-base leading-relaxed text-ink/80">
             Tell us what you are getting rid of and we will confirm what can go in the dumpster, or handle the tricky items with a junk haul instead.
           </p>
         </div>
-        <QuoteForm />
+        <QuoteForm defaultService="Dumpster Rental" />
       </div>
     </section>
   );
