@@ -13,9 +13,9 @@ import CityLinks from "@/components/CityLinks";
 import { site, junkServices, dumpsterUses, steps, trustPoints, demolitionServices } from "@/lib/site";
 
 export const metadata = {
-  title: { absolute: "Junk Removal & Dumpster Rental in North Atlanta, GA | Haul It All" },
+  title: { absolute: "Junk Removal & Dumpster Rental in North Georgia | Haul It All" },
   description:
-    "Same-day junk removal, 16 ft dumpster rental, and demolition in Alpharetta, Roswell, Marietta, Cumming, Gainesville, and across north Atlanta. Flat pricing.",
+    "Junk removal, 16-foot dumpster trailer rental and light demolition in Gainesville, Lake Lanier and the northern Atlanta suburbs. Request a project quote.",
   alternates: { canonical: "/" },
 };
 
@@ -65,18 +65,13 @@ function Hero() {
           <span className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-bone px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wide text-ink">
             North Atlanta & North Georgia
           </span>
-          <h1 className="mt-5 font-display text-ink">
-            <span className="block text-2xl text-ink/75 sm:text-3xl">Junk Removal &amp; Dumpster Rental In North Atlanta</span>
-            <span className="mt-2 block text-[3.6rem] leading-[0.92] sm:text-7xl lg:text-8xl">Junk Gone.<br />Space Back.</span>
-          </h1>
+          <h1 className="mt-5 font-display text-ink text-5xl leading-tight sm:text-6xl [text-wrap:balance]">Junk Removal &amp; Dumpster Rental In North Georgia</h1>
           <p className="mt-5 max-w-lg text-lg font-medium leading-relaxed text-ink/80">
-            The garage you can't park in. The room that's become a dumping ground.
-            The pile you've stopped noticing but never stop thinking about. One
-            visit and it's gone, so you get the space, and the head space, back.
-          </p>
+                Haul It All provides full-service junk removal, 16-foot dumpster trailer rentals and light demolition in Gainesville, Lake Lanier and the northern Atlanta suburbs. From unwanted furniture to garage cleanouts and renovation debris, choose the service that fits your project.
+              </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link href="#quote" className="rounded-full border-2 border-ink bg-ink px-6 py-3.5 text-base font-extrabold text-green transition-colors hover:bg-bone hover:text-ink">
-              Get my free price
+              Request A Quote
             </Link>
             <a href={site.phoneHref} className="flex items-center gap-2 rounded-full border-2 border-ink bg-bone px-6 py-3.5 text-base font-extrabold text-ink transition-colors hover:bg-ink hover:text-green">
               <Icon name="phone" className="h-4 w-4" /> {site.phone}
@@ -102,7 +97,7 @@ function QuoteBand() {
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
           <p className="eyebrow text-green-deep">Free, no obligation</p>
-          <h2 className="mt-3 font-display text-5xl text-ink sm:text-6xl">Get Your Price In Minutes.</h2>
+          <h2 className="mt-3 font-display text-5xl text-ink sm:text-6xl">Request Your Project Quote</h2>
           <p className="mt-4 max-w-md text-base leading-relaxed text-ink-soft">
             Snap a photo of the mess, tell us where you are, and we'll send back a
             real, flat price. No walkthrough, no sales pitch, no obligation. The
@@ -143,7 +138,7 @@ function TrustStrip() {
 function Services() {
   return (
     <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-      <SectionHead eyebrow="Two ways we help" title="Haul It Away, Or Fill It Yourself." sub="Want it gone today without lifting a finger, or a dumpster in the driveway to work at your own pace? Either way, the clutter is leaving. Tell us the job and we'll point you to whichever one costs you less." />
+      <SectionHead eyebrow="Two ways we help" title="Junk Removal Or Dumpster Rental: Which Fits Your Project?" sub="Want it gone today without lifting a finger, or a dumpster in the driveway to work at your own pace? Either way, the clutter is leaving. Tell us the job and we'll point you to whichever one costs you less." />
       <div className="mt-10 grid gap-6 md:grid-cols-2">
         <ServiceCard tone="green" img={{ label: "Crew loading the truck", icon: "truck", src: "/images/junk-removal-loaded-truck.jpg" }} tag="We do the work" title="Junk Removal"
           desc="Point at what's got to go and it's on the truck. Furniture, appliances, the garage you've been avoiding, a whole estate. You don't lift a thing, and you never see it again." chips={junkServices.slice(0, 5).map((s) => s.name)} href="/junk-removal" cta="Explore junk removal" />
@@ -182,7 +177,7 @@ function WhatWeTake() {
     <section className="border-y-[3px] border-ink bg-green">
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
         <p className="eyebrow text-ink/70">What we take</p>
-        <h2 className="mt-3 max-w-2xl font-display text-5xl text-ink sm:text-6xl">If It's In The Way, It's On The Truck.</h2>
+        <h2 className="mt-3 max-w-2xl font-display text-5xl text-ink sm:text-6xl">Furniture Removal, Cleanouts & Debris Hauling</h2>
         <p className="mt-4 max-w-xl text-base leading-relaxed text-ink/80">One item or a whole house. If you're tired of looking at it, walking around it, or storing it, we'll carry it out and haul it off.</p>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {junkServices.map((s) => (
@@ -216,7 +211,7 @@ function HowItWorks() {
     <section id="how" className="scroll-mt-20 border-y-[3px] border-ink bg-ink text-bone">
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
         <p className="eyebrow text-green">How it works</p>
-        <h2 className="mt-3 font-display text-5xl sm:text-6xl">Three Steps. Zero Heavy Lifting.</h2>
+        <h2 className="mt-3 font-display text-5xl sm:text-6xl">How Junk Removal Works</h2>
         <ol className="mt-12 grid gap-8 md:grid-cols-3">
           {steps.map((s) => (
             <li key={s.n}>
@@ -263,7 +258,7 @@ function DumpsterPreview() {
   return (
     <section className="border-y-[3px] border-ink bg-bone">
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-        <SectionHead eyebrow="Dumpster rental" title="One Dumpster. Most Of Your Projects." sub="A 16 ft dumpster in the driveway, dropped when you need it and hauled the day you're done. Flat rate, tonnage included, no surprise fees. Tell us the job and we'll make sure it's the right fit." />
+        <SectionHead eyebrow="Dumpster rental" title="16-Foot Dumpster Trailer Rental" sub="A 16 ft dumpster in the driveway, dropped when you need it and hauled the day you're done. Flat rate, tonnage included, no surprise fees. Tell us the job and we'll make sure it's the right fit." />
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5 sm:[&>*:last-child:nth-child(odd)]:col-span-2 lg:[&>*:last-child:nth-child(odd)]:col-span-1">
           {dumpsterUses.map((u) => (
             <div key={u.name} className="rounded-2xl border-2 border-ink bg-white p-6">
@@ -359,7 +354,7 @@ function AreasSection() {
 function FaqSection() {
   return (
     <section id="faq" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-20 sm:px-6">
-      <SectionHead eyebrow="Questions" title="Good To Know Before You Book." center />
+      <SectionHead eyebrow="Questions" title="Junk Removal & Dumpster Rental FAQs" center />
       <div className="mt-10"><Faq /></div>
     </section>
   );
@@ -374,7 +369,7 @@ function FinalCta() {
           <h2 className="font-display text-5xl text-ink sm:text-6xl">Ready To Get It Gone?</h2>
           <p className="mt-4 max-w-md text-base font-medium text-ink/80">Get a real price in minutes and your space back this week. Same-day and next-day service across metro Atlanta and North Georgia.</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="#quote" className="rounded-full border-2 border-ink bg-ink px-7 py-3.5 text-base font-extrabold text-green transition-colors hover:bg-bone hover:text-ink">Get my free price</Link>
+            <Link href="#quote" className="rounded-full border-2 border-ink bg-ink px-7 py-3.5 text-base font-extrabold text-green transition-colors hover:bg-bone hover:text-ink">Request A Quote</Link>
             <a href={site.phoneHref} className="flex items-center gap-2 rounded-full border-2 border-ink bg-bone px-7 py-3.5 text-base font-extrabold text-ink transition-colors hover:bg-ink hover:text-green">
               <Icon name="phone" className="h-4 w-4" /> {site.phone}
             </a>
