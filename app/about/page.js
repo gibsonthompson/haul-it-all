@@ -3,48 +3,43 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Icon from "@/components/Icon";
 import { Bear } from "@/components/Brand";
-import { JsonLd, breadcrumbSchema } from "@/lib/schema";
-import { site, areas } from "@/lib/site";
+import { JsonLd, ORG_ID, breadcrumbSchema, marketingMetadata } from "@/lib/schema";
+import { canonicalUrl, site, areas } from "@/lib/site";
 
-export const metadata = {
+const path = "/about";
+
+export const metadata = marketingMetadata({
   title: { absolute: "About Haul It All | Operated By ALJ Management LLC" },
-  description: "Haul It All, operated by ALJ Management LLC, provides junk removal, dumpster rental, and demolition across north Atlanta and North Georgia.",
-  alternates: { canonical: "/about" },
-  openGraph: {
-    title: `About ${site.name}`,
-    description: `Junk removal, dumpster rental, and demolition across metro Atlanta and North Georgia. Operated by ${site.legalName}.`,
-    url: `${site.url}/about`,
-    type: "website",
-    images: ["/og.jpg"],
-  },
-};
+  description: "Haul It All, operated by ALJ Management LLC, takes junk removal, dumpster trailer rental and light demolition requests in North Georgia.",
+  path,
+});
 
 const services = [
-  { icon: "truck", title: "Junk Removal", body: "Point at it and it is gone. Furniture, appliances, and full garage, estate, and hoarding cleanouts, with our crew doing all the lifting.", href: "/junk-removal" },
-  { icon: "box", title: "Dumpster Rental", body: "A 16 ft dumpster dropped in your driveway so you can clear a big project on your own schedule. Flat rate, tonnage included.", href: "/dumpster-rental" },
-  { icon: "wrench", title: "Demolition", body: "Sheds, decks, fences, small slabs, and interior gut-outs taken down and hauled off, leaving a clean, swept site.", href: "/demolition" },
+  { icon: "truck", title: "Junk Removal", body: "Request a crew to carry out and haul agreed items, from one bulky piece to a multi-room cleanout.", href: "/junk-removal" },
+  { icon: "box", title: "Dumpster Rental", body: "Ask about delivery and pickup of a 16-foot dump trailer you can load as your project progresses.", href: "/dumpster-rental" },
+  { icon: "wrench", title: "Light Demolition", body: "Request an assessment for a shed, deck or fence. Photos and dimensions help us review the scope.", href: "/demolition" },
 ];
 
 const values = [
-  { icon: "tag", title: "Upfront, Flat Pricing", body: "You know the price before we start, and it does not change once we are loading." },
-  { icon: "clock", title: "On Time, Every Time", body: "Same-week service, often same-day, with a text when we are on the way." },
-  { icon: "shield", title: "Licensed & Insured", body: "Your home and property are protected while we work." },
-  { icon: "recycle", title: "Donation-First", body: "We sort every load and donate or recycle what we can before anything goes to the landfill." },
+  { icon: "tag", title: "Items And Materials", body: "List what needs to go. Flag dense, bulky or unusual items and anything attached to the building." },
+  { icon: "clock", title: "Project Timing", body: "Tell us your preferred dates and when the items, debris or structure will be ready." },
+  { icon: "house", title: "Site Access", body: "Show the carry route or trailer placement, including stairs, gates, parking or tight turns." },
+  { icon: "recycle", title: "Separate Handling", body: "Set aside items that may need a different disposal option and flag them in your request." },
 ];
 
 export default function AboutPage() {
   const aboutSchema = {
     "@context": "https://schema.org",
     "@type": "AboutPage",
-    url: `${site.url}/about`,
+    url: canonicalUrl(path),
     name: `About ${site.name}`,
-    mainEntity: { "@id": `${site.url}/#business` },
+    mainEntity: { "@id": ORG_ID },
   };
 
   return (
     <>
       <JsonLd data={aboutSchema} />
-      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "About", path: "/about" }])} />
+      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "About", path }])} />
       <SiteHeader />
       <main>
         {/* Hero */}
@@ -59,9 +54,8 @@ export default function AboutPage() {
               </span>
               <h1 className="mt-5 font-display text-[3.2rem] leading-[0.95] text-ink sm:text-6xl lg:text-7xl">About Haul It All</h1>
               <p className="mt-5 max-w-lg text-lg font-medium leading-relaxed text-ink/80">
-                We help people get their space back. Junk removal, dumpster rental,
-                and demolition across metro Atlanta and North Georgia, done with
-                honest prices and crews that show up when they say they will.
+                Haul It All takes requests for junk removal, dumpster trailer rental and light demolition
+                around Gainesville, Lake Lanier and the northern Atlanta suburbs.
               </p>
             </div>
             <div className="flex justify-center lg:justify-end">
@@ -78,21 +72,16 @@ export default function AboutPage() {
               <h2 className="mt-3 font-display text-4xl text-ink sm:text-5xl">A Local Crew That Makes It Easy</h2>
               <div className="mt-5 space-y-4 text-base leading-relaxed text-ink-soft">
                 <p>
-                  Clutter has a way of piling up until it takes over a garage, a
-                  basement, or a whole house. Getting rid of it should not mean a
-                  weekend of hauling, a runaround on price, or wondering when the
-                  truck will show. That is the problem we started Haul It All to fix.
+                  Start with what needs to go and how it can be reached. A crew can assess carrying
+                  items out of a room or loading from a curb. If you plan to do the loading, ask about a trailer.
                 </p>
                 <p>
-                  You send a photo or give us a call, we give you a real, flat price,
-                  and our crew handles every bit of the lifting. When we leave, the
-                  space is clear and swept, and anything still usable is on its way
-                  to a local donation center instead of the landfill.
+                  Send photos and your city or ZIP code so we can confirm availability and scope.
+                  Mention any limits on parking, access or work dates before booking.
                 </p>
                 <p>
                   {site.name} is operated by {site.legalName}, and we serve homeowners,
-                  landlords, property managers, and contractors across metro Atlanta
-                  and North Georgia.
+                  landlords, property managers and contractors in North Georgia and the northern Atlanta suburbs.
                 </p>
               </div>
             </div>
@@ -103,9 +92,7 @@ export default function AboutPage() {
                   { k: "Brand", v: site.name },
                   { k: "Operated by", v: site.legalName },
                   { k: "Phone", v: site.phone, href: site.phoneHref },
-                  { k: "Hours", v: "Mon to Sat, 7am to 7pm" },
                   { k: "Service area", v: site.regionLabel },
-                  { k: "Coverage", v: "Licensed & insured" },
                 ].map((r) => (
                   <div key={r.k} className="flex items-baseline justify-between gap-4 py-3">
                     <dt className="text-xs font-bold uppercase tracking-wide text-bone/60">{r.k}</dt>
@@ -142,7 +129,7 @@ export default function AboutPage() {
         {/* How we work */}
         <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
           <p className="eyebrow text-green-deep">How we work</p>
-          <h2 className="mt-3 max-w-2xl font-display text-4xl text-ink sm:text-5xl">What You Can Count On</h2>
+          <h2 className="mt-3 max-w-2xl font-display text-4xl text-ink sm:text-5xl">What To Share Before Booking</h2>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {values.map((v) => (
               <div key={v.title} className="rounded-2xl border-2 border-ink bg-white p-6">
@@ -161,8 +148,7 @@ export default function AboutPage() {
             <h2 className="mt-3 font-display text-4xl sm:text-5xl">North Atlanta & North Georgia</h2>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-bone/75">
               From the north metro suburbs up through Gainesville, Hall County, and
-              the Lake Lanier area. If you are nearby and do not see your town, call
-              us anyway.
+              the Lake Lanier area. Share your ZIP code so we can check your address.
             </p>
             <ul className="mt-8 flex flex-wrap gap-2">
               {areas.map((a) => (
@@ -179,9 +165,9 @@ export default function AboutPage() {
         <section className="bg-green">
           <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
             <h2 className="font-display text-4xl text-ink sm:text-5xl">Ready To Get Your Space Back?</h2>
-            <p className="mt-3 max-w-md text-base font-medium text-ink/80">Get a real, flat price in minutes. Same-week service, often same-day.</p>
+            <p className="mt-3 max-w-md text-base font-medium text-ink/80">Send the project details and your city or ZIP code so we can confirm what we can take and when.</p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/#quote" className="rounded-full border-2 border-ink bg-ink px-7 py-3.5 text-base font-extrabold text-green transition-colors hover:bg-bone hover:text-ink">Get my free price</Link>
+              <Link href="/#quote" className="rounded-full border-2 border-ink bg-ink px-7 py-3.5 text-base font-extrabold text-green transition-colors hover:bg-bone hover:text-ink">Request A Quote</Link>
               <a href={site.phoneHref} className="flex items-center gap-2 rounded-full border-2 border-ink bg-bone px-7 py-3.5 text-base font-extrabold text-ink transition-colors hover:bg-ink hover:text-green">
                 <Icon name="phone" className="h-4 w-4" /> {site.phone}
               </a>

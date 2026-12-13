@@ -28,10 +28,7 @@ export default function ServiceDetailPage({ details, hub, rental = false }) {
   const path = `${hub.path}/${details.slug}`;
   const faqs = details.faqs.map(([q, a]) => ({ q, a }));
   const trail = [{ name: "Home", path: "/" }, hub, { name: details.name, path }];
-  const service = {
-    ...serviceSchema({ name: details.name, description: details.description, path }),
-    areaServed: "Gainesville, the Lake Lanier area and the northern Atlanta suburbs",
-  };
+  const service = serviceSchema({ name: details.name, description: details.description, path });
 
   return (
     <>

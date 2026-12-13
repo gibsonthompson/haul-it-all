@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { site, nav } from "@/lib/site";
+import { JsonLd, localBusinessSchema } from "@/lib/schema";
 import { metroCities, northGaCities } from "@/lib/citiesData";
 import { Bear, Wordmark } from "@/components/Brand";
 import Icon from "@/components/Icon";
@@ -20,6 +21,7 @@ const POPULAR = [
 export default function SiteFooter() {
   return (
     <footer className="border-t-[3px] border-ink bg-ink text-bone">
+      <JsonLd data={localBusinessSchema()} />
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_0.9fr_1.4fr]">
           <div>

@@ -2,58 +2,36 @@ import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Icon from "@/components/Icon";
-import { JsonLd, ORG_ID } from "@/lib/schema";
-import { site } from "@/lib/site";
+import { JsonLd, breadcrumbSchema, marketingMetadata } from "@/lib/schema";
+import { canonicalUrl, site } from "@/lib/site";
 import { metroCities, northGaCities } from "@/lib/citiesData";
 
-export const metadata = {
+const path = "/service-areas";
+
+export const metadata = marketingMetadata({
   title: "Junk Removal & Dumpster Rental Service Areas",
-  description:
-    "Junk removal and dumpster rental in Alpharetta, Roswell, Johns Creek, Sandy Springs, Marietta, Duluth, Cumming, Gainesville, and 17 more towns near Atlanta.",
-  alternates: { canonical: "/service-areas" },
-  openGraph: {
-    title: `Service Areas · ${site.name}`,
-    description: "Junk removal, dumpster rental, and demolition across metro Atlanta and North Georgia, from the north metro suburbs to Gainesville and Lake Lanier.",
-    url: `${site.url}/service-areas`,
-    type: "website",
-    images: ["/og.jpg"],
-  },
-};
+  description: "Explore local junk removal and dumpster rental guides around Gainesville, Lake Lanier and the northern Atlanta suburbs. Ask about your address.",
+  path,
+});
 
 export default function ServiceAreasPage() {
   const all = [...metroCities, ...northGaCities];
   const schema = {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: site.url },
-          { "@type": "ListItem", position: 2, name: "Service Areas", item: `${site.url}/service-areas` },
-        ],
-      },
-      {
-        "@type": "ItemList",
-        name: `${site.name} service areas`,
-        itemListElement: all.map((c, i) => ({
-          "@type": "ListItem",
-          position: i + 1,
-          name: `${c.name}, GA`,
-          url: `${site.url}/service-areas/${c.slug}`,
-        })),
-      },
-      {
-        "@type": "Service",
-        name: "Junk Removal, Dumpster Rental & Demolition",
-        provider: { "@id": ORG_ID },
-        areaServed: all.map((c) => ({ "@type": "Place", name: `${c.name}, Georgia` })),
-      },
-    ],
+    "@type": "ItemList",
+    name: `${site.name} local service guides`,
+    itemListElement: all.map((city, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: `${city.name}, GA`,
+      url: canonicalUrl(`${path}/${city.slug}`),
+    })),
   };
 
   return (
     <>
       <JsonLd data={schema} />
+      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Service Areas", path }])} />
       <SiteHeader />
       <main>
         <section className="border-b-[3px] border-ink bg-green">

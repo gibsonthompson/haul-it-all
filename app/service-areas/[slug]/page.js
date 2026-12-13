@@ -13,6 +13,7 @@ import {
 } from "@/components/ProjectPage";
 import { citySlugs, getCity } from "@/lib/citiesData";
 import { breadcrumbSchema, faqSchema, JsonLd, marketingMetadata, serviceSchema } from "@/lib/schema";
+import { canonicalUrl } from "@/lib/site";
 
 const directory = { name: "Service Areas", path: "/service-areas" };
 
@@ -58,14 +59,20 @@ export default async function CityPage({ params }) {
   const { path, description, title } = getPageDetails(city);
   const trail = [{ name: "Home", path: "/" }, directory, { name: `${city.name}, GA`, path }];
   const faqs = [{ q: city.faq[0], a: city.faq[1] }];
-  const service = {
-    ...serviceSchema({ name: title, description, path }),
-    areaServed: { "@type": "Place", name: `${city.name}, Georgia` },
+  const service = serviceSchema({ name: title, description, path });
+  const localGuide = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: title,
+    url: canonicalUrl(path),
+    spatialCoverage: { "@type": "Place", name: `${city.name}, Georgia` },
+    mainEntity: { "@id": service["@id"] },
   };
 
   return (
     <>
       <JsonLd data={service} />
+      <JsonLd data={localGuide} />
       <JsonLd data={breadcrumbSchema(trail)} />
       <JsonLd data={faqSchema(faqs)} />
       <SiteHeader />

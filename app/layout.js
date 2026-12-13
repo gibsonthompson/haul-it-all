@@ -1,7 +1,6 @@
 import { Anton, Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
-import { JsonLd, localBusinessSchema } from "@/lib/schema";
 import MobileCallBar from "@/components/MobileCallBar";
 
 const display = Anton({ subsets: ["latin"], variable: "--font-anton", display: "swap", weight: "400" });
@@ -21,7 +20,6 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body className="min-h-screen pb-20 lg:pb-0">
-        <JsonLd data={localBusinessSchema()} />
         {children}
         <MobileCallBar />
       </body>

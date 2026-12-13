@@ -4,7 +4,7 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { ProjectFaq, ProjectQuote, QuoteActions, projectHeroTitle, projectLink, projectTitle, projectWidth } from "@/components/ProjectPage";
 import { JsonLd, ORG_ID, faqSchema, marketingMetadata } from "@/lib/schema";
-import { faqs, site, steps } from "@/lib/site";
+import { canonicalUrl, faqs, site, steps } from "@/lib/site";
 
 export const metadata = marketingMetadata({
   title: { absolute: "Junk Removal & Dumpster Rental in North Georgia | Haul It All" },
@@ -25,7 +25,7 @@ const communities = [
 export default function HomePage() {
   return (
     <>
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "WebSite", "@id": `${site.url}/#website`, name: site.name, url: site.url, publisher: { "@id": ORG_ID } }} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "WebSite", "@id": canonicalUrl("/#website"), name: site.name, url: canonicalUrl("/"), publisher: { "@id": ORG_ID } }} />
       <JsonLd data={faqSchema(faqs)} />
       <SiteHeader />
       <main>
