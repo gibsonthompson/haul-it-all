@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { inspectHtml, readRobots, robotsAllows } from "./seo-audit.mjs";
+import { inspectHtml, readRobots, robotsAllows, sameAbsolutePageUrl } from "./seo-audit.mjs";
 
 test("reads named crawler groups without falling through to the wildcard group", () => {
   const { groups, sitemaps } = readRobots(`
@@ -40,4 +40,14 @@ test("records invalid JSON-LD and preserves the checked service", () => {
   assert.equal(result.quoteService, "Dumpster Rental");
   assert.equal(result.quoteForm, 1);
   assert.equal(result.missingAlt, 1);
+});
+
+
+test("accepts the framework’s equivalent apex homepage URL and keeps child URLs strict", () => {
+  const root = "https://choosehaulitall.com/";
+  assert.equal(sameAbsolutePageUrl("https://choosehaulitall.com", root), true);
+  assert.equal(sameAbsolutePageUrl("https://www.choosehaulitall.com/", root), false);
+  assert.equal(sameAbsolutePageUrl("/", root), false);
+  assert.equal(sameAbsolutePageUrl("https://choosehaulitall.com/about?ref=test", root + "about"), false);
+  assert.equal(sameAbsolutePageUrl("https://choosehaulitall.com/about/", root + "about"), false);
 });

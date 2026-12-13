@@ -22,6 +22,10 @@ const quoteDefault = (path) => {
   return "Junk Removal";
 };
 
+export function sameAbsolutePageUrl(actual, expected) {
+  return URL.canParse(actual) && new URL(actual).href === expected;
+}
+
 export function readRobots(text) {
   const groups = [];
   const sitemaps = [];
@@ -150,9 +154,9 @@ async function audit(base, manifestFile) {
     const expected = canonicalUrl(path);
     const expectedQuote = quoteDefault(path);
     check(row.status === 200 && !!row.title && !!row.description && row.h1Count === 1 && !!row.h1 && !!row.mainText && !row.missingAlt, path, "HTTP, headline, main text, metadata or alt check failed");
-    check(row.canonicalInHead && row.canonicals.length === 1 && row.canonicals[0] === expected, path, "Expected one absolute self-canonical in head");
+    check(row.canonicalInHead && row.canonicals.length === 1 && sameAbsolutePageUrl(row.canonicals[0], expected), path, "Expected one absolute self-canonical in head");
     check(preloadedFonts.every((font) => row.fontPreloads.includes(font)), path, "Missing brand font preload");
-    check(row.ogUrls.length === 1 && row.ogUrls[0] === expected, path, "Expected one matching Open Graph URL");
+    check(row.ogUrls.length === 1 && sameAbsolutePageUrl(row.ogUrls[0], expected), path, "Expected one matching Open Graph URL");
     check(!noindex(row.robots) && !noindex(row.xRobotsTag), path, "Unexpected noindex");
     check(row.quoteForm === Number(!!expectedQuote) && row.quoteService === expectedQuote, path, "Quote form or initial service changed");
     check(!row.invalidJsonLd && row.faqMatches, path, "Invalid JSON-LD or FAQ mismatch");
