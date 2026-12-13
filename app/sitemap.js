@@ -30,32 +30,27 @@ const STATIC_PAGES = [
 
 export default function sitemap() {
   const base = site.url.replace(/\/$/, "");
-  const lastModified = new Date();
 
   const staticEntries = STATIC_PAGES.map((p) => ({
     url: `${base}${p.path}`,
-    lastModified,
     changeFrequency: p.changeFrequency,
     priority: p.priority,
   }));
 
   const junkEntries = junkServiceSlugs.map((slug) => ({
     url: `${base}/junk-removal/${slug}`,
-    lastModified,
     changeFrequency: "monthly",
     priority: 0.7,
   }));
 
   const dumpsterEntries = dumpsterServiceSlugs.map((slug) => ({
     url: `${base}/dumpster-rental/${slug}`,
-    lastModified,
     changeFrequency: "monthly",
     priority: 0.7,
   }));
 
   const cityEntries = citySlugs.map((slug) => ({
     url: `${base}/service-areas/${slug}`,
-    lastModified,
     changeFrequency: "monthly",
     priority: 0.7,
   }));

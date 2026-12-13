@@ -1,148 +1,119 @@
+import Image from "next/image";
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import QuoteForm from "@/components/QuoteForm";
-import BeforeAfter from "@/components/BeforeAfter";
-import Faq from "@/components/Faq";
-import Icon from "@/components/Icon";
-import { Bear } from "@/components/Brand";
-import { JsonLd, serviceSchema, breadcrumbSchema, faqSchema } from "@/lib/schema";
-import { site, steps, junkFaqs } from "@/lib/site";
-import { junkServices as junkPages } from "@/lib/junkServicesData";
-import CityLinks from "@/components/CityLinks";
+import { ProjectFaq, ProjectQuote, QuoteActions, projectHeroTitle, projectLink, projectTitle, projectWidth } from "@/components/ProjectPage";
+import { breadcrumbSchema, faqSchema, JsonLd, marketingMetadata, serviceSchema } from "@/lib/schema";
+import { junkServices } from "@/lib/junkServicesData";
+import { junkFaqs } from "@/lib/site";
 
-const ICONS = {
-  "furniture-removal": "sofa", "appliance-removal": "fridge", "mattress-removal": "box", "refrigerator-disposal": "fridge",
-  "hot-tub-removal": "hottub", "exercise-equipment-removal": "wrench", "piano-removal": "box", "tv-ewaste-disposal": "camera",
-  "garage-cleanout": "garage", "estate-cleanout": "house", "hoarding-cleanout": "box", "eviction-cleanout": "house",
-  "construction-debris-removal": "wrench", "yard-debris-removal": "leaf", "shed-demolition": "shed", "trash-removal": "truck",
-};
+const path = "/junk-removal";
+const name = "Junk Removal";
+const description = "Request junk removal for furniture, appliances, cleanouts or debris in Gainesville, the Lake Lanier area and the northern Atlanta suburbs.";
 
-export const metadata = {
-  title: "Junk Removal in North Atlanta & North Georgia",
-  description:
-    "Same-day junk removal in Alpharetta, Roswell, Marietta, Cumming, Gainesville, and across north Atlanta. Flat upfront pricing, and our crew does all the lifting.",
-  alternates: { canonical: "/junk-removal" },
-};
+export const metadata = marketingMetadata({ title: "Junk Removal in North Georgia", description, path });
+
+const groups = [
+  {
+    title: "Furniture, Appliances & Bulky Items",
+    text: "Tell us what the item is, which floor it is on and whether it needs to pass through a narrow doorway.",
+    slugs: ["furniture-removal", "appliance-removal", "mattress-removal", "refrigerator-disposal", "hot-tub-removal", "exercise-equipment-removal", "piano-removal", "tv-ewaste-disposal"],
+  },
+  {
+    title: "Home & Property Cleanouts",
+    text: "Decide what stays before the crew arrives. For several rooms or an estate, photos of each area show the scope better than a single close-up.",
+    slugs: ["garage-cleanout", "estate-cleanout", "hoarding-cleanout", "eviction-cleanout"],
+  },
+  {
+    title: "Debris, Trash & Small Teardowns",
+    text: "Describe what the debris is made of and whether it is loose, bagged or still attached. Teardown needs a separate look at the structure and access.",
+    slugs: ["construction-debris-removal", "yard-debris-removal", "trash-removal", "shed-demolition"],
+  },
+];
 
 export default function JunkRemovalPage() {
   return (
     <>
-      <JsonLd data={serviceSchema({ name: "Junk Removal", description: metadata.description, path: "/junk-removal" })} />
-      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Junk Removal", path: "/junk-removal" }])} />
+      <JsonLd data={serviceSchema({ name, description, path })} />
+      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name, path }])} />
       <JsonLd data={faqSchema(junkFaqs)} />
       <SiteHeader />
       <main>
-        {/* Hero */}
-        <section className="border-b-[3px] border-ink bg-green">
-          <div className="mx-auto grid max-w-6xl items-center gap-6 px-4 pb-10 pt-8 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:pb-14 lg:pt-12">
+        <section className="bg-green">
+          <div className={`${projectWidth} grid gap-7 py-10 md:grid-cols-[1.2fr_0.8fr] md:items-center lg:py-14`}>
             <div>
-              <nav className="mb-4 flex items-center gap-2 text-xs font-bold text-ink/70">
-                <Link href="/" className="hover:text-ink">Home</Link><span>/</span><span className="text-ink">Junk Removal</span>
-              </nav>
-              <h1 className="font-display text-ink">
-                <span className="block text-2xl text-ink/75 sm:text-3xl">Junk Removal In North Atlanta</span>
-                <span className="mt-2 block text-[3.4rem] sm:text-7xl">Point At It. It&apos;s Gone.</span>
-              </h1>
-              <p className="mt-5 max-w-lg text-lg font-medium leading-relaxed text-ink/80">
-                Furniture, appliances, a garage packed to the rafters, a whole
-                estate. Our crew does every bit of the lifting, loading, and
-                cleanup, and we take what we can to donation before the landfill.
-              </p>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Link href="#quote" className="rounded-full border-2 border-ink bg-ink px-6 py-3.5 text-base font-extrabold text-green transition-colors hover:bg-bone hover:text-ink">Get my free price</Link>
-                <a href={site.phoneHref} className="flex items-center gap-2 rounded-full border-2 border-ink bg-bone px-6 py-3.5 text-base font-extrabold text-ink transition-colors hover:bg-ink hover:text-green">
-                  <Icon name="phone" className="h-4 w-4" /> {site.phone}
-                </a>
+              <h1 className={projectHeroTitle}>Junk Removal In North Georgia</h1>
+              <p className="mt-5 max-w-lg text-lg leading-relaxed">Get bulky items out of the house or clear enough room to use your garage again. Haul It All brings a crew to lift, load and haul away the items you identify. Request a pickup in Gainesville, around Lake Lanier or in the northern Atlanta suburbs.</p>
+              <QuoteActions />
+            </div>
+            <figure className="frame relative aspect-[4/3] overflow-hidden bg-ink">
+              <Image src="/images/junk-removal-loaded-truck.jpg" alt="Furniture loaded into the back of a truck" fill priority sizes="(min-width: 768px) 42vw, 100vw" className="object-cover object-[50%_42%]" />
+            </figure>
+          </div>
+        </section>
+
+        <ProjectQuote title="Get A Quote For Your Pickup" service="Junk Removal">
+          Send an item list or photos, your ZIP code and where the items are. Mention stairs, elevators, long carry distances and anything especially heavy.
+        </ProjectQuote>
+
+        <section className={`${projectWidth} py-12 sm:py-16`}>
+          <h2 className={projectTitle}>Items We Remove &amp; Cleanouts We Handle</h2>
+          <div className="mt-6 divide-y-2 divide-line border-y-2 border-line">
+            {groups.map(({ title, text, slugs }) => (
+              <article key={title} className="grid gap-4 py-6 md:grid-cols-[0.8fr_1.2fr] md:gap-8">
+                <div>
+                  <h3 className="font-display text-2xl !leading-tight">{title}</h3>
+                  <p className="mt-2 max-w-sm leading-relaxed text-ink-soft">{text}</p>
+                </div>
+                <ul className="grid content-start gap-x-5 gap-y-3 sm:grid-cols-2">
+                  {slugs.map((slug) => <li key={slug}><Link href={`/junk-removal/${slug}`} className={projectLink}>{junkServices[slug].name}</Link></li>)}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="border-y-[3px] border-ink bg-white">
+          <div className={`${projectWidth} grid gap-8 py-12 md:grid-cols-2`}>
+            <div>
+              <h2 className={projectTitle}>How To Prepare For Pickup</h2>
+              <p className="mt-4 leading-relaxed text-ink-soft">Mark anything that stays, clear a route if you can and tell us where the crew can park. Flag an appliance that is still connected or an item that might need to come apart. Leave hazardous materials out of the pickup and ask about any item you are unsure of.</p>
+              <div className="mt-4 grid gap-3">
+                <Link href="/how-to-prepare" className={projectLink}>See The Pickup Preparation Checklist</Link>
+                <Link href="/where-does-junk-go" className={projectLink}>Read About Disposal Options</Link>
               </div>
-              <div className="mt-7 flex items-center gap-2 text-sm font-bold text-ink"><Icon name="clock" className="h-4 w-4" /> Same-week, often same-day</div>
             </div>
-            <div className="flex justify-center lg:justify-end"><Bear className="w-full max-w-sm object-contain" /></div>
-          </div>
-        </section>
-
-        {/* Quote */}
-        <section id="quote" className="scroll-mt-20 border-b-[3px] border-ink bg-bone">
-          <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[0.9fr_1.1fr]">
             <div>
-              <p className="eyebrow text-green-deep">Free, no obligation</p>
-              <h2 className="mt-3 font-display text-5xl text-ink sm:text-6xl">Get Your Price In Minutes.</h2>
-              <p className="mt-4 max-w-md text-base leading-relaxed text-ink-soft">Send a photo or two and we can usually price it on the spot. Flat price, no surprises.</p>
-            </div>
-            <QuoteForm />
-          </div>
-        </section>
-
-        {/* What we take */}
-        <section className="border-b-[3px] border-ink bg-green">
-          <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-            <p className="eyebrow text-ink/70">What we take</p>
-            <h2 className="mt-3 max-w-2xl font-display text-5xl text-ink sm:text-6xl">Almost Anything That Isn't Hazardous.</h2>
-            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {Object.values(junkPages).map((j) => (
-                <Link key={j.slug} href={`/junk-removal/${j.slug}`} className="group flex flex-col rounded-2xl border-2 border-ink bg-bone p-5 transition-colors hover:bg-white">
-                  <span className="grid h-11 w-11 place-items-center rounded-xl border-2 border-ink bg-green text-ink"><Icon name={ICONS[j.slug] || "truck"} className="h-5 w-5" /></span>
-                  <h3 className="mt-3 font-display text-lg tracking-tight text-ink">{j.name}</h3>
-                  <p className="mt-1 flex-1 text-sm leading-relaxed text-ink-soft">{j.lede.split(". ")[0]}.</p>
-                  <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-extrabold text-ink">Learn more <Icon name="arrow" className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" /></span>
-                </Link>
-              ))}
+              <h2 className={projectTitle}>What Affects The Quote?</h2>
+              <p className="mt-4 leading-relaxed text-ink-soft">The amount and type of material, the work to carry it out and any special handling all matter. A couch at the garage door takes different work than one down a stairwell. Share photos of the route as well as the items so the quote can reflect both.</p>
+              <Link href="/junk-removal-cost" className={`mt-4 inline-block ${projectLink}`}>Read The Junk Removal Cost Guide</Link>
             </div>
           </div>
         </section>
 
-        {/* How it works */}
-        <section className="border-b-[3px] border-ink bg-ink text-bone">
-          <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-            <p className="eyebrow text-green">How it works</p>
-            <h2 className="mt-3 font-display text-5xl sm:text-6xl">Booked To Gone In Three Steps.</h2>
-            <ol className="mt-12 grid gap-8 md:grid-cols-3">
-              {steps.map((s) => (
-                <li key={s.n}>
-                  <span className="font-display text-7xl text-green">{s.n}</span>
-                  <h3 className="mt-2 font-display text-2xl tracking-tight">{s.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-bone/75">{s.body}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        {/* Before/after */}
-        <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-          <p className="eyebrow text-green-deep">The good part</p>
-          <h2 className="mt-3 max-w-2xl font-display text-5xl text-ink sm:text-6xl">From Dreaded To Done.</h2>
-          <div className="mt-10"><BeforeAfter /></div>
-        </section>
-
-        {/* FAQ */}
-        <section className="border-y-[3px] border-ink bg-bone">
-          <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-            <div className="mx-auto max-w-2xl text-center">
-              <p className="eyebrow text-green-deep">Questions</p>
-              <h2 className="mt-3 font-display text-5xl text-ink sm:text-6xl">Good To Know Before You Book.</h2>
-            </div>
-            <div className="mt-10"><Faq items={junkFaqs} /></div>
-          </div>
-        </section>
-
-        {/* Towns */}
-        <section className="mx-auto max-w-6xl px-4 pt-20 sm:px-6">
-          <p className="eyebrow text-green-deep">Near you</p>
-          <h2 className="mt-3 font-display text-4xl text-ink sm:text-5xl">Junk Removal Near You</h2>
-          <p className="mt-3 max-w-2xl text-base text-ink-soft">Same-week junk removal in 25 towns across the north Atlanta suburbs and North Georgia. Pick yours for local details.</p>
-          <div className="mt-8"><CityLinks label="Junk removal" /></div>
-        </section>
-
-        {/* Cross-link */}
-        <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-          <div className="flex flex-col items-start justify-between gap-6 frame bg-ink p-8 text-bone sm:flex-row sm:items-center">
+        <section className="bg-ink text-bone">
+          <div className={`${projectWidth} grid items-start gap-7 py-12 md:grid-cols-2`}>
             <div>
-              <h3 className="font-display text-3xl">Bigger Job, Or Want To Go At Your Own Pace?</h3>
-              <p className="mt-2 max-w-xl text-sm leading-relaxed text-bone/75">If you'd rather load over a few days, a driveway dumpster may be the cheaper call. We'll help you pick.</p>
+              <h2 className={projectTitle}>From Quote To Pickup</h2>
+              <p className="mt-4 text-bone/80">Start with the items and address. After you agree on the scope and schedule, show the crew what goes when they arrive. They carry out, load and haul the agreed items.</p>
             </div>
-            <Link href="/dumpster-rental" className="shrink-0 rounded-full border-2 border-green bg-green px-6 py-3 text-sm font-extrabold text-ink transition-colors hover:bg-bone hover:border-bone">See dumpster rental</Link>
+            <div>
+              <h3 className="font-display text-2xl !leading-tight">Planning A Project With Several Load Days?</h3>
+              <p className="mt-3 text-bone/80">If you plan to do the lifting and need somewhere to put debris as you work, consider an on-site trailer.</p>
+              <Link href="/dumpster-rental" className="mt-4 inline-block font-extrabold text-green underline underline-offset-4">Explore Dumpster Rental</Link>
+            </div>
           </div>
+        </section>
+
+        <section className={`${projectWidth} pt-12`}>
+          <h2 className={projectTitle}>Check Pickup Availability In Your Area</h2>
+          <p className="mt-4 max-w-2xl leading-relaxed text-ink-soft">
+            Start with <Link href="/service-areas/gainesville" className={projectLink}>Gainesville</Link>, <Link href="/service-areas/oakwood" className={projectLink}>Oakwood</Link> or <Link href="/service-areas/flowery-branch" className={projectLink}>Flowery Branch</Link>, or see <Link href="/service-areas" className={projectLink}>all listed service areas</Link>. Include your ZIP code so we can discuss pickup at your address.
+          </p>
+        </section>
+        <ProjectFaq title="Junk Removal FAQs" items={junkFaqs} />
+        <section className="border-t-[3px] border-ink bg-green">
+          <div className={`${projectWidth} py-10`}><h2 className={projectTitle}>Show Us What Needs To Go</h2><QuoteActions /></div>
         </section>
       </main>
       <SiteFooter />

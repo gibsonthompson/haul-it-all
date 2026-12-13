@@ -4,6 +4,10 @@ Marketing site for Haul It All, junk removal and dumpster rental in Gainesville 
 
 Next.js (App Router) + Tailwind v4. Deploys to Vercel by pushing to `main`, same as your other sites.
 
+## Current Project Guidance
+
+Repository instructions live in [AGENTS.md](AGENTS.md). See the [SEO audit](docs/SEO_AUDIT.md) for the current public-site baseline and evidence. The scaffold notes below are historical.
+
 ## Run it
 
 ```bash
@@ -11,7 +15,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000
+Open http://localhost:3003
 
 ## What is here (scaffold)
 

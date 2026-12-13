@@ -30,8 +30,7 @@ export default function SiteFooter() {
               <Wordmark className="text-2xl" onDark />
             </div>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-bone/70">
-              Junk removal, dumpster rental, and demolition for {site.regionLabel}. Upfront
-              pricing, on-time crews, and we keep what we can out of the landfill.
+              Junk removal, 16-foot dumpster trailer rental and light demolition in North Georgia and the northern Atlanta suburbs.
             </p>
             <div className="mt-6 flex flex-col gap-2 text-sm">
               <a href={site.phoneHref} className="flex items-center gap-2 font-extrabold hover:text-green">
@@ -43,18 +42,18 @@ export default function SiteFooter() {
             <h3 className="eyebrow text-green">Explore</h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               {nav.map((n) => <li key={n.href}><Link href={n.href} className="text-bone/80 hover:text-green">{n.label}</Link></li>)}
-              <li><Link href="/about" className="text-bone/80 hover:text-green">About us</Link></li>
-              <li><a href="/#quote" className="text-bone/80 hover:text-green">Get a free quote</a></li>
+              <li><Link href="/about" className="text-bone/80 hover:text-green">About Us</Link></li>
+              <li><a href="/#quote" className="text-bone/80 hover:text-green">Request A Quote</a></li>
             </ul>
           </div>
           <div>
-            <h3 className="eyebrow text-green">Popular services</h3>
+            <h3 className="eyebrow text-green">Popular Services</h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               {POPULAR.map((p) => <li key={p.href}><Link href={p.href} className="text-bone/80 hover:text-green">{p.label}</Link></li>)}
             </ul>
           </div>
           <div>
-            <h3 className="eyebrow text-green">Service areas</h3>
+            <h3 className="eyebrow text-green">Service Areas</h3>
             <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm [&>li:last-child:nth-child(odd)]:col-span-2">
               {[...metroCities, ...northGaCities].map((c) => (
                 <li key={c.slug}><Link href={`/service-areas/${c.slug}`} className="text-bone/80 hover:text-green">{c.name}</Link></li>
@@ -63,7 +62,7 @@ export default function SiteFooter() {
           </div>
         </div>
         <div className="mt-12 flex flex-col gap-2 border-t border-bone/15 pt-6 text-xs text-bone/50 sm:flex-row sm:items-center sm:justify-between">
-          <p>&copy; {new Date().getFullYear()} {site.legalName}. {site.name} is operated by {site.legalName}. Licensed & insured.</p>
+          <p>&copy; {new Date().getFullYear()} {site.legalName}. {site.name} is operated by {site.legalName}.</p>
           <p>Serving north Atlanta and North Georgia.</p>
         </div>
       </div>

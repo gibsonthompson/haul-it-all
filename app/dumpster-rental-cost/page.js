@@ -32,7 +32,7 @@ const FAQS = [
   { q: "How much does it cost to rent a dumpster?", a: "It depends mostly on size and how heavy the load is. We price every rental as one flat rate with a tonnage allowance included and delivery and pickup built in, then confirm your exact number up front. Tell us the project and dates for a fast quote." },
   { q: "Are there hidden fees with dumpster rental?", a: "Not with us. The national outfits are known for a low sticker price and a stack of add-ons on the invoice. Our flat rate includes delivery, pickup, and a tonnage allowance, with any per-ton overage stated before you book, so the number you agree to is the number you pay." },
   { q: "What happens if I go over the weight limit?", a: "Each size includes a set tonnage allowance. If a load runs heavier, the overage is billed per ton at a rate we give you up front, no mystery charges after pickup. For dense debris like concrete, a smaller box priced for weight usually keeps costs down." },
-  { q: "How long is a dumpster rental?", a: "Your flat rate includes a rental window sized to the project. If you need more time, we can extend or swap the box, and you hear those terms before you book so there are no surprises." },
+  { q: "How long is a dumpster rental?", a: "Confirm the rental window with your quote. If your schedule changes, ask about pickup and any revised terms." },
   { q: "How can I keep dumpster costs down?", a: "Pick the right size so you are not paying for air, keep heavy debris like concrete in its own smaller box, and avoid overfilling past the fill line. We help you size it and will tell you honestly if a full-service junk haul would cost you less." },
 ];
 
