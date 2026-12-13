@@ -19,10 +19,11 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
-      - run: node --test scripts/seo-audit.test.mjs
+      - run: node --test scripts/seo-audit.test.mjs scripts/release-preflight.test.mjs
+      - run: npx --no-install playwright-core install --with-deps chromium
       - run: npm run build
       - run: node scripts/check-quote-fixture.mjs
-      - name: Audit published HTML and crawler endpoints
+      - name: Audit published HTML, crawler endpoints and browser behavior
         run: |
           mkdir -p seo-results
           node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 4321 > seo-results/server.log 2>&1 &
@@ -33,6 +34,7 @@ jobs:
             sleep 1
           done
           node scripts/seo-audit.mjs http://127.0.0.1:4321 seo-results/routes .next/prerender-manifest.json
+          node scripts/release-browser.mjs http://127.0.0.1:4321 seo-results
       - uses: actions/upload-artifact@v6
         if: always()
         with:

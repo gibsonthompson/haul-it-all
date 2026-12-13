@@ -1,0 +1,121 @@
+import assert from "node:assert/strict";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { resolve } from "node:path";
+import axe from "axe-core";
+import { chromium } from "playwright-core";
+
+const [base, output] = process.argv.slice(2);
+const origin = URL.canParse(base) ? new URL(base) : null;
+assert(origin?.protocol === "http:" && origin.hostname === "127.0.0.1" && output, "Browser fixtures require a loopback server and an output directory");
+await mkdir(output, { recursive: true });
+
+const pages = new Map([
+  ["/", "Junk Removal"],
+  ["/junk-removal/furniture-removal", "Junk Removal"],
+  ["/dumpster-rental/roofing-dumpster", "Dumpster Rental"],
+  ["/demolition", "Demolition"],
+  ["/service-areas/gainesville", "Junk Removal"],
+  ["/where-does-junk-go", "Junk Removal"],
+]);
+const results = [];
+const browser = await chromium.launch();
+const desktop = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
+const mobile = await browser.newContext({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1, reducedMotion: "reduce" });
+
+async function checkLayout(page, path, width) {
+  const result = await page.evaluate(() => ({
+    width: document.documentElement.clientWidth,
+    visible: innerWidth,
+    scrollWidth: document.documentElement.scrollWidth,
+    headings: document.querySelectorAll("main h1").length,
+  }));
+  assert.deepEqual(result, { width, visible: width, scrollWidth: width, headings: 1 }, `${path} at ${width}px`);
+}
+
+async function runFixture(page, path, startingService) {
+  const form = page.locator("#quote form");
+  const submit = form.locator('button[type="submit"]');
+  await form.locator('input[autocomplete="name"]').fill("CI fixture");
+  await form.locator('input[type="tel"]').fill("123");
+  assert(await submit.isDisabled(), `${path} must reject a short phone number`);
+
+  const original = form.locator('input[name="service"]:checked');
+  await original.focus();
+  await page.keyboard.press("ArrowRight");
+  const changed = await original.inputValue();
+  assert.notEqual(changed, startingService, `${path} must support keyboard service selection`);
+  await form.locator('input[type="tel"]').fill("4045550100");
+  await form.locator("textarea").fill("Fixture details retained on retry");
+
+  const photoCount = startingService === "Dumpster Rental" ? 6 : 0;
+  if (photoCount) {
+    const photo = await readFile(new URL("../public/images/dumpster-trailer-hero.jpg", import.meta.url));
+    const files = Array.from({ length: 7 }, (_, index) => ({ name: `fixture-${index}.jpg`, mimeType: "image/jpeg", buffer: photo }));
+    await form.locator('input[type="file"]').setInputFiles(files);
+    assert(await form.getByText("6 photos added").isVisible(), "Photo limit must be applied before submission");
+  }
+
+  const requests = [];
+  await page.route("**/api/quote", async (route) => {
+    const request = route.request();
+    const body = new Response(new Uint8Array(request.postDataBuffer()), { headers: { "content-type": request.headers()["content-type"] } });
+    const formData = await body.formData();
+    requests.push({
+      page: formData.get("page"),
+      service: formData.get("service"),
+      details: formData.get("details"),
+      photos: formData.getAll("photos").length,
+    });
+    await new Promise((resolveDelay) => setTimeout(resolveDelay, 450));
+    if (requests.length === 1) await route.fulfill({ status: 500, json: { error: "CI fixture retry" } });
+    else await route.fulfill({ status: 200, json: { success: true, id: "ci-fixture" } });
+  });
+
+  await submit.click();
+  await form.getByRole("alert").filter({ hasText: "CI fixture retry" }).waitFor();
+  assert.equal(await form.locator("textarea").inputValue(), "Fixture details retained on retry");
+  await submit.click();
+  assert(await submit.isDisabled(), "A retry in progress must lock the submit control");
+  await submit.evaluate((button) => button.click());
+  await page.getByRole("status").filter({ hasText: "Your quote request was sent." }).waitFor();
+  assert.equal(requests.length, 2);
+  assert.deepEqual(requests, Array.from({ length: 2 }, () => ({
+    page: path, service: changed, details: "Fixture details retained on retry", photos: photoCount,
+  })));
+}
+
+try {
+  for (const [path, service] of pages) {
+    for (const [context, width] of [[desktop, 1440], [mobile, 375]]) {
+      const page = await context.newPage();
+      try {
+        // Block every form request by default. Individual fixture routes take priority.
+        await page.route("**/api/quote", (route) => route.abort());
+        const response = await page.goto(new URL(path, origin).href, { waitUntil: "domcontentloaded" });
+        assert.equal(response.status(), 200, path);
+        await page.evaluate(() => document.fonts.ready);
+        await checkLayout(page, path, width);
+        assert.equal(await page.locator('#quote input[name="service"]:checked').inputValue(), service, path);
+
+        if (context === mobile) {
+          await page.addScriptTag({ content: axe.source });
+          const violations = await page.evaluate(async () => {
+            const { violations } = await axe.run({ runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] } });
+            return violations.map(({ id, nodes }) => ({ id, targets: nodes.map((node) => node.target) }));
+          });
+          assert.deepEqual(violations, [], `${path} accessibility audit`);
+        }
+
+        const exerciseQuote = context === mobile && ["/", "/dumpster-rental/roofing-dumpster", "/demolition"].includes(path);
+        if (exerciseQuote) await runFixture(page, path, service);
+        results.push({ path, width, service, accessibility: context === mobile ? "passed" : "covered on mobile", quoteFixture: exerciseQuote });
+      } finally {
+        await page.close();
+      }
+    }
+  }
+  console.log(`Passed ${results.length} browser checks with ${results.filter((item) => item.quoteFixture).length} mocked quote scenarios.`);
+} finally {
+  await writeFile(resolve(output, "browser.json"), JSON.stringify(results, null, 2) + "\n");
+  await browser.close();
+}

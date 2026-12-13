@@ -10,3 +10,7 @@ Git: inspect status, fetch latest, reconcile seo-website-rebuild with main, pres
 Use the live design tokens in `app/globals.css` and the voice guidance in `BRAND.md`. The brand document also includes historical positioning and equipment assumptions. Use the claim register and verified operating facts for public copy. Apply the website heading convention above when it differs from the older brand notes. Keep new customer-facing claims and changes to public routes traceable in the SEO audit.
 
 The initial milestone consists of the homepage and three core service hubs, plus the shared copy and technical corrections needed to support them. Record results in `docs/SEO_AUDIT.md` and use `docs/IMPLEMENTATION_PLAN.md` for subsequent work.
+
+## Approved Phased Work
+
+Continue through the phases Gibson has approved without awaiting routine permission at every transition. Verify each phase in a testing or preview environment with automated checks and normal and edge-case scenarios. Fix recoverable failures, preserve the evidence, and move to the next approved phase. Add reusable scripts or CI checks for repeatable verification. Give Gibson one consolidated review handoff and flag meaningful blockers while working. Keep releases, production data writes and notifications behind their applicable authorization and review. For website rollout, follow [the release runbook](docs/SEO_RELEASE.md).

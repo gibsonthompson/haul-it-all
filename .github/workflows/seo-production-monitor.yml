@@ -1,0 +1,50 @@
+name: Production SEO smoke
+
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: haul-it-all-production-seo
+  cancel-in-progress: true
+
+jobs:
+  verify-production:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment.environment == 'Production' &&
+       github.event.deployment_status.state == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: refs/heads/main
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Check live public release without submitting quotes
+        run: |
+          mkdir -p seo-production
+          for path in / /junk-removal /sitemap.xml; do
+            expected="308 https://choosehaulitall.com$path"
+            actual=$(curl --silent --show-error --max-time 15 --output /dev/null \
+              --write-out '%{http_code} %{redirect_url}' "https://www.choosehaulitall.com$path")
+            printf '%s %s\n' "$path" "$actual" | tee -a seo-production/redirects.txt
+            test "$actual" = "$expected"
+          done
+          node scripts/seo-audit.mjs https://choosehaulitall.com seo-production/routes .next/prerender-manifest.json
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: production-seo-audit
+          path: seo-production/
+          if-no-files-found: ignore
