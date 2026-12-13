@@ -40,22 +40,17 @@ export default function JunkRemovalPage() {
               <nav className="mb-4 flex items-center gap-2 text-xs font-bold text-ink/70">
                 <Link href="/" className="hover:text-ink">Home</Link><span>/</span><span className="text-ink">Junk Removal</span>
               </nav>
-              <h1 className="font-display text-ink">
-                <span className="block text-2xl text-ink/75 sm:text-3xl">Junk Removal In North Atlanta</span>
-                <span className="mt-2 block text-[3.4rem] sm:text-7xl">Point At It. It&apos;s Gone.</span>
-              </h1>
+              <h1 className="mt-5 font-display text-ink text-5xl leading-tight sm:text-6xl [text-wrap:balance]">Junk Removal In North Georgia &amp; North Atlanta</h1>
               <p className="mt-5 max-w-lg text-lg font-medium leading-relaxed text-ink/80">
-                Furniture, appliances, a garage packed to the rafters, a whole
-                estate. Our crew does every bit of the lifting, loading, and
-                cleanup, and we take what we can to donation before the landfill.
+                Haul It All removes unwanted furniture, appliances, household clutter and construction debris across Gainesville, Lake Lanier and the northern Atlanta suburbs. Our crew handles the lifting and loading. Request a quote with photos, your location and any stairs or access restrictions.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Link href="#quote" className="rounded-full border-2 border-ink bg-ink px-6 py-3.5 text-base font-extrabold text-green transition-colors hover:bg-bone hover:text-ink">Get my free price</Link>
+                <Link href="#quote" className="rounded-full border-2 border-ink bg-ink px-6 py-3.5 text-base font-extrabold text-green transition-colors hover:bg-bone hover:text-ink">Request A Quote</Link>
                 <a href={site.phoneHref} className="flex items-center gap-2 rounded-full border-2 border-ink bg-bone px-6 py-3.5 text-base font-extrabold text-ink transition-colors hover:bg-ink hover:text-green">
                   <Icon name="phone" className="h-4 w-4" /> {site.phone}
                 </a>
               </div>
-              <div className="mt-7 flex items-center gap-2 text-sm font-bold text-ink"><Icon name="clock" className="h-4 w-4" /> Same-week, often same-day</div>
+              <div className="mt-7 flex items-center gap-2 text-sm font-bold text-ink"><Icon name="clock" className="h-4 w-4" /> Ask about availability</div>
             </div>
             <div className="flex justify-center lg:justify-end"><Bear className="w-full max-w-sm object-contain" /></div>
           </div>
@@ -66,7 +61,7 @@ export default function JunkRemovalPage() {
           <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[0.9fr_1.1fr]">
             <div>
               <p className="eyebrow text-green-deep">Free, no obligation</p>
-              <h2 className="mt-3 font-display text-5xl text-ink sm:text-6xl">Get Your Price In Minutes.</h2>
+              <h2 className="mt-3 font-display text-5xl text-ink sm:text-6xl">Request Your Project Quote</h2>
               <p className="mt-4 max-w-md text-base leading-relaxed text-ink-soft">Send a photo or two and we can usually price it on the spot. Flat price, no surprises.</p>
             </div>
             <QuoteForm />
@@ -77,7 +72,7 @@ export default function JunkRemovalPage() {
         <section className="border-b-[3px] border-ink bg-green">
           <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
             <p className="eyebrow text-ink/70">What we take</p>
-            <h2 className="mt-3 max-w-2xl font-display text-5xl text-ink sm:text-6xl">Almost Anything That Isn't Hazardous.</h2>
+            <h2 className="mt-3 max-w-2xl font-display text-5xl text-ink sm:text-6xl">Items We Remove & Cleanout Services</h2>
             <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {Object.values(junkPages).map((j) => (
                 <Link key={j.slug} href={`/junk-removal/${j.slug}`} className="group flex flex-col rounded-2xl border-2 border-ink bg-bone p-5 transition-colors hover:bg-white">
@@ -95,7 +90,7 @@ export default function JunkRemovalPage() {
         <section className="border-b-[3px] border-ink bg-ink text-bone">
           <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
             <p className="eyebrow text-green">How it works</p>
-            <h2 className="mt-3 font-display text-5xl sm:text-6xl">Booked To Gone In Three Steps.</h2>
+            <h2 className="mt-3 font-display text-5xl sm:text-6xl">How Full-Service Junk Removal Works</h2>
             <ol className="mt-12 grid gap-8 md:grid-cols-3">
               {steps.map((s) => (
                 <li key={s.n}>
