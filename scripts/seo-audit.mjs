@@ -11,6 +11,7 @@ const crawlers = [
   "ChatGPT-User", "Claude-User", "Perplexity-User",
   "GPTBot", "ClaudeBot", "Google-Extended", "Applebot-Extended", "ExampleCrawler",
 ];
+const preloadedFonts = ["/fonts/anton-latin.woff2", "/fonts/hanken-grotesk-latin.woff2"];
 const rentalGuides = new Set(["/dumpster-rental-cost", "/dumpster-weight-limits", "/what-size-dumpster", "/what-can-go-in-a-dumpster"]);
 const operationalClaims = ["address", "geo", "openingHours", "openingHoursSpecification", "priceRange", "areaServed", "aggregateRating", "review"];
 const normalize = (value) => value.trim().replace(/\s+/g, " ");
@@ -82,6 +83,7 @@ export function inspectHtml(html) {
     title: text("head title"), description: $('head meta[name="description"]').attr("content") ?? "",
     canonicals: values('link[rel="canonical"]', "href"),
     canonicalInHead: $('head link[rel="canonical"]').length === 1,
+    fontPreloads: values('head link[rel="preload"][as="font"][crossorigin]', "href"),
     ogUrls: values('meta[property="og:url"]', "content"),
     robots: values('meta[name="robots"], meta[name="googlebot"], meta[name="bingbot"]', "content").join(", "),
     h1Count: $("h1").length, h1: text("main h1"), invalidJsonLd, schemas, faqMatches,
@@ -125,6 +127,12 @@ async function audit(base, manifestFile) {
   check(llmsResponse.ok && /text\/plain/.test(llmsResponse.headers.get("content-type") ?? "") &&
     llmsUrls.size === locations.length && locations.every((url) => llmsUrls.has(url)), "/llms.txt", "Plain-text directory diverges from sitemap");
 
+  for (const path of preloadedFonts) {
+    const response = await read(path);
+    const signature = Buffer.from(await response.arrayBuffer()).subarray(0, 4).toString("ascii");
+    check(response.ok && signature === "wOF2", path, "Bundled webfont missing or invalid");
+  }
+
   const rows = [];
   const list = [...paths];
   for (let offset = 0; offset < list.length; offset += 8) {
@@ -143,6 +151,7 @@ async function audit(base, manifestFile) {
     const expectedQuote = quoteDefault(path);
     check(row.status === 200 && !!row.title && !!row.description && row.h1Count === 1 && !!row.h1 && !!row.mainText && !row.missingAlt, path, "HTTP, headline, main text, metadata or alt check failed");
     check(row.canonicalInHead && row.canonicals.length === 1 && row.canonicals[0] === expected, path, "Expected one absolute self-canonical in head");
+    check(preloadedFonts.every((font) => row.fontPreloads.includes(font)), path, "Missing brand font preload");
     check(row.ogUrls.length === 1 && row.ogUrls[0] === expected, path, "Expected one matching Open Graph URL");
     check(!noindex(row.robots) && !noindex(row.xRobotsTag), path, "Unexpected noindex");
     check(row.quoteForm === Number(!!expectedQuote) && row.quoteService === expectedQuote, path, "Quote form or initial service changed");
