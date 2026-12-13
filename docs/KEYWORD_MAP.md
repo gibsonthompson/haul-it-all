@@ -58,3 +58,15 @@ Working hypotheses, not measured volume or ranking data. Verify slugs against re
 | /junk-removal-vs-dumpster-rental | Informational | Junk removal vs dumpster rental | North Georgia context, verified facts, service link |
 | /where-does-junk-go | Informational | Where does junk go after removal | North Georgia context, verified facts, service link |
 | /how-to-prepare | Informational | How to prepare for junk removal | North Georgia context, verified facts, service link |
+
+## Dumpster Use-Case Routes Verified In The Initial Audit
+
+| Route | Primary project intent |
+|---|---|
+| /dumpster-rental/roofing-dumpster | Plan for roofing tear-off materials and weight |
+| /dumpster-rental/renovation-dumpster | Stage debris during a renovation |
+| /dumpster-rental/concrete-dumpster | Check whether a dense debris load can be accepted |
+| /dumpster-rental/cleanout-dumpster | Load a home cleanout over time |
+| /dumpster-rental/moving-dumpster | Time a purge around a move |
+| /dumpster-rental/yard-waste-dumpster | Check yard debris acceptance and placement |
+| /dumpster-rental/contractor-dumpster | Coordinate rental around contractor site access and dates |
