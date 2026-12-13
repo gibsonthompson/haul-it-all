@@ -1,0 +1,41 @@
+name: SEO validation
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: node --test scripts/seo-audit.test.mjs
+      - run: npm run build
+      - run: node scripts/check-quote-fixture.mjs
+      - name: Audit published HTML and crawler endpoints
+        run: |
+          mkdir -p seo-results
+          node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 4321 > seo-results/server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in {1..30}; do
+            if curl --fail --silent --output /dev/null http://127.0.0.1:4321/sitemap.xml; then break; fi
+            sleep 1
+          done
+          node scripts/seo-audit.mjs http://127.0.0.1:4321 seo-results/routes .next/prerender-manifest.json
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: seo-audit
+          path: seo-results/
+          if-no-files-found: ignore

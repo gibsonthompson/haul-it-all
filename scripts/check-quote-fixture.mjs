@@ -82,7 +82,7 @@ try {
   assert.equal(smsRequests.length, 1);
   const [sms] = smsRequests;
   assert.equal(sms.to,'+14045550101');
-  assert(sms.text.includes('https://www.choosehaulitall.com/admin/leads/lead-qa'));
+  assert(sms.text.includes('https://choosehaulitall.com/admin/leads/lead-qa'));
   console.log('Compiled quote handler passed validation, honeypot, insert, photo limits, partial upload failure and SMS failure checks.');
 } finally {
   globalThis.fetch = originalFetch;
