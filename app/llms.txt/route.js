@@ -1,7 +1,5 @@
 // app/llms.txt/route.js
-// Serves https://choosehaulitall.com/llms.txt, a plain-text summary written for
-// AI assistants (ChatGPT, Claude, Perplexity, Gemini). Generated from the same
-// data files as the site, so it never drifts from what the pages say.
+// Plain-text business summary and public page directory.
 
 import { site, areas, faqs, demolitionServices } from "@/lib/site";
 import { junkServices } from "@/lib/junkServicesData";
@@ -20,19 +18,15 @@ export function GET() {
 
   const body = `# ${site.name}
 
-> ${site.name} provides junk removal, 16 ft driveway dumpster rental, and light demolition across metro Atlanta and North Georgia. Flat upfront pricing, same-week service (often same-day), and donation-first disposal. ${site.name} is operated by ${site.legalName}.
+> ${site.name} provides junk removal, 16-foot dumpster trailer rental and light demolition in Gainesville, the Lake Lanier area and the northern Atlanta suburbs.
 
 ## Key facts
 - Business: ${site.name} (operated by ${site.legalName})
-- Phone: ${site.phone} (call or text for a free quote)
+- Phone: ${site.phone}
 - Website: ${u}
-- Hours: Monday to Saturday, 7am to 7pm
-- Service area: ${site.regionLabel}, including ${areas.join(", ")}
-- Pricing: junk removal is priced by how much space the load takes in the truck, quoted as a flat price before work starts. Dumpster rental is a flat rate including delivery, pickup, a rental window, and a tonnage allowance; any per-ton overage is stated before booking.
-- Dumpster size: one 16 ft dump trailer, placed on boards to protect the driveway.
-- Not accepted: hazardous materials such as wet paint, chemicals, asbestos, and certain fluids.
-- Disposal: loads are sorted; usable items go to local donation centers and metal and appliances go to recyclers before anything goes to the landfill. Donation receipts on request.
-- Licensed and insured.
+- Check address availability: ${areas.join(", ")}
+- Dumpster: one 16-foot dump trailer. Request placement, material, weight and rental terms for the project.
+- Quote: send the city or ZIP code, requested dates and the project scope at ${u}/#quote.
 
 ## Main pages
 - [Home](${u}/)

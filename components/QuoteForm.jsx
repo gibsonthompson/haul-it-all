@@ -79,7 +79,7 @@ export default function QuoteForm({ defaultService = "Junk Removal" }) {
         </div>
         <p className="font-display text-3xl">Got It, {nice}.</p>
         <p className="mt-2 text-sm font-medium leading-relaxed">
-          We'll reach out shortly with your price. Sooner? Call or text{" "}
+          Your quote request was sent. If you need to add anything, call{" "}
           <a href={site.phoneHref} className="font-extrabold underline">{site.phone}</a>.
         </p>
       </div>
@@ -105,23 +105,26 @@ export default function QuoteForm({ defaultService = "Junk Removal" }) {
 
       <fieldset className="mt-3.5">
         <legend className="mb-1.5 block text-xs font-extrabold uppercase tracking-wide text-ink-soft">What do you need?</legend>
-        <div role="radiogroup" aria-label="What do you need?" className="grid grid-cols-2 gap-2">
-          {SERVICES.map((s) => {
-            const on = form.service === s.value;
+        <div className="grid grid-cols-2 gap-2">
+          {SERVICES.map((service) => {
+            const selected = form.service === service.value;
             return (
-              <button
-                key={s.value}
-                type="button"
-                role="radio"
-                aria-checked={on}
-                onClick={() => setForm((f) => ({ ...f, service: s.value }))}
-                className={`flex items-center justify-center gap-1.5 rounded-xl border-2 px-3 py-2.5 text-sm font-extrabold transition-colors ${
-                  on ? "border-ink bg-ink text-green" : "border-ink/25 bg-white text-ink hover:border-ink"
-                }`}
-              >
-                {on && <Icon name="check" className="h-4 w-4" stroke={3} />}
-                {s.label}
-              </button>
+              <label key={service.value} className="relative cursor-pointer">
+                <input
+                  className="peer sr-only"
+                  type="radio"
+                  name="service"
+                  value={service.value}
+                  checked={selected}
+                  onChange={set("service")}
+                />
+                <span className={`flex h-full min-h-11 items-center justify-center gap-1.5 rounded-xl border-2 px-2 py-2.5 text-center text-sm font-extrabold transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink ${
+                  selected ? "border-ink bg-ink text-green" : "border-ink/25 bg-white text-ink hover:border-ink"
+                }`}>
+                  {selected && <Icon name="check" className="h-4 w-4 shrink-0" stroke={3} />}
+                  {service.label}
+                </span>
+              </label>
             );
           })}
         </div>
@@ -133,10 +136,10 @@ export default function QuoteForm({ defaultService = "Junk Removal" }) {
         </Field>
       </div>
 
-      <label className="mt-3.5 flex cursor-pointer items-center gap-3 rounded-xl border-2 border-dashed border-ink/40 bg-white px-4 py-3 text-sm font-bold text-ink-soft transition-colors hover:border-ink">
+      <label className="mt-3.5 flex cursor-pointer items-center gap-3 rounded-xl border-2 border-dashed border-ink/40 bg-white px-4 py-3 text-sm font-bold text-ink-soft transition-colors hover:border-ink focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ink">
         <Icon name="camera" className="h-5 w-5 text-green-deep" />
-        {photos.length ? `${photos.length} photo${photos.length > 1 ? "s" : ""} added` : "Add photos for a faster, exact price"}
-        <input type="file" accept="image/*" multiple className="hidden" onChange={(e) => setPhotos(Array.from(e.target.files || []).slice(0, MAX_PHOTOS))} />
+        {photos.length ? `${photos.length} photo${photos.length > 1 ? "s" : ""} added` : "Add Photos (Optional)"}
+        <input type="file" accept="image/*" multiple className="sr-only" onChange={(e) => setPhotos(Array.from(e.target.files || []).slice(0, MAX_PHOTOS))} />
       </label>
 
       {/* Honeypot: off-screen for people, bots fill it */}
@@ -146,15 +149,14 @@ export default function QuoteForm({ defaultService = "Junk Removal" }) {
 
       {error && (
         <p role="alert" className="mt-3.5 rounded-xl border-2 border-ink bg-white px-4 py-3 text-sm font-bold text-ink">
-          {error} You can also call or text <a href={site.phoneHref} className="underline">{site.phone}</a>.
+          {error} You can also call <a href={site.phoneHref} className="underline">{site.phone}</a>.
         </p>
       )}
 
       <button type="submit" disabled={!valid || status === "sending"}
         className="mt-5 w-full rounded-full border-2 border-ink bg-green px-6 py-3.5 text-base font-extrabold text-ink transition-colors hover:bg-ink hover:text-green disabled:opacity-50">
-        {status === "sending" ? "Sending..." : "Get My Free Price"}
+        {status === "sending" ? "Sending..." : "Request A Quote"}
       </button>
-      <p className="mt-3 text-center text-xs text-ink-soft">No spam, no pushy sales. Just a fast, fair price.</p>
     </form>
   );
 }

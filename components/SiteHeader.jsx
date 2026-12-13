@@ -2,12 +2,14 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { site, nav } from "@/lib/site";
+import { usePathname } from "next/navigation";
+import { quoteHref, site, nav } from "@/lib/site";
 import { Bear, Wordmark } from "@/components/Brand";
 import Icon from "@/components/Icon";
 
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const requestHref = quoteHref(usePathname());
   return (
     <header className="sticky top-0 z-50 border-b-[3px] border-ink bg-bone">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6">
@@ -30,8 +32,8 @@ export default function SiteHeader() {
           <a href={site.phoneHref} className="flex items-center gap-1.5 text-sm font-extrabold text-ink hover:text-green-deep">
             <Icon name="phone" className="h-4 w-4" /> {site.phone}
           </a>
-          <Link href="/#quote" className="rounded-full border-2 border-ink bg-green px-5 py-2.5 text-sm font-extrabold text-ink transition-colors hover:bg-ink hover:text-green">
-            Get my price
+          <Link href={requestHref} className="rounded-full border-2 border-ink bg-green px-5 py-2.5 text-sm font-extrabold text-ink transition-colors hover:bg-ink hover:text-green">
+            Request A Quote
           </Link>
         </div>
 
@@ -55,9 +57,9 @@ export default function SiteHeader() {
               </Link>
             ))}
           </nav>
-          <Link href="/#quote" onClick={() => setOpen(false)}
+          <Link href={requestHref} onClick={() => setOpen(false)}
             className="mt-3 block rounded-full border-2 border-ink bg-green px-4 py-3 text-center text-base font-extrabold text-ink">
-            Get my price
+            Request A Quote
           </Link>
         </div>
       )}

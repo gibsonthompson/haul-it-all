@@ -40,9 +40,9 @@ const FIT = {
 
 const FAQS = [
   { q: "What size dumpster do you rent?", a: "One size: a 16 ft dump trailer. It is big enough for most home projects, from garage cleanouts to kitchen remodels, and it fits in a normal driveway. We set it on boards to protect the concrete." },
-  { q: "What size dumpster do I need for a garage cleanout?", a: "For most garages, our 16 ft trailer holds everything in one load. If the garage is packed floor to ceiling and you are clearing a basement too, we can empty it and bring it back." },
+  { q: "What size dumpster do I need for a garage cleanout?", a: "The right fit depends on the amount and types of debris. Send an overview of the garage and list bulky or heavy items before booking a 16-foot trailer." },
   { q: "Will a 16 ft dumpster work for a roof?", a: "For most residential roof tear-offs, yes. Shingles are heavy, so weight matters more than volume. Tell us the square footage and number of layers and we will confirm the fit and set your tonnage allowance before you book." },
-  { q: "What if my project is too big for one load?", a: "Call or text when it fills. We haul it, dump it, and bring it back, usually the same day, so you are never stuck waiting. We tell you up front if a project will likely need a second load." },
+  { q: "What if my project is too big for one load?", a: "Discuss the estimated volume and weight before booking. If the trailer is already full, stop loading and contact us about pickup." },
   { q: "How does dumpster weight work?", a: "Your flat rate includes a tonnage allowance. If a load runs heavy, the overage is billed per ton at a rate we give you before you book, so there are no mystery charges after pickup. Concrete, dirt, and brick hit the weight limit long before the trailer looks full." },
   { q: "When is junk removal a better deal than a dumpster?", a: "If you want it gone today without lifting anything, or you only have a few big items, our junk removal crew is often cheaper than a multi-day rental. If you want to load at your own pace over a few days, the dumpster wins." },
 ];
