@@ -1,13 +1,27 @@
 import Link from "next/link";
-import { site, areas, nav } from "@/lib/site";
+import { site, nav } from "@/lib/site";
+import { metroCities, northGaCities } from "@/lib/citiesData";
 import { Bear, Wordmark } from "@/components/Brand";
 import Icon from "@/components/Icon";
+
+// Linked from every page so crawlers reach the deeper service pages.
+const POPULAR = [
+  { label: "Furniture removal", href: "/junk-removal/furniture-removal" },
+  { label: "Appliance removal", href: "/junk-removal/appliance-removal" },
+  { label: "Garage cleanouts", href: "/junk-removal/garage-cleanout" },
+  { label: "Estate cleanouts", href: "/junk-removal/estate-cleanout" },
+  { label: "Hot tub removal", href: "/junk-removal/hot-tub-removal" },
+  { label: "Construction debris", href: "/junk-removal/construction-debris-removal" },
+  { label: "Renovation dumpster", href: "/dumpster-rental/renovation-dumpster" },
+  { label: "Junk removal cost", href: "/junk-removal-cost" },
+  { label: "Dumpster rental cost", href: "/dumpster-rental-cost" },
+];
 
 export default function SiteFooter() {
   return (
     <footer className="border-t-[3px] border-ink bg-ink text-bone">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr]">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_0.9fr_1.4fr]">
           <div>
             <div className="flex items-center gap-3">
               <span className="overflow-hidden rounded-xl border-2 border-bone/30">
@@ -16,7 +30,7 @@ export default function SiteFooter() {
               <Wordmark className="text-2xl" onDark />
             </div>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-bone/70">
-              Junk removal and dumpster rental for {site.regionLabel}. Upfront
+              Junk removal, dumpster rental, and demolition for {site.regionLabel}. Upfront
               pricing, on-time crews, and we keep what we can out of the landfill.
             </p>
             <div className="mt-6 flex flex-col gap-2 text-sm">
@@ -29,19 +43,28 @@ export default function SiteFooter() {
             <h3 className="eyebrow text-green">Explore</h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               {nav.map((n) => <li key={n.href}><Link href={n.href} className="text-bone/80 hover:text-green">{n.label}</Link></li>)}
+              <li><Link href="/about" className="text-bone/80 hover:text-green">About us</Link></li>
               <li><a href="/#quote" className="text-bone/80 hover:text-green">Get a free quote</a></li>
             </ul>
           </div>
           <div>
+            <h3 className="eyebrow text-green">Popular services</h3>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {POPULAR.map((p) => <li key={p.href}><Link href={p.href} className="text-bone/80 hover:text-green">{p.label}</Link></li>)}
+            </ul>
+          </div>
+          <div>
             <h3 className="eyebrow text-green">Service areas</h3>
-            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-bone/80">
-              {areas.map((a) => <li key={a}>{a}</li>)}
+            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm [&>li:last-child:nth-child(odd)]:col-span-2">
+              {[...metroCities, ...northGaCities].map((c) => (
+                <li key={c.slug}><Link href={`/service-areas/${c.slug}`} className="text-bone/80 hover:text-green">{c.name}</Link></li>
+              ))}
             </ul>
           </div>
         </div>
         <div className="mt-12 flex flex-col gap-2 border-t border-bone/15 pt-6 text-xs text-bone/50 sm:flex-row sm:items-center sm:justify-between">
-          <p>&copy; {new Date().getFullYear()} {site.name}. Licensed & insured.</p>
-          <p>Serving Metro Atlanta and North Georgia.</p>
+          <p>&copy; {new Date().getFullYear()} {site.legalName}. {site.name} is operated by {site.legalName}. Licensed & insured.</p>
+          <p>Serving north Atlanta and North Georgia.</p>
         </div>
       </div>
     </footer>
