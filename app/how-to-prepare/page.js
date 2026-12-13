@@ -9,7 +9,7 @@ import { site } from "@/lib/site";
 export const metadata = {
   title: "How to Prepare for Junk Removal or a Dumpster Drop",
   description:
-    "A quick prep guide for junk removal and dumpster rental in North Georgia. What to do before we arrive, what you can skip, and how to get the best flat price.",
+    "How to prepare for junk removal or a dumpster drop-off: what to do before we arrive, what you can skip, and how to keep the price down.",
   alternates: { canonical: "/how-to-prepare" },
   openGraph: {
     title: `How to Prepare for Pickup · ${site.name}`,
@@ -70,7 +70,7 @@ export default function HowToPreparePage() {
               <span className="mt-4 inline-flex items-center gap-2 rounded-full border-2 border-ink bg-bone px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wide text-ink">
                 Before we arrive
               </span>
-              <h1 className="mt-5 font-display text-[2.7rem] leading-[0.95] text-ink sm:text-6xl lg:text-7xl">HOW TO PREP FOR PICKUP.</h1>
+              <h1 className="mt-5 font-display text-[2.7rem] leading-[0.95] text-ink sm:text-6xl lg:text-7xl">How To Prep For Pickup.</h1>
               <p className="mt-5 max-w-2xl text-lg font-medium leading-relaxed text-ink/80">
                 Good news: there is almost nothing to do. Here is the short list for junk removal and for a dumpster drop, plus the stuff you can happily skip.
               </p>
@@ -82,11 +82,11 @@ export default function HowToPreparePage() {
         <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <div className="max-w-3xl">
             <p className="eyebrow text-green-deep">For junk removal</p>
-            <h2 className="mt-3 font-display text-4xl text-ink sm:text-5xl">DO THIS. SKIP THE REST.</h2>
+            <h2 className="mt-3 font-display text-4xl text-ink sm:text-5xl">Do This. Skip The Rest.</h2>
           </div>
           <div className="mt-10 grid gap-6 md:grid-cols-2">
             <div className="frame bg-green p-7">
-              <h3 className="font-display text-2xl tracking-tight text-ink">Worth doing</h3>
+              <h3 className="font-display text-2xl tracking-tight text-ink">Worth Doing</h3>
               <ul className="mt-4 space-y-3">
                 {JUNK_DO.map((i) => (
                   <li key={i.name} className="flex items-start gap-3">
@@ -97,7 +97,7 @@ export default function HowToPreparePage() {
               </ul>
             </div>
             <div className="frame bg-white p-7">
-              <h3 className="font-display text-2xl tracking-tight text-ink">Skip it, we've got it</h3>
+              <h3 className="font-display text-2xl tracking-tight text-ink">Skip It, We've Got It</h3>
               <ul className="mt-4 space-y-3">
                 {JUNK_SKIP.map((i) => (
                   <li key={i.name} className="flex items-start gap-3">
@@ -115,7 +115,7 @@ export default function HowToPreparePage() {
           <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
             <div className="max-w-3xl">
               <p className="eyebrow text-green">For a dumpster drop</p>
-              <h2 className="mt-3 font-display text-4xl sm:text-5xl">A FEW MINUTES OF PREP.</h2>
+              <h2 className="mt-3 font-display text-4xl sm:text-5xl">A Few Minutes Of Prep.</h2>
               <p className="mt-4 text-base leading-relaxed text-bone/80">Roll-offs are easy to host. A little planning on placement makes the drop and pickup smooth and protects your driveway.</p>
             </div>
             <div className="mt-10 grid gap-4 sm:grid-cols-3">
@@ -135,7 +135,7 @@ export default function HowToPreparePage() {
           <div className="mx-auto max-w-3xl px-4 py-20 sm:px-6">
             <div className="text-center">
               <p className="eyebrow text-green-deep">Questions</p>
-              <h2 className="mt-3 font-display text-5xl text-ink sm:text-6xl">BEFORE THE TRUCK COMES.</h2>
+              <h2 className="mt-3 font-display text-5xl text-ink sm:text-6xl">Before The Truck Comes.</h2>
             </div>
             <div className="mt-10 space-y-4">
               {FAQS.map((f) => (
@@ -181,7 +181,7 @@ function QuoteBand() {
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
           <p className="eyebrow text-ink/70">Free, no obligation</p>
-          <h2 className="mt-3 font-display text-5xl text-ink sm:text-6xl">READY WHEN YOU ARE.</h2>
+          <h2 className="mt-3 font-display text-5xl text-ink sm:text-6xl">Ready When You Are.</h2>
           <p className="mt-4 max-w-md text-base leading-relaxed text-ink/80">
             Send a photo and pick a slot. We handle the lifting, the loading, and the cleanup, you barely have to lift a finger.
           </p>

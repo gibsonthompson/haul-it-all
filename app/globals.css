@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------
-   Haul It All — v3 "screenprint" direction
+   Haul It All, v3 "screenprint" direction
    Pulled straight from the logo: that exact bright green, heavy
    black, and off-white. Bold poster energy. Anton headlines,
    thick black frames, the dancing bear out front.
 --------------------------------------------------------------- */
 @theme {
-  --color-green: #7fd957;        /* exact logo green — bear sits seamlessly on it */
+  --color-green: #7fd957;        /* exact logo green, bear sits seamlessly on it */
   --color-green-deep: #2c7a1a;   /* green that passes contrast on light */
   --color-ink: #121110;          /* heavy near-black */
   --color-ink-soft: #47443c;
@@ -81,3 +81,6 @@ body {
   .rise { animation: none; }
   html { scroll-behavior: auto; }
 }
+/* Balanced headline wrapping: no single word stranded on the last line. */
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }

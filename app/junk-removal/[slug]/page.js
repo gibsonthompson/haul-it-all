@@ -5,7 +5,8 @@ import SiteFooter from "@/components/SiteFooter";
 import QuoteForm from "@/components/QuoteForm";
 import Icon from "@/components/Icon";
 import { Bear } from "@/components/Brand";
-import { JsonLd } from "@/lib/schema";
+import { JsonLd, ORG_ID, servedAreas } from "@/lib/schema";
+import CityLinks from "@/components/CityLinks";
 import { site } from "@/lib/site";
 import { junkServices, junkServiceSlugs, getJunkService } from "@/lib/junkServicesData";
 
@@ -13,8 +14,9 @@ export function generateStaticParams() {
   return junkServiceSlugs.map((slug) => ({ slug }));
 }
 
-export function generateMetadata({ params }) {
-  const svc = getJunkService(params.slug);
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const svc = getJunkService(slug);
   if (!svc) return {};
   return {
     title: svc.metaTitle,
@@ -30,8 +32,9 @@ export function generateMetadata({ params }) {
   };
 }
 
-export default function JunkServicePage({ params }) {
-  const svc = getJunkService(params.slug);
+export default async function JunkServicePage({ params }) {
+  const { slug } = await params;
+  const svc = getJunkService(slug);
   if (!svc) notFound();
 
   const url = `${site.url}/junk-removal/${svc.slug}`;
@@ -44,8 +47,8 @@ export default function JunkServicePage({ params }) {
         name: svc.name,
         serviceType: svc.name,
         description: svc.metaDescription,
-        provider: { "@type": "LocalBusiness", name: site.name, telephone: site.phone, url: site.url },
-        areaServed: { "@type": "GeoCircle", geoMidpoint: { "@type": "GeoCoordinates", latitude: site.geo?.lat, longitude: site.geo?.lng }, geoRadius: site.geo?.radiusMeters },
+        provider: { "@id": ORG_ID },
+        areaServed: servedAreas(),
         url,
       },
       {
@@ -148,7 +151,7 @@ export default function JunkServicePage({ params }) {
           <div className="grid gap-6 md:grid-cols-2">
             <div className="frame bg-bone p-8">
               <p className="eyebrow text-green-deep">What it costs</p>
-              <h2 className="mt-3 font-display text-3xl text-ink sm:text-4xl">PRICED BY THE LOAD, NOT BY GUESSWORK.</h2>
+              <h2 className="mt-3 font-display text-3xl text-ink sm:text-4xl">Priced By The Load, Not By Guesswork.</h2>
               <p className="mt-4 text-base leading-relaxed text-ink-soft">{svc.priceNote}</p>
               <Link href="/junk-removal-cost" className="mt-6 inline-flex w-fit items-center gap-2 rounded-full border-2 border-ink bg-green px-5 py-2.5 text-sm font-extrabold text-ink transition-colors hover:bg-ink hover:text-green">
                 See full pricing guide <Icon name="arrow" className="h-4 w-4" />
@@ -156,7 +159,7 @@ export default function JunkServicePage({ params }) {
             </div>
             <div className="frame bg-white p-8">
               <p className="eyebrow text-green-deep">Where it goes</p>
-              <h2 className="mt-3 font-display text-3xl text-ink sm:text-4xl">LANDFILL LAST, ALWAYS.</h2>
+              <h2 className="mt-3 font-display text-3xl text-ink sm:text-4xl">Landfill Last, Always.</h2>
               <p className="mt-4 text-base leading-relaxed text-ink-soft">{svc.donation}</p>
               <div className="mt-6 flex flex-wrap gap-2">
                 {["Local donations", "Recycling first", "Receipts on request"].map((t) => (
@@ -164,6 +167,16 @@ export default function JunkServicePage({ params }) {
                 ))}
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* Towns */}
+        <section className="border-t-[3px] border-ink bg-ink text-bone">
+          <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+            <p className="eyebrow text-green">Near you</p>
+            <h2 className="mt-3 font-display text-4xl sm:text-5xl">{svc.name} Near You</h2>
+            <p className="mt-3 max-w-2xl text-base text-bone/75">Available in 25 towns across the north Atlanta suburbs and North Georgia, with same-week scheduling.</p>
+            <div className="mt-8"><CityLinks label={svc.name} dark /></div>
           </div>
         </section>
 
@@ -175,7 +188,7 @@ export default function JunkServicePage({ params }) {
           <div className="mx-auto max-w-3xl px-4 py-20 sm:px-6">
             <div className="text-center">
               <p className="eyebrow text-green-deep">Questions</p>
-              <h2 className="mt-3 font-display text-5xl text-ink sm:text-6xl">GOOD TO KNOW.</h2>
+              <h2 className="mt-3 font-display text-5xl text-ink sm:text-6xl">Good To Know.</h2>
             </div>
             <div className="mt-10 space-y-4">
               {svc.faqs.map((f) => (
@@ -221,7 +234,7 @@ function QuoteBand() {
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
           <p className="eyebrow text-ink/70">Free, no obligation</p>
-          <h2 className="mt-3 font-display text-5xl text-ink sm:text-6xl">GET YOUR PRICE IN MINUTES.</h2>
+          <h2 className="mt-3 font-display text-5xl text-ink sm:text-6xl">Get Your Price In Minutes.</h2>
           <p className="mt-4 max-w-md text-base leading-relaxed text-ink/80">
             Tell us what you have got, add a photo if you have one, and we will come back with a real, flat price. No runaround, no surprise fees.
           </p>

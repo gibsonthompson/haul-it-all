@@ -16,6 +16,7 @@ const STATIC_PAGES = [
   { path: "/junk-removal", priority: 0.9, changeFrequency: "weekly" },
   { path: "/dumpster-rental", priority: 0.9, changeFrequency: "weekly" },
   { path: "/demolition", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/about", priority: 0.6, changeFrequency: "monthly" },
   { path: "/service-areas", priority: 0.8, changeFrequency: "monthly" },
   { path: "/junk-removal-cost", priority: 0.8, changeFrequency: "monthly" },
   { path: "/dumpster-rental-cost", priority: 0.8, changeFrequency: "monthly" },

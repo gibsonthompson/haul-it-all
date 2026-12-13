@@ -7,9 +7,9 @@ import { JsonLd } from "@/lib/schema";
 import { site } from "@/lib/site";
 
 export const metadata = {
-  title: "How Much Does Junk Removal Cost? North Georgia Pricing Guide",
+  title: "How Much Does Junk Removal Cost Near Atlanta?",
   description:
-    "A straight answer on junk removal pricing in Gainesville and North Georgia. Load-based pricing, common item ranges, and what actually drives the number. No surprise fees, ever.",
+    "How junk removal is priced near Atlanta: you pay for how much of the truck your items fill, with a flat price set before we start. No surprise fees.",
   alternates: { canonical: "/junk-removal-cost" },
   openGraph: {
     title: `How Much Does Junk Removal Cost? · ${site.name}`,
@@ -71,7 +71,7 @@ export default function JunkRemovalCostPage() {
               <span className="mt-4 inline-flex items-center gap-2 rounded-full border-2 border-ink bg-bone px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wide text-ink">
                 Pricing guide
               </span>
-              <h1 className="mt-5 font-display text-[2.8rem] leading-[0.95] text-ink sm:text-6xl lg:text-7xl">HOW MUCH DOES JUNK REMOVAL COST?</h1>
+              <h1 className="mt-5 font-display text-[2.8rem] leading-[0.95] text-ink sm:text-6xl lg:text-7xl">How Much Does Junk Removal Cost?</h1>
               <p className="mt-5 max-w-2xl text-lg font-medium leading-relaxed text-ink/80">
                 The honest answer: most North Georgia jobs run between $150 for a single item and $850 for a full truck. Here is exactly what sets your number, and why you will never see a surprise fee from us.
               </p>
@@ -83,7 +83,7 @@ export default function JunkRemovalCostPage() {
         <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <div className="max-w-3xl">
             <p className="eyebrow text-green-deep">Priced by the load</p>
-            <h2 className="mt-3 font-display text-4xl text-ink sm:text-5xl">WHAT YOU PAY IS WHAT YOU FILL.</h2>
+            <h2 className="mt-3 font-display text-4xl text-ink sm:text-5xl">What You Pay Is What You Fill.</h2>
             <p className="mt-4 text-base leading-relaxed text-ink-soft">
               Junk removal is priced by volume, how much space your stuff takes on the truck. We show up, you point, we load, and the price tracks how full the truck gets. Clearing everything in one trip almost always beats paying for two.
             </p>
@@ -106,7 +106,7 @@ export default function JunkRemovalCostPage() {
         <section className="border-y-[3px] border-ink bg-green">
           <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
             <p className="eyebrow text-ink/70">Common items</p>
-            <h2 className="mt-3 font-display text-5xl text-ink sm:text-6xl">WHAT PEOPLE HAUL MOST.</h2>
+            <h2 className="mt-3 font-display text-5xl text-ink sm:text-6xl">What People Haul Most.</h2>
             <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {ITEMS.map((it) => (
                 <div key={it.name} className="flex items-center justify-between gap-4 rounded-2xl border-2 border-ink bg-bone p-5">
@@ -122,7 +122,7 @@ export default function JunkRemovalCostPage() {
         <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
           <div className="max-w-3xl">
             <p className="eyebrow text-green-deep">What moves the number</p>
-            <h2 className="mt-3 font-display text-4xl text-ink sm:text-5xl">THREE THINGS SET YOUR PRICE.</h2>
+            <h2 className="mt-3 font-display text-4xl text-ink sm:text-5xl">Three Things Set Your Price.</h2>
           </div>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {[
@@ -138,7 +138,7 @@ export default function JunkRemovalCostPage() {
           </div>
           <div className="mt-10 frame bg-ink p-8 text-bone sm:p-10">
             <p className="eyebrow text-green">The Haul It All promise</p>
-            <h2 className="mt-3 font-display text-3xl sm:text-4xl">THE PRICE WE QUOTE IS THE PRICE YOU PAY.</h2>
+            <h2 className="mt-3 font-display text-3xl sm:text-4xl">The Price We Quote Is The Price You Pay.</h2>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-bone/80">
               Plenty of haulers lowball the quote and pad the invoice once the truck is loaded. We do not. You get one real, flat number up front, with the lifting, stairs, and cleanup already included. If we cannot give you a fair price, we will tell you straight.
             </p>
@@ -155,7 +155,7 @@ export default function JunkRemovalCostPage() {
           <div className="mx-auto max-w-3xl px-4 py-20 sm:px-6">
             <div className="text-center">
               <p className="eyebrow text-green-deep">Questions</p>
-              <h2 className="mt-3 font-display text-5xl text-ink sm:text-6xl">PRICING, ANSWERED.</h2>
+              <h2 className="mt-3 font-display text-5xl text-ink sm:text-6xl">Pricing, Answered.</h2>
             </div>
             <div className="mt-10 space-y-4">
               {FAQS.map((f) => (
@@ -193,7 +193,7 @@ function QuoteBand() {
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
           <p className="eyebrow text-ink/70">Free, no obligation</p>
-          <h2 className="mt-3 font-display text-5xl text-ink sm:text-6xl">GET YOUR REAL PRICE.</h2>
+          <h2 className="mt-3 font-display text-5xl text-ink sm:text-6xl">Get Your Real Price.</h2>
           <p className="mt-4 max-w-md text-base leading-relaxed text-ink/80">
             Send a photo of what you need gone and we will come back with a flat number in minutes. No runaround, no surprise fees.
           </p>

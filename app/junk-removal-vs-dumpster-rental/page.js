@@ -9,7 +9,7 @@ import { site } from "@/lib/site";
 export const metadata = {
   title: "Junk Removal vs Dumpster Rental: Which Is Cheaper?",
   description:
-    "Should you hire a junk removal crew or rent a dumpster? A straight comparison of cost, effort, and timing so you pick the option that actually saves you money in North Georgia.",
+    "Junk removal or a dumpster rental? Compare cost, effort, and timing so you pick the cheaper option for your project in north Atlanta.",
   alternates: { canonical: "/junk-removal-vs-dumpster-rental" },
   openGraph: {
     title: `Junk Removal vs Dumpster Rental · ${site.name}`,
@@ -53,7 +53,7 @@ export default function JunkVsDumpsterPage() {
               <span className="mt-4 inline-flex items-center gap-2 rounded-full border-2 border-ink bg-bone px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wide text-ink">
                 The decision
               </span>
-              <h1 className="mt-5 font-display text-[2.8rem] leading-[0.95] text-ink sm:text-6xl lg:text-7xl">JUNK REMOVAL OR DUMPSTER RENTAL?</h1>
+              <h1 className="mt-5 font-display text-[2.8rem] leading-[0.95] text-ink sm:text-6xl lg:text-7xl">Junk Removal Or Dumpster Rental?</h1>
               <p className="mt-5 max-w-2xl text-lg font-medium leading-relaxed text-ink/80">
                 Both get the mess gone. The right one comes down to a single question: do you want to do the lifting, or should we? Here is how to pick the cheaper path for your project.
               </p>
@@ -67,7 +67,7 @@ export default function JunkVsDumpsterPage() {
             {/* Junk removal */}
             <div className="flex flex-col frame bg-green p-8">
               <span className="eyebrow text-ink/70">We do the work</span>
-              <h2 className="mt-2 font-display text-4xl tracking-tight text-ink">JUNK REMOVAL</h2>
+              <h2 className="mt-2 font-display text-4xl tracking-tight text-ink">Junk Removal</h2>
               <p className="mt-3 text-sm leading-relaxed text-ink/80">You point, we lift, load, and haul. Gone the same week, and you never touch a thing.</p>
               <p className="mt-6 text-xs font-extrabold uppercase tracking-widest text-ink/70">Best when</p>
               <ul className="mt-3 space-y-2.5">
@@ -84,7 +84,7 @@ export default function JunkVsDumpsterPage() {
             {/* Dumpster */}
             <div className="flex flex-col frame bg-ink p-8 text-bone">
               <span className="eyebrow text-green">You fill it, we haul it</span>
-              <h2 className="mt-2 font-display text-4xl tracking-tight">DUMPSTER RENTAL</h2>
+              <h2 className="mt-2 font-display text-4xl tracking-tight">Dumpster Rental</h2>
               <p className="mt-3 text-sm leading-relaxed text-bone/75">A driveway-friendly roll-off dropped when you need it. Load it on your own time, we take it away.</p>
               <p className="mt-6 text-xs font-extrabold uppercase tracking-widest text-green">Best when</p>
               <ul className="mt-3 space-y-2.5">
@@ -106,7 +106,7 @@ export default function JunkVsDumpsterPage() {
           <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
             <div className="max-w-3xl">
               <p className="eyebrow text-green-deep">The money question</p>
-              <h2 className="mt-3 font-display text-4xl text-ink sm:text-5xl">SO WHICH ONE IS CHEAPER?</h2>
+              <h2 className="mt-3 font-display text-4xl text-ink sm:text-5xl">So Which One Is Cheaper?</h2>
               <p className="mt-4 text-base leading-relaxed text-ink-soft">
                 It comes down to who does the loading. If the pile is ready and you want it gone in one trip, junk removal usually wins on both cost and time, because you only pay for the space it fills. If you are working through a project over days and do not mind loading it yourself, a dumpster often costs less per load. The break-even is your time and your back.
               </p>
@@ -141,7 +141,7 @@ export default function JunkVsDumpsterPage() {
           <div className="mx-auto max-w-3xl px-4 py-20 sm:px-6">
             <div className="text-center">
               <p className="eyebrow text-green-deep">Questions</p>
-              <h2 className="mt-3 font-display text-5xl text-ink sm:text-6xl">STILL DECIDING?</h2>
+              <h2 className="mt-3 font-display text-5xl text-ink sm:text-6xl">Still Deciding?</h2>
             </div>
             <div className="mt-10 space-y-4">
               {FAQS.map((f) => (
@@ -179,7 +179,7 @@ function QuoteBand() {
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
           <p className="eyebrow text-ink/70">Free, no obligation</p>
-          <h2 className="mt-3 font-display text-5xl text-ink sm:text-6xl">NOT SURE? JUST ASK.</h2>
+          <h2 className="mt-3 font-display text-5xl text-ink sm:text-6xl">Not Sure? Just Ask.</h2>
           <p className="mt-4 max-w-md text-base leading-relaxed text-ink/80">
             Tell us about your project and we will tell you honestly which option saves you money. We do both, so we have no reason to steer you wrong.
           </p>

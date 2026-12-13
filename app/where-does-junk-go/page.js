@@ -7,9 +7,9 @@ import { JsonLd } from "@/lib/schema";
 import { site } from "@/lib/site";
 
 export const metadata = {
-  title: "Where Does Your Junk Actually Go? Donation & Recycling First",
+  title: "Where Does Your Junk Go? Donation & Recycling First",
   description:
-    "What happens to your stuff after pickup in North Georgia. We sort every load, donate what we can, recycle, and send only the rest to the landfill.",
+    "What happens to your stuff after pickup in north Atlanta and North Georgia. We sort every load, donate what we can, recycle, and send only the rest to the landfill.",
   alternates: { canonical: "/where-does-junk-go" },
   openGraph: {
     title: `Where Does Your Junk Go? · ${site.name}`,
@@ -60,7 +60,7 @@ export default function WhereDoesJunkGoPage() {
               <span className="mt-4 inline-flex items-center gap-2 rounded-full border-2 border-ink bg-bone px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wide text-ink">
                 Donation-first disposal
               </span>
-              <h1 className="mt-5 font-display text-[2.7rem] leading-[0.95] text-ink sm:text-6xl lg:text-7xl">WHERE DOES YOUR JUNK ACTUALLY GO?</h1>
+              <h1 className="mt-5 font-display text-[2.7rem] leading-[0.95] text-ink sm:text-6xl lg:text-7xl">Where Does Your Junk Actually Go?</h1>
               <p className="mt-5 max-w-2xl text-lg font-medium leading-relaxed text-ink/80">
                 Plenty of what people call junk still has life left in it. We sort every load so donation comes first, recycling second, and the landfill dead last.
               </p>
@@ -72,7 +72,7 @@ export default function WhereDoesJunkGoPage() {
         <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
           <div className="max-w-3xl">
             <p className="eyebrow text-green-deep">The path your stuff takes</p>
-            <h2 className="mt-3 font-display text-4xl text-ink sm:text-5xl">LANDFILL LAST, ALWAYS.</h2>
+            <h2 className="mt-3 font-display text-4xl text-ink sm:text-5xl">Landfill Last, Always.</h2>
           </div>
           <div className="mt-10 grid gap-6 md:grid-cols-2">
             {STEPS.map((s) => (
@@ -92,7 +92,7 @@ export default function WhereDoesJunkGoPage() {
           <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
             <div className="max-w-3xl">
               <p className="eyebrow text-green">Why we bother</p>
-              <h2 className="mt-3 font-display text-4xl sm:text-5xl">GOOD FOR YOUR SPACE, BETTER FOR NORTH GEORGIA.</h2>
+              <h2 className="mt-3 font-display text-4xl sm:text-5xl">Good For Your Space, Better For North Georgia.</h2>
               <p className="mt-4 text-base leading-relaxed text-bone/80">
                 Hauling is easy. Hauling responsibly takes an extra step, and it is one we take on every job. Donating usable goods helps local families, recycling keeps metal and electronics out of the ground, and it means the load headed to the landfill is as small as it can be. You get your space back, and less of it ends up buried.
               </p>
@@ -111,7 +111,7 @@ export default function WhereDoesJunkGoPage() {
           <div className="mx-auto max-w-3xl px-4 py-20 sm:px-6">
             <div className="text-center">
               <p className="eyebrow text-green-deep">Questions</p>
-              <h2 className="mt-3 font-display text-5xl text-ink sm:text-6xl">GOOD TO KNOW.</h2>
+              <h2 className="mt-3 font-display text-5xl text-ink sm:text-6xl">Good To Know.</h2>
             </div>
             <div className="mt-10 space-y-4">
               {FAQS.map((f) => (
@@ -149,7 +149,7 @@ function QuoteBand() {
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
           <p className="eyebrow text-ink/70">Free, no obligation</p>
-          <h2 className="mt-3 font-display text-5xl text-ink sm:text-6xl">CLEAR IT OUT THE RIGHT WAY.</h2>
+          <h2 className="mt-3 font-display text-5xl text-ink sm:text-6xl">Clear It Out The Right Way.</h2>
           <p className="mt-4 max-w-md text-base leading-relaxed text-ink/80">
             Send a photo of what you need gone. We will haul it, donate and recycle what we can, and give you a flat price up front.
           </p>
