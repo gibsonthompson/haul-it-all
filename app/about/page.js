@@ -10,7 +10,7 @@ import { canonicalUrl, site, areas } from "@/lib/site";
 const path = "/about";
 
 export const metadata = marketingMetadata({
-  title: { absolute: "About Haul It All | Operated By ALJ Management LLC" },
+  title: { absolute: "About Haul It All | Family-Owned Junk Removal in Lawrenceville" },
   description: "Haul It All, operated by ALJ Management LLC, takes junk removal, dumpster trailer rental and light demolition requests around Lawrenceville and metro Atlanta.",
   path,
 });

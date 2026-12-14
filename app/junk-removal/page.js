@@ -12,7 +12,7 @@ const path = "/junk-removal";
 const name = "Junk Removal";
 const description = "Request crew pickup for furniture, appliances, cleanouts or debris in Lawrenceville and nearby metro Atlanta communities.";
 
-export const metadata = marketingMetadata({ title: "Junk Removal in Metro Atlanta", description, path });
+export const metadata = marketingMetadata({ title: "Junk Removal in Lawrenceville & Metro Atlanta", description, path });
 
 const groups = [
   {

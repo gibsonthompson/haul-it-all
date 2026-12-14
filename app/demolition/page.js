@@ -11,7 +11,7 @@ const path = "/demolition";
 const name = "Light Demolition";
 const description = "Request a light demolition assessment for a shed, deck or fence in Lawrenceville or nearby metro Atlanta. Share site access and attachments.";
 
-export const metadata = marketingMetadata({ title: "Light Demolition in Metro Atlanta", description, path });
+export const metadata = marketingMetadata({ title: "Light Demolition in Lawrenceville & Metro Atlanta", description, path });
 
 const demoFaqs = [
   { q: "What kinds of demolition can I request?", a: "Ask about light teardown for sheds, decks and fences. Photos of the structure and access help us determine whether the job is within scope." },

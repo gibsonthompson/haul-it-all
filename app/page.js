@@ -9,7 +9,7 @@ import { JsonLd, ORG_ID, faqSchema, marketingMetadata } from "@/lib/schema";
 import { canonicalUrl, faqs, site, steps } from "@/lib/site";
 
 export const metadata = marketingMetadata({
-  title: { absolute: "Junk Removal & Dumpster Rental in Lawrenceville & Metro Atlanta | Haul It All" },
+  title: { absolute: "Junk Removal & Dumpster Rental in Lawrenceville, GA | Haul It All" },
   description: "Request junk removal, 16-foot dumpster trailer rental or light demolition in Lawrenceville, Gwinnett County and nearby metro Atlanta communities.",
   path: "/",
 });

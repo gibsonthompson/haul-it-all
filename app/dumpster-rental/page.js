@@ -12,7 +12,7 @@ const path = "/dumpster-rental";
 const name = "Dumpster Rental";
 const description = "Request a 16-foot dumpster trailer rental in Lawrenceville or nearby metro Atlanta. Confirm placement, materials, weight limits and pickup terms.";
 
-export const metadata = marketingMetadata({ title: "16-Foot Dumpster Trailer Rental in Metro Atlanta", description, path });
+export const metadata = marketingMetadata({ title: "Dumpster Rental in Lawrenceville & Metro Atlanta", description, path });
 
 const useCases = {
   "cleanout-dumpster": ["Home Cleanouts", "List bulky furniture and the rooms you plan to clear."],

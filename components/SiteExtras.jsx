@@ -80,7 +80,6 @@ export function LinkCards({ links, className = "mt-6" }) {
 const PHOTOS = [
   { src: "/images/dumpster-rental-driveway.jpg", alt: "Haul It All dump trailer parked in a home driveway", caption: "Driveway Drop-Off", pos: "50% 60%" },
   { src: "/images/dumpster-full-load.jpg", alt: "Dump trailer loaded with boxes and household junk", caption: "Household Cleanout Load", pos: "50% 50%" },
-  { before: "/images/garage-before.jpg", after: "/images/garage-after.jpg", alt: "Garage before and after a Haul It All cleanout", caption: "Garage Cleanout, Before & After" },
   { src: "/images/junk-haul-furniture.webp", alt: "Office chairs, boxes and bags loaded for junk removal", caption: "Furniture Haul-Away", pos: "50% 75%" },
   { src: "/images/dump-trailer-doors-open.jpg", alt: "Dump trailer with rear barn doors open for loading", caption: "Barn Doors For Easy Loading", pos: "50% 55%" },
   { src: "/images/dump-trailer-empty-driveway.jpg", alt: "Empty dump trailer bed with steel floor", caption: "Clean, Empty Bed", pos: "50% 50%" },
@@ -89,18 +88,6 @@ const PHOTOS = [
 ];
 
 function Tile({ photo }) {
-  if (photo.before) {
-    return (
-      <div className="relative grid aspect-[4/5] grid-cols-2 gap-0.5 bg-ink">
-        {[["Before", photo.before], ["After", photo.after]].map(([label, src]) => (
-          <div key={label} className="relative">
-            <Image src={src} alt={`${photo.alt}: ${label.toLowerCase()}`} fill sizes="(min-width: 768px) 140px, 23vw" className="object-cover object-[50%_35%]" />
-            <span className="absolute left-1.5 top-1.5 rounded-full bg-ink px-2 py-0.5 text-[10px] font-extrabold text-green sm:text-xs">{label}</span>
-          </div>
-        ))}
-      </div>
-    );
-  }
   return (
     <div className="relative aspect-[4/5]">
       <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 768px) 270px, 45vw" className="object-cover" style={{ objectPosition: photo.pos }} />
@@ -124,7 +111,7 @@ export function PhotoGallery({ title = "Photos From Real Jobs", intro, className
         </div>
         <ul className={`mt-8 grid grid-cols-2 gap-3 ${cols}`}>
           {photos.map((photo) => (
-            <li key={photo.src || photo.before}>
+            <li key={photo.src}>
               <figure className="overflow-hidden rounded-2xl border-2 border-ink bg-ink">
                 <Tile photo={photo} />
                 <figcaption className="bg-bone px-3 py-2 text-xs font-extrabold sm:text-sm">{photo.caption}</figcaption>
