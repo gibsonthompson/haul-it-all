@@ -11,7 +11,7 @@ import {
   projectTitle,
   projectWidth,
 } from "@/components/ProjectPage";
-import { citySlugs, getCity } from "@/lib/citiesData";
+import { citySlugs, getCity, metroCities } from "@/lib/citiesData";
 import { breadcrumbSchema, faqSchema, JsonLd, marketingMetadata, serviceSchema } from "@/lib/schema";
 import { canonicalUrl } from "@/lib/site";
 
@@ -59,6 +59,11 @@ export default async function CityPage({ params }) {
   const { path, description, title } = getPageDetails(city);
   const trail = [{ name: "Home", path: "/" }, directory, { name: `${city.name}, GA`, path }];
   const faqs = [{ q: city.faq[0], a: city.faq[1] }];
+  const availabilityNote = city.slug === "lawrenceville"
+    ? "Lawrenceville and nearby Gwinnett County communities are our primary service area."
+    : metroCities.includes(city)
+      ? `Haul It All takes requests in ${city.name} as part of our Lawrenceville and metro Atlanta service area.`
+      : `Our main service area is Lawrenceville and metro Atlanta. For ${city.name}, we review requests by address and job type.`;
   const service = serviceSchema({ name: title, description, path });
   const localGuide = {
     "@context": "https://schema.org",
@@ -115,11 +120,9 @@ export default async function CityPage({ params }) {
             <Link className={`mt-4 inline-block ${projectLink}`} href={city.related[0]}>{city.related[1]}</Link>
           </div>
           <div className="border-l-4 border-green-deep pl-4 sm:pl-6">
-            <h3 className="font-display text-2xl !leading-tight">Check Where We Can Work</h3>
+            <h3 id="service-availability" className="font-display text-2xl !leading-tight">Check Service At Your Address</h3>
             <p className="mt-3 leading-relaxed text-ink-soft">
-              Haul It All takes requests for pickups, trailer rentals and light demolition assessments at addresses around {city.name}.
-              Share your city or ZIP code, the work you need and preferred dates so we can confirm availability.
-              Quote scope depends on the amount and type of material, handling, access and any approvals needed for the job.
+              {availabilityNote} Share the project ZIP code, the service you need and your preferred dates so we can confirm availability.
             </p>
           </div>
         </section>
