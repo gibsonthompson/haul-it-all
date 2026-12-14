@@ -26,6 +26,10 @@
 
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
+@media (width < 80rem) {
+  html { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+}
+
 body {
   background-color: var(--color-bone);
   color: var(--color-ink);

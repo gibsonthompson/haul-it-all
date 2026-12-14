@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 
 export const projectWidth = "mx-auto max-w-6xl px-4 sm:px-6";
 export const projectTitle = "font-display text-3xl !leading-[1.08] sm:text-5xl";
-export const projectHeroTitle = "font-display text-[2.65rem] !leading-[1.04] sm:text-6xl";
+export const projectHeroTitle = "font-display text-[clamp(2.25rem,10vw,2.65rem)] !leading-[1.04] sm:text-6xl";
 export const projectLink = "font-extrabold underline decoration-2 underline-offset-4 hover:decoration-green-deep";
 
 export function QuoteActions({ dark = false }) {
