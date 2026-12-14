@@ -10,7 +10,7 @@ const path = "/about";
 
 export const metadata = marketingMetadata({
   title: { absolute: "About Haul It All | Operated By ALJ Management LLC" },
-  description: "Haul It All, operated by ALJ Management LLC, takes junk removal, dumpster trailer rental and light demolition requests in North Georgia.",
+  description: "Haul It All, operated by ALJ Management LLC, takes junk removal, dumpster trailer rental and light demolition requests around Lawrenceville and metro Atlanta.",
   path,
 });
 
@@ -50,12 +50,12 @@ export default function AboutPage() {
                 <Link href="/" className="hover:text-ink">Home</Link><span>/</span><span className="text-ink">About</span>
               </nav>
               <span className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-bone px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wide text-ink">
-                North Atlanta & North Georgia
+                Lawrenceville &amp; Metro Atlanta
               </span>
               <h1 className="mt-5 font-display text-[3.2rem] leading-[0.95] text-ink sm:text-6xl lg:text-7xl">About Haul It All</h1>
               <p className="mt-5 max-w-lg text-lg font-medium leading-relaxed text-ink/80">
                 Haul It All takes requests for junk removal, dumpster trailer rental and light demolition
-                around Gainesville, Lake Lanier and the northern Atlanta suburbs.
+                around Lawrenceville, Gwinnett County and nearby metro Atlanta communities.
               </p>
             </div>
             <div className="flex justify-center lg:justify-end">
@@ -81,7 +81,7 @@ export default function AboutPage() {
                 </p>
                 <p>
                   {site.name} is operated by {site.legalName}, and we serve homeowners,
-                  landlords, property managers and contractors in North Georgia and the northern Atlanta suburbs.
+                  landlords, property managers and contractors around Lawrenceville and metro Atlanta.
                 </p>
               </div>
             </div>
@@ -145,10 +145,9 @@ export default function AboutPage() {
         <section className="border-y-[3px] border-ink bg-ink text-bone">
           <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
             <p className="eyebrow text-green">Where we work</p>
-            <h2 className="mt-3 font-display text-4xl sm:text-5xl">North Atlanta & North Georgia</h2>
+            <h2 className="mt-3 font-display text-4xl sm:text-5xl">Lawrenceville &amp; Metro Atlanta</h2>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-bone/75">
-              From the north metro suburbs up through Gainesville, Hall County, and
-              the Lake Lanier area. Share your ZIP code so we can check your address.
+              Start with the <Link href="/service-areas/lawrenceville" className="font-bold underline hover:text-green">Lawrenceville service guide</Link> for local pickup information. The directory also covers nearby metro Atlanta and other North Georgia communities. Share your ZIP code so we can check your address.
             </p>
             <ul className="mt-8 flex flex-wrap gap-2">
               {areas.map((a) => (

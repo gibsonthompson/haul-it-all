@@ -4,7 +4,7 @@
 import { canonicalUrl, site, faqs, demolitionServices } from "@/lib/site";
 import { junkServices } from "@/lib/junkServicesData";
 import { dumpsterServices } from "@/lib/dumpsterServicesData";
-import { cities } from "@/lib/citiesData";
+import { metroCities, northGaCities } from "@/lib/citiesData";
 import { customerGuides } from "@/lib/guidesData";
 
 export const dynamic = "force-static";
@@ -14,13 +14,15 @@ export function GET() {
   const junk = Object.values(junkServices).map((s) => `- [${s.name}](${u}/junk-removal/${s.slug})`).join("\n");
   const dumpster = Object.values(dumpsterServices).map((s) => `- [${s.name}](${u}/dumpster-rental/${s.slug})`).join("\n");
   const demo = demolitionServices.map((d) => `- ${d.name}: ${d.blurb}`).join("\n");
-  const cityLinks = Object.values(cities).map((c) => `- [${c.name}, GA](${u}/service-areas/${c.slug})`).join("\n");
+  const cityLink = ({ name, slug }) => `- [${name}, GA](${u}/service-areas/${slug})`;
+  const metroLinks = metroCities.map(cityLink).join("\n");
+  const cityLinks = northGaCities.map(cityLink).join("\n");
   const guides = customerGuides.map(({ title, path }) => `- [${title}](${canonicalUrl(path)})`).join("\n");
   const faq = faqs.map((f) => `Q: ${f.q}\nA: ${f.a}`).join("\n\n");
 
   const body = `# ${site.name}
 
-> ${site.name} provides junk removal, 16-foot dumpster trailer rental and light demolition in Gainesville, the Lake Lanier area and the northern Atlanta suburbs.
+> ${site.name} takes requests for junk removal, 16-foot dumpster trailer rental and light demolition around Lawrenceville, Gwinnett County and nearby metro Atlanta communities.
 
 ## Key facts
 - Business: ${site.name} (operated by ${site.legalName})
@@ -50,7 +52,10 @@ ${demo}
 ## Guides
 ${guides}
 
-## Town pages
+## Metro Atlanta city guides
+${metroLinks}
+
+## Additional North Georgia city guides
 ${cityLinks}
 
 ## Frequently asked questions

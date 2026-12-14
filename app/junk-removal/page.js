@@ -9,9 +9,9 @@ import { junkFaqs } from "@/lib/site";
 
 const path = "/junk-removal";
 const name = "Junk Removal";
-const description = "Request junk removal for furniture, appliances, cleanouts or debris in Gainesville, the Lake Lanier area and the northern Atlanta suburbs.";
+const description = "Request crew pickup for furniture, appliances, cleanouts or debris in Lawrenceville and nearby metro Atlanta communities.";
 
-export const metadata = marketingMetadata({ title: "Junk Removal in North Georgia", description, path });
+export const metadata = marketingMetadata({ title: "Junk Removal in Metro Atlanta", description, path });
 
 const groups = [
   {
@@ -42,8 +42,8 @@ export default function JunkRemovalPage() {
         <section className="bg-green">
           <div className={`${projectWidth} grid gap-7 py-10 md:grid-cols-[1.2fr_0.8fr] md:items-center lg:py-14`}>
             <div>
-              <h1 className={projectHeroTitle}>Junk Removal In North Georgia</h1>
-              <p className="mt-5 max-w-lg text-lg leading-relaxed">Get bulky items out of the house or clear enough room to use your garage again. Haul It All brings a crew to lift, load and haul away the items you identify. Request a pickup in Gainesville, around Lake Lanier or in the northern Atlanta suburbs.</p>
+              <h1 className={projectHeroTitle}>Junk Removal In Metro Atlanta</h1>
+              <p className="mt-5 max-w-lg text-lg leading-relaxed">Get bulky items out of the house or clear enough room to use your garage again. Haul It All brings a crew to lift, load and haul away the items you identify. For Lawrenceville and nearby metro Atlanta pickups, include your ZIP code and any stairs, parking restrictions or long carries.</p>
               <QuoteActions />
             </div>
             <figure className="frame relative aspect-[4/3] overflow-hidden bg-ink">
@@ -108,7 +108,7 @@ export default function JunkRemovalPage() {
         <section className={`${projectWidth} pt-12`}>
           <h2 className={projectTitle}>Check Pickup Availability In Your Area</h2>
           <p className="mt-4 max-w-2xl leading-relaxed text-ink-soft">
-            Start with <Link href="/service-areas/gainesville" className={projectLink}>Gainesville</Link>, <Link href="/service-areas/oakwood" className={projectLink}>Oakwood</Link> or <Link href="/service-areas/flowery-branch" className={projectLink}>Flowery Branch</Link>, or see <Link href="/service-areas" className={projectLink}>all listed service areas</Link>. Include your ZIP code so we can discuss pickup at your address.
+            Start with <Link href="/service-areas/lawrenceville" className={projectLink}>Lawrenceville</Link>, <Link href="/service-areas/duluth" className={projectLink}>Duluth</Link> or <Link href="/service-areas/suwanee" className={projectLink}>Suwanee</Link>, or see <Link href="/service-areas" className={projectLink}>all listed service areas</Link>. Include your ZIP code so we can discuss pickup at your address.
           </p>
         </section>
         <ProjectFaq title="Junk Removal FAQs" items={junkFaqs} />

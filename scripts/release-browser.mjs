@@ -114,6 +114,21 @@ try {
       }
     }
   }
+  const noScript = await browser.newContext({ javaScriptEnabled: false });
+  try {
+    const page = await noScript.newPage();
+    const response = await page.goto(new URL("/", origin).href, { waitUntil: "domcontentloaded" });
+    assert.equal(response.status(), 200);
+    const faq = page.locator("main details").nth(1);
+    const answer = faq.locator("p");
+    assert((await answer.textContent()).trim(), "A closed FAQ must include its answer in the HTML");
+    assert.equal(await faq.getAttribute("open"), null);
+    await faq.locator("summary").click();
+    await answer.waitFor({ state: "visible" });
+    console.log("Closed FAQ content is present and expands without JavaScript.");
+  } finally {
+    await noScript.close();
+  }
   console.log(`Passed ${results.length} browser checks with ${results.filter((item) => item.quoteFixture).length} mocked quote scenarios.`);
 } finally {
   await writeFile(resolve(output, "browser.json"), JSON.stringify(results, null, 2) + "\n");

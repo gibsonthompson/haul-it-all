@@ -32,7 +32,7 @@ export default function SiteFooter() {
               <Wordmark className="text-2xl" onDark />
             </div>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-bone/70">
-              Junk removal, 16-foot dumpster trailer rental and light demolition in North Georgia and the northern Atlanta suburbs.
+              Junk removal, 16-foot dumpster trailer rental and light demolition around Lawrenceville and metro Atlanta.
             </p>
             <div className="mt-6 flex flex-col gap-2 text-sm">
               <a href={site.phoneHref} className="flex items-center gap-2 font-extrabold hover:text-green">
@@ -65,7 +65,7 @@ export default function SiteFooter() {
         </div>
         <div className="mt-12 flex flex-col gap-2 border-t border-bone/15 pt-6 text-xs text-bone/50 sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; {new Date().getFullYear()} {site.legalName}. {site.name} is operated by {site.legalName}.</p>
-          <p>Serving north Atlanta and North Georgia.</p>
+          <p>Request availability for your project address.</p>
         </div>
       </div>
     </footer>

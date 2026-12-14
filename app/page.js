@@ -7,8 +7,8 @@ import { JsonLd, ORG_ID, faqSchema, marketingMetadata } from "@/lib/schema";
 import { canonicalUrl, faqs, site, steps } from "@/lib/site";
 
 export const metadata = marketingMetadata({
-  title: { absolute: "Junk Removal & Dumpster Rental in North Georgia | Haul It All" },
-  description: "Get help with junk removal, 16-foot dumpster trailer rental and light demolition in Gainesville, the Lake Lanier area and the northern Atlanta suburbs.",
+  title: { absolute: "Junk Removal & Dumpster Rental in Lawrenceville & Metro Atlanta | Haul It All" },
+  description: "Request junk removal, 16-foot dumpster trailer rental or light demolition in Lawrenceville, Gwinnett County and nearby metro Atlanta communities.",
   path: "/",
 });
 
@@ -18,8 +18,8 @@ const options = [
 ];
 
 const communities = [
-  ["Gainesville", "gainesville"], ["Oakwood", "oakwood"], ["Flowery Branch", "flowery-branch"],
-  ["Buford", "buford"], ["Cumming", "cumming"], ["Suwanee", "suwanee"],
+  ["Lawrenceville", "lawrenceville"], ["Duluth", "duluth"], ["Suwanee", "suwanee"],
+  ["Norcross", "norcross"], ["Buford", "buford"], ["Johns Creek", "johns-creek"],
 ];
 
 export default function HomePage() {
@@ -32,11 +32,11 @@ export default function HomePage() {
         <section className="bg-green">
           <div className={`${projectWidth} grid items-center gap-7 py-10 md:grid-cols-[1.25fr_0.75fr] lg:py-14`}>
             <div>
-              <h1 className={projectHeroTitle}>Junk Removal &amp; Dumpster Rental In North Georgia</h1>
+              <h1 className={projectHeroTitle}>Junk Removal &amp; Dumpster Rental In Lawrenceville &amp; Metro Atlanta</h1>
               <p className="mt-5 max-w-xl text-lg leading-relaxed">
                 Haul It All helps you clear out a room, make space in the garage or plan for renovation debris.
                 Request a crew for junk removal, rent a 16-foot dumpster trailer to load yourself, or ask about light demolition.
-                We serve Gainesville, the Lake Lanier area and the northern Atlanta suburbs.
+                We take requests in Lawrenceville and nearby metro Atlanta communities. Share your ZIP code so we can confirm availability.
               </p>
               <QuoteActions />
             </div>
@@ -110,8 +110,8 @@ export default function HomePage() {
         </section>
 
         <section id="areas" className={`${projectWidth} scroll-mt-20 py-12 sm:py-16`}>
-          <h2 className={projectTitle}>Gainesville, Lake Lanier &amp; Nearby Communities</h2>
-          <p className="mt-4 max-w-2xl leading-relaxed text-ink-soft">We take requests around Gainesville and Lake Lanier and in the northern Atlanta suburbs. Share your city or ZIP code and the service you need so we can confirm availability for your address.</p>
+          <h2 className={projectTitle}>Lawrenceville, Gwinnett County &amp; Nearby Communities</h2>
+          <p className="mt-4 max-w-2xl leading-relaxed text-ink-soft">Start with Lawrenceville and the nearby city guides for local collection and drop-off information. For a crew pickup or trailer delivery, send your ZIP code and project details so we can confirm availability.</p>
           <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-3">
             {communities.map(([name, slug]) => <li key={slug}><Link className={projectLink} href={`/service-areas/${slug}`}>{name}</Link></li>)}
           </ul>

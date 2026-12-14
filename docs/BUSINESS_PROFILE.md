@@ -1,6 +1,10 @@
 # Haul It All | Business Profile & Fact Register
 Source: user-provided Claude handoff dated December 13, 2026 and partial GitHub source inspection. Reported facts are not independently verified operationally.
 
+## Current Service-Area Positioning
+
+Lead public-facing copy with Lawrenceville, Gwinnett County and nearby metro Atlanta communities, per Gibson’s update. Retain existing North Georgia area pages as secondary resources. Confirm availability by project address. This is a service focus and provides no evidence of a Lawrenceville office or business address.
+
 ## Established project context
 Brand Haul It All; operator ALJ Management LLC; phone (678) 994-2331, tel:+16789942331; canonical https://choosehaulitall.com; reported Vercel URL https://haul-it-all.vercel.app. Based in Gainesville GA per handoff; confirm actual base before publishing address schema. Services: junk removal, dumpster rental, light demolition. Equipment: one 16-foot dump trailer used as dumpster, no roll-off fleet, no 10/15/20/30/40-yard options, no swap-outs. Do not infer cubic yards from length alone.
 
