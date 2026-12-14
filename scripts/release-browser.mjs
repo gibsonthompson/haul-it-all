@@ -114,6 +114,32 @@ try {
       }
     }
   }
+
+  const review = await desktop.newPage();
+  try {
+    await review.route("**/api/quote", (route) => route.abort());
+    for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [1440, 900]]) {
+      await review.setViewportSize({ width, height });
+      for (const [path, filename] of [["/", "home"], ["/junk-removal", "junk-removal"], ["/dumpster-rental", "dumpster-rental"]]) {
+        const response = await review.goto(new URL(path, origin).href, { waitUntil: "load" });
+        assert.equal(response.status(), 200, path);
+        await checkLayout(review, path, width);
+        const hero = review.locator("main figure img").first();
+        assert(await hero.evaluate((image) => image.complete && image.naturalWidth > 0), `${path} hero must render at ${width}px`);
+        if (width === 390 || width === 1440) {
+          await review.screenshot({
+            path: resolve(output, `${filename}-${width}.jpg`),
+            fullPage: true,
+            animations: "disabled",
+            quality: 80,
+          });
+        }
+      }
+    }
+  } finally {
+    await review.close();
+  }
+
   const landscape = await mobile.newPage();
   try {
     await landscape.setViewportSize({ width: 667, height: 375 });
