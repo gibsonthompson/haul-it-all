@@ -14,7 +14,7 @@ const crawlers = [
 const preloadedFonts = ["/fonts/anton-latin.woff2", "/fonts/hanken-grotesk-latin.woff2"];
 const rentalGuides = new Set(["/dumpster-rental-cost", "/dumpster-weight-limits", "/what-size-dumpster", "/what-can-go-in-a-dumpster"]);
 // Opening hours were confirmed by Gibson on December 14, 2026 (open 7 days, 8 AM to 8 PM), so they are allowed.
-const operationalClaims = ["address", "geo", "priceRange", "areaServed", "aggregateRating", "review"];
+const operationalClaims = ["geo", "priceRange", "areaServed", "aggregateRating", "review"];
 const normalize = (value) => value.trim().replace(/\s+/g, " ");
 const quoteDefault = (path) => {
   if (path === "/about" || path === "/service-areas") return null;

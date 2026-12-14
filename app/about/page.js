@@ -82,7 +82,7 @@ export default function AboutPage() {
                   and we&apos;ll plan around it.
                 </p>
                 <p>
-                  {site.name} is operated by {site.legalName}, and we serve homeowners,
+                  {site.listingName} is a family-owned business operated by {site.legalName}, and we serve homeowners,
                   landlords, property managers and contractors around Lawrenceville and metro Atlanta.
                 </p>
               </div>
@@ -91,12 +91,14 @@ export default function AboutPage() {
               <p className="eyebrow text-green">Company Details</p>
               <dl className="mt-4 divide-y divide-bone/15">
                 {[
-                  { k: "Brand", v: site.name },
+                  { k: "Business", v: site.listingName },
                   { k: "Operated by", v: site.legalName },
                   { k: "Phone", v: site.phone, href: site.phoneHref },
                   { k: "Service area", v: site.regionLabel },
                   { k: "Hours", v: site.hours.label },
+                  { k: "Ownership", v: "Family-Owned" },
                   { k: "Coverage", v: "Licensed & Insured" },
+                  { k: "Payment", v: "Cash, Card, Zelle & Venmo" },
                   { k: "Equipment", v: "16-Ft Big Tex Dump Trailer" },
                 ].map((r) => (
                   <div key={r.k} className="flex items-baseline justify-between gap-4 py-3">

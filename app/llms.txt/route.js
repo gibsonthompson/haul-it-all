@@ -25,7 +25,10 @@ export function GET() {
 > ${site.name} takes requests for junk removal, 16-foot dumpster trailer rental and light demolition around Lawrenceville, Gwinnett County and nearby metro Atlanta communities.
 
 ## Key facts
-- Business: ${site.name} (operated by ${site.legalName})
+- Business: ${site.listingName} (brand: ${site.name}, operated by ${site.legalName})
+- Family-owned
+- Location: ${site.address.locality}, ${site.address.region} ${site.address.postalCode}
+- Payment: ${site.payments.join(", ")}
 - Phone: ${site.phone}
 - Website: ${u}
 - Address availability: see the linked local guides and request confirmation for the project address.

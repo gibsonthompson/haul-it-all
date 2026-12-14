@@ -43,7 +43,7 @@ const guides = [
 export default function HomePage() {
   return (
     <>
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "WebSite", "@id": canonicalUrl("/#website"), name: site.name, url: canonicalUrl("/"), publisher: { "@id": ORG_ID } }} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "WebSite", "@id": canonicalUrl("/#website"), name: site.name, alternateName: site.listingName, url: canonicalUrl("/"), publisher: { "@id": ORG_ID } }} />
       <JsonLd data={faqSchema(faqs)} />
       <SiteHeader />
       <main>

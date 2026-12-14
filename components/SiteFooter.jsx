@@ -66,7 +66,7 @@ export default function SiteFooter() {
           </div>
         </div>
         <div className="mt-12 flex flex-col gap-2 border-t border-bone/15 pt-6 text-xs text-bone/50 sm:flex-row sm:items-center sm:justify-between">
-          <p>&copy; {new Date().getFullYear()} {site.legalName}. {site.name} is operated by {site.legalName}. Licensed and insured.</p>
+          <p>&copy; {new Date().getFullYear()} {site.legalName}. {site.listingName} is operated by {site.legalName}. Family-owned, licensed and insured.</p>
           <p>Request availability for your project address.</p>
         </div>
       </div>

@@ -10,6 +10,10 @@ Lead public-facing copy with Lawrenceville, Gwinnett County and nearby metro Atl
 - Licensed and insured: confirmed. Public copy and footer may say "Licensed & Insured".
 - Trailer: Big Tex 14TD (decal visible in owner photo), 16-foot bed, 83 in (6 ft 11 in) wide, 4 ft solid sides. Manufacturer lists up to 16.3 cubic yards with 4 ft sides, 15,400 lb GVWR, about 10,510 lb rated cargo for 14TD-16C4A. Sources: https://www.bigtextrailers.com/trailer/14td and the 2025 14TD spec sheet. Publish volume and dimensions only. Practical per-load weight is limited by the tow vehicle and disposal rules, so weight stays "confirmed at booking" until Gibson sets a number.
 - Photos in public/images are Gibson's own job and equipment photos.
+- Listing name: "Haul It All Junk Removal and Dumpster Rental" on Google Business Profile and Yelp. Schema name uses it (alternateName "Haul It All"); page titles keep the short brand. The quote API looks up haul_orgs by site.name, so do not change site.name.
+- Listing location: Lawrenceville, GA 30043 (no street published). Schema address uses locality, region and ZIP only.
+- Family-owned: confirmed.
+- Payment: cash, credit cards, Zelle and Venmo.
 
 ## Established project context
 Brand Haul It All; operator ALJ Management LLC; phone (678) 994-2331, tel:+16789942331; canonical https://choosehaulitall.com; reported Vercel URL https://haul-it-all.vercel.app. Based in Gainesville GA per handoff; confirm actual base before publishing address schema. Services: junk removal, dumpster rental, light demolition. Equipment: one 16-foot dump trailer used as dumpster, no roll-off fleet, no 10/15/20/30/40-yard options, no swap-outs. Do not infer cubic yards from length alone.
