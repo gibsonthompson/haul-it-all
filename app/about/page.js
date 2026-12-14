@@ -1,6 +1,7 @@
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import { PhotoGallery } from "@/components/SiteExtras";
 import Icon from "@/components/Icon";
 import { Bear } from "@/components/Brand";
 import { JsonLd, ORG_ID, breadcrumbSchema, marketingMetadata } from "@/lib/schema";
@@ -68,16 +69,17 @@ export default function AboutPage() {
         <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
           <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr]">
             <div className="max-w-2xl">
-              <p className="eyebrow text-green-deep">Who we are</p>
+              <p className="eyebrow text-green-deep">Who We Are</p>
               <h2 className="mt-3 font-display text-4xl text-ink sm:text-5xl">A Local Crew That Makes It Easy</h2>
               <div className="mt-5 space-y-4 text-base leading-relaxed text-ink-soft">
                 <p>
-                  Start with what needs to go and how it can be reached. A crew can assess carrying
-                  items out of a room or loading from a curb. If you plan to do the loading, ask about a trailer.
+                  Getting rid of junk shouldn&apos;t take a rented truck, three friends and a whole Saturday. Tell us what needs to go and we&apos;ll carry it out of the room,
+                  off the curb or out of the garage. If you&apos;d rather do the loading yourself, we&apos;ll drop off our trailer.
                 </p>
                 <p>
-                  Send photos and your city or ZIP code so we can confirm availability and scope.
-                  Mention any limits on parking, access or work dates before booking.
+                  Every job starts the same way: a few photos and your city or ZIP code. We&apos;ll confirm we can get to
+                  you and give you a straight answer on scope. Let us know about parking, access or a deadline up front
+                  and we&apos;ll plan around it.
                 </p>
                 <p>
                   {site.name} is operated by {site.legalName}, and we serve homeowners,
@@ -86,13 +88,16 @@ export default function AboutPage() {
               </div>
             </div>
             <div className="frame self-start bg-ink p-7 text-bone">
-              <p className="eyebrow text-green">Company details</p>
+              <p className="eyebrow text-green">Company Details</p>
               <dl className="mt-4 divide-y divide-bone/15">
                 {[
                   { k: "Brand", v: site.name },
                   { k: "Operated by", v: site.legalName },
                   { k: "Phone", v: site.phone, href: site.phoneHref },
                   { k: "Service area", v: site.regionLabel },
+                  { k: "Hours", v: site.hours.label },
+                  { k: "Coverage", v: "Licensed & Insured" },
+                  { k: "Equipment", v: "16-Ft Big Tex Dump Trailer" },
                 ].map((r) => (
                   <div key={r.k} className="flex items-baseline justify-between gap-4 py-3">
                     <dt className="text-xs font-bold uppercase tracking-wide text-bone/60">{r.k}</dt>
@@ -106,10 +111,12 @@ export default function AboutPage() {
           </div>
         </section>
 
+        <PhotoGallery className="border-t-0" />
+
         {/* What we do */}
         <section className="border-y-[3px] border-ink bg-green">
           <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-            <p className="eyebrow text-ink/70">What we do</p>
+            <p className="eyebrow text-ink/70">What We Do</p>
             <h2 className="mt-3 max-w-2xl font-display text-4xl text-ink sm:text-5xl">Three Ways We Clear The Way</h2>
             <div className="mt-10 grid gap-5 md:grid-cols-3">
               {services.map((s) => (
@@ -128,7 +135,7 @@ export default function AboutPage() {
 
         {/* How we work */}
         <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-          <p className="eyebrow text-green-deep">How we work</p>
+          <p className="eyebrow text-green-deep">How We Work</p>
           <h2 className="mt-3 max-w-2xl font-display text-4xl text-ink sm:text-5xl">What To Share Before Booking</h2>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {values.map((v) => (
@@ -144,7 +151,7 @@ export default function AboutPage() {
         {/* Where we work */}
         <section className="border-y-[3px] border-ink bg-ink text-bone">
           <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-            <p className="eyebrow text-green">Where we work</p>
+            <p className="eyebrow text-green">Where We Work</p>
             <h2 className="mt-3 font-display text-4xl sm:text-5xl">Lawrenceville &amp; Metro Atlanta</h2>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-bone/75">
               Start with the <Link href="/service-areas/lawrenceville" className="font-bold underline hover:text-green">Lawrenceville service guide</Link> for local pickup information. The directory also covers nearby metro Atlanta and other North Georgia communities. Share your ZIP code so we can check your address.

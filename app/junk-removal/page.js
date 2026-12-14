@@ -3,6 +3,7 @@ import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { ProjectFaq, ProjectQuote, QuoteActions, projectHeroTitle, projectLink, projectTitle, projectWidth } from "@/components/ProjectPage";
+import { LinkPills, PhotoGallery, TrustStrip } from "@/components/SiteExtras";
 import { breadcrumbSchema, faqSchema, JsonLd, marketingMetadata, serviceSchema } from "@/lib/schema";
 import { junkServices } from "@/lib/junkServicesData";
 import { junkFaqs } from "@/lib/site";
@@ -43,17 +44,18 @@ export default function JunkRemovalPage() {
           <div className={`${projectWidth} grid gap-7 py-10 md:grid-cols-[1.2fr_0.8fr] md:items-center lg:py-14`}>
             <div>
               <h1 className={projectHeroTitle}>Junk Removal In Metro Atlanta</h1>
-              <p className="mt-5 max-w-lg text-lg leading-relaxed">Get bulky items out of the house or clear enough room to use your garage again. Haul It All brings a crew to lift, load and haul away the items you identify. For Lawrenceville and nearby metro Atlanta pickups, include your ZIP code and any stairs, parking restrictions or long carries.</p>
+              <p className="mt-5 max-w-lg text-lg leading-relaxed">You shouldn&apos;t have to rent a truck and call in favors to get rid of an old couch. Point out what goes and our crew lifts it, loads it and hauls it away, from a single bulky item to a full garage. For Lawrenceville and nearby metro Atlanta pickups, send your ZIP code and let us know about stairs, tight parking or a long carry.</p>
               <QuoteActions />
+              <TrustStrip />
             </div>
             <figure className="frame relative aspect-[4/3] overflow-hidden bg-ink">
-              <Image src="/images/junk-removal-loaded-truck.jpg" alt="Furniture loaded into the back of a truck" fill priority sizes="(min-width: 768px) 42vw, 100vw" className="object-cover object-[50%_42%]" />
+              <Image src="/images/junk-haul-furniture.webp" alt="Upholstered chairs, boxes and bags loaded for junk removal" fill priority sizes="(min-width: 1152px) 430px, (min-width: 768px) 38vw, calc(100vw - 32px)" className="object-cover object-[50%_80%]" />
             </figure>
           </div>
         </section>
 
         <ProjectQuote title="Get A Quote For Your Pickup" service="Junk Removal">
-          Send an item list or photos, your ZIP code and where the items are. Mention stairs, elevators, long carry distances and anything especially heavy.
+          A list or a few phone photos is plenty. Add your ZIP code, where the items are, and a heads-up about stairs, elevators or anything really heavy.
         </ProjectQuote>
 
         <section className={`${projectWidth} py-12 sm:py-16`}>
@@ -65,9 +67,7 @@ export default function JunkRemovalPage() {
                   <h3 className="font-display text-2xl !leading-tight">{title}</h3>
                   <p className="mt-2 max-w-sm leading-relaxed text-ink-soft">{text}</p>
                 </div>
-                <ul className="grid content-start gap-x-5 gap-y-3 sm:grid-cols-2">
-                  {slugs.map((slug) => <li key={slug}><Link href={`/junk-removal/${slug}`} className={projectLink}>{junkServices[slug].name}</Link></li>)}
-                </ul>
+                <LinkPills className="content-start" links={slugs.map((slug) => ({ label: junkServices[slug].name, href: `/junk-removal/${slug}` }))} />
               </article>
             ))}
           </div>
@@ -78,15 +78,12 @@ export default function JunkRemovalPage() {
             <div>
               <h2 className={projectTitle}>How To Prepare For Pickup</h2>
               <p className="mt-4 leading-relaxed text-ink-soft">Mark anything that stays, clear a route if you can and tell us where the crew can park. Flag an appliance that is still connected or an item that might need to come apart. Leave hazardous materials out of the pickup and ask about any item you are unsure of.</p>
-              <div className="mt-4 grid gap-3">
-                <Link href="/how-to-prepare" className={projectLink}>See The Pickup Preparation Checklist</Link>
-                <Link href="/where-does-junk-go" className={projectLink}>Read About Disposal Options</Link>
-              </div>
+              <LinkPills links={[{ label: "See The Pickup Preparation Checklist", href: "/how-to-prepare" }, { label: "Read About Disposal Options", href: "/where-does-junk-go" }]} />
             </div>
             <div>
               <h2 className={projectTitle}>What Affects The Quote?</h2>
               <p className="mt-4 leading-relaxed text-ink-soft">The amount and type of material, the work to carry it out and any special handling all matter. A couch at the garage door takes different work than one down a stairwell. Share photos of the route as well as the items so the quote can reflect both.</p>
-              <Link href="/junk-removal-cost" className={`mt-4 inline-block ${projectLink}`}>Read The Junk Removal Cost Guide</Link>
+              <LinkPills links={[{ label: "Read The Junk Removal Cost Guide", href: "/junk-removal-cost" }]} />
             </div>
           </div>
         </section>
@@ -105,6 +102,8 @@ export default function JunkRemovalPage() {
           </div>
         </section>
 
+        <PhotoGallery title="Recent Junk Removal Loads" intro="Real photos from our truck and trailer. Furniture, boxes, bags and everything in between." className="border-t-0" />
+
         <section className={`${projectWidth} pt-12`}>
           <h2 className={projectTitle}>Check Pickup Availability In Your Area</h2>
           <p className="mt-4 max-w-2xl leading-relaxed text-ink-soft">
@@ -113,7 +112,10 @@ export default function JunkRemovalPage() {
         </section>
         <ProjectFaq title="Junk Removal FAQs" items={junkFaqs} />
         <section className="border-t-[3px] border-ink bg-green">
-          <div className={`${projectWidth} py-10`}><h2 className={projectTitle}>Show Us What Needs To Go</h2><QuoteActions /></div>
+          <div className={`${projectWidth} flex flex-col gap-2 py-12 md:flex-row md:items-end md:justify-between`}>
+            <div><h2 className={projectTitle}>Show Us What Needs To Go</h2><p className="mt-3 font-bold">Licensed &amp; insured. Open 7 days, 8 AM to 8 PM.</p></div>
+            <QuoteActions />
+          </div>
         </section>
       </main>
       <SiteFooter />

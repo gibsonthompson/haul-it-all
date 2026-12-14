@@ -2,6 +2,8 @@ import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { ProjectFaq, ProjectQuote, QuoteActions, projectHeroTitle, projectLink, projectTitle, projectWidth } from "@/components/ProjectPage";
+import { TrustStrip } from "@/components/SiteExtras";
+import Icon from "@/components/Icon";
 import { breadcrumbSchema, faqSchema, JsonLd, marketingMetadata, serviceSchema } from "@/lib/schema";
 import { demolitionServices } from "@/lib/site";
 
@@ -30,8 +32,9 @@ export default function DemolitionPage() {
           <div className={`${projectWidth} grid items-center gap-8 py-10 sm:py-14 md:grid-cols-[1.15fr_0.85fr]`}>
             <div className="[&_:focus-visible]:outline-green">
               <h1 className={projectHeroTitle}>Light Demolition In Metro Atlanta</h1>
-              <p className="mt-5 max-w-lg text-lg leading-relaxed text-bone/80">Make room for what comes next. If an old shed, deck or fence is still standing, send Haul It All photos so we can assess the teardown and what should be hauled away. We take requests in Lawrenceville and nearby metro Atlanta communities.</p>
+              <p className="mt-5 max-w-lg text-lg leading-relaxed text-bone/80">That old shed, sagging deck or fence that&apos;s seen better days? We&apos;ll take it down and haul every board away, so you get the space back for whatever comes next. Send Haul It All a few photos and we&apos;ll tell you what the teardown involves. We take requests in Lawrenceville and nearby metro Atlanta communities.</p>
               <QuoteActions dark />
+              <TrustStrip dark />
             </div>
             <aside className="rounded-3xl border-2 border-green bg-green p-6 text-ink sm:p-8">
               <h2 className="font-display text-3xl !leading-tight">Show Us Three Things</h2>
@@ -50,11 +53,12 @@ export default function DemolitionPage() {
 
         <section className={`${projectWidth} py-12 sm:py-16`}>
           <h2 className={projectTitle}>Sheds, Decks &amp; Fences</h2>
-          <div className="mt-6 divide-y-2 divide-line border-y-2 border-line">
-            {demolitionServices.map(({ name, blurb }) => (
-              <article key={name} className="grid gap-2 py-5 md:grid-cols-[0.7fr_1.3fr]">
-                <h3 className="font-display text-2xl !leading-tight">{name}</h3>
-                <p className="leading-relaxed text-ink-soft">{blurb}</p>
+          <div className="mt-7 grid gap-4 md:grid-cols-3">
+            {demolitionServices.map(({ name, blurb }, i) => (
+              <article key={name} className="frame bg-white p-6">
+                <span className="grid h-12 w-12 place-items-center rounded-xl border-2 border-ink bg-green"><Icon name={["shed", "deck", "fence"][i] || "wrench"} className="h-6 w-6" /></span>
+                <h3 className="mt-4 font-display text-2xl !leading-tight">{name}</h3>
+                <p className="mt-2 leading-relaxed text-ink-soft">{blurb}</p>
               </article>
             ))}
           </div>
@@ -66,7 +70,7 @@ export default function DemolitionPage() {
               <h2 className={projectTitle}>What We Need To Assess First</h2>
               <p className="mt-4 leading-relaxed">Tell us if the structure supports something else, shares a wall or sits near a utility. Ask the local building department which approvals apply at your address. Flag suspected asbestos or other hazardous materials before anyone disturbs them. Hazardous-material removal is outside this service.</p>
               <ul className="mt-4 grid gap-2">
-                <li><a className={projectLink} href="https://www.lawrencevillega.org/793/Demolition-Permit">City Of Lawrenceville Demolition Permits</a></li>
+                <li><a className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-ink bg-white px-4 py-2 text-sm font-extrabold hover:bg-ink hover:text-green" href="https://www.lawrencevillega.org/793/Demolition-Permit">City Of Lawrenceville Demolition Permits <Icon name="arrow" className="h-4 w-4" stroke={2.5} /></a></li>
               </ul>
             </div>
             <div>
@@ -83,7 +87,10 @@ export default function DemolitionPage() {
 
         <ProjectFaq title="Light Demolition FAQs" items={demoFaqs} />
         <section className="border-t-[3px] border-ink bg-green">
-          <div className={`${projectWidth} py-10`}><h2 className={projectTitle}>Send Photos Of The Structure</h2><QuoteActions /></div>
+          <div className={`${projectWidth} flex flex-col gap-2 py-12 md:flex-row md:items-end md:justify-between`}>
+            <div><h2 className={projectTitle}>Send Photos Of The Structure</h2><p className="mt-3 font-bold">Licensed &amp; insured. Open 7 days, 8 AM to 8 PM.</p></div>
+            <QuoteActions />
+          </div>
         </section>
       </main>
       <SiteFooter />

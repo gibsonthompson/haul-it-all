@@ -1,7 +1,7 @@
 // app/llms.txt/route.js
 // Plain-text business summary and public page directory.
 
-import { canonicalUrl, site, faqs, demolitionServices } from "@/lib/site";
+import { canonicalUrl, site, faqs, demolitionServices, trailer } from "@/lib/site";
 import { junkServices } from "@/lib/junkServicesData";
 import { dumpsterServices } from "@/lib/dumpsterServicesData";
 import { metroCities, northGaCities } from "@/lib/citiesData";
@@ -29,7 +29,9 @@ export function GET() {
 - Phone: ${site.phone}
 - Website: ${u}
 - Address availability: see the linked local guides and request confirmation for the project address.
-- Dumpster: one 16-foot dump trailer. Request placement, material, weight and rental terms for the project.
+- Hours: ${site.hours.label}
+- Licensed and insured
+- Dumpster: one ${trailer.model} dump trailer, ${trailer.length} long, ${trailer.width} wide, ${trailer.sides} sides, ${trailer.volume.toLowerCase()}. Weight limits depend on the material and are confirmed at booking. Request placement, material and rental terms for the project.
 - Quote: send the city or ZIP code, requested dates and the project scope at ${u}/#quote.
 
 ## Main pages

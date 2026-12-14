@@ -3,6 +3,7 @@ import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { ProjectFaq, ProjectQuote, QuoteActions, projectHeroTitle, projectLink, projectTitle, projectWidth } from "@/components/ProjectPage";
+import { LinkCards, LinkPills, PhotoGallery, StepList, TrailerSpecs, TrustStrip } from "@/components/SiteExtras";
 import { breadcrumbSchema, faqSchema, JsonLd, marketingMetadata, serviceSchema } from "@/lib/schema";
 import { dumpsterFaqs } from "@/lib/site";
 import { dumpsterServices } from "@/lib/dumpsterServicesData";
@@ -23,6 +24,11 @@ const useCases = {
   "contractor-dumpster": ["Contractor Jobs", "Share project dates, site access and the type of debris each trade will generate."],
 };
 
+const useIcons = {
+  "cleanout-dumpster": "house", "moving-dumpster": "box", "renovation-dumpster": "wrench", "roofing-dumpster": "shed",
+  "concrete-dumpster": "truck", "yard-waste-dumpster": "leaf", "contractor-dumpster": "garage",
+};
+
 export default function DumpsterRentalPage() {
   return (
     <>
@@ -34,19 +40,20 @@ export default function DumpsterRentalPage() {
         <section className={`${projectWidth} grid gap-7 py-10 md:grid-cols-2 md:items-center lg:py-14`}>
           <div>
             <h1 className={projectHeroTitle}>Dumpster Trailer Rental In Metro Atlanta</h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-soft">Haul It All delivers one 16-foot dump trailer for you to load. When you request a rental, share what you are clearing and where the trailer would go. For projects in Lawrenceville and nearby metro Atlanta communities, include the delivery ZIP code, placement photos and preferred pickup date.</p>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-soft">Need somewhere to toss debris while you work? We drop off our 16-foot Big Tex dump trailer, you fill it at your own pace, and we haul it away when you&apos;re done. It holds about 16 cubic yards and the barn doors swing open so you can walk heavy stuff right in. For projects in Lawrenceville and nearby metro Atlanta communities, send the delivery ZIP code, a photo of where it would sit and your pickup date.</p>
             <QuoteActions />
+            <TrustStrip />
           </div>
           <figure className="frame overflow-hidden bg-white">
             <div className="relative aspect-[4/3] overflow-hidden border-b-[3px] border-ink">
-              <Image src="/images/dumpster-trailer-hero.jpg" alt="Black dump trailer parked on a driveway with its hitch extending forward" fill priority sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-[50%_62%]" />
+              <Image src="/images/truck-and-dump-trailer.webp" alt="Black tandem-axle dump trailer hitched to a white pickup" fill priority sizes="(min-width: 1152px) 540px, (min-width: 768px) 48vw, calc(100vw - 32px)" className="object-cover object-[50%_61%]" />
             </div>
-            <figcaption className="px-4 py-3 text-sm font-extrabold">16-Foot Dump Trailer</figcaption>
+            <figcaption className="px-4 py-3 text-sm font-extrabold">Our 16-Foot Big Tex Dump Trailer</figcaption>
           </figure>
         </section>
 
         <ProjectQuote title="Check Trailer Fit And Availability" service="Dumpster Rental">
-          Tell us your city or ZIP code, project dates, materials and where you want the trailer placed. Include a photo of the approach and placement area if you can.
+          Tell us your city or ZIP code, your project dates, what you&apos;re throwing out and where you want the trailer. A quick photo of the driveway or drop spot helps a lot.
         </ProjectQuote>
 
         <section className="bg-green">
@@ -54,7 +61,7 @@ export default function DumpsterRentalPage() {
             <div>
               <h2 className={projectTitle}>Check Placement Before You Book</h2>
               <p className="mt-4 leading-relaxed">Trailer length is one part of the fit. Placement also needs space for the delivery vehicle to approach and for the trailer to be picked up.</p>
-              <Link href="/what-size-dumpster" className={`mt-4 inline-block ${projectLink}`}>Read The Trailer Fit Guide</Link>
+              <LinkPills links={[{ label: "Read The Trailer Fit Guide", href: "/what-size-dumpster" }]} dark />
             </div>
             <ul className="space-y-4 rounded-2xl border-[3px] border-ink bg-bone p-6">
               <li><strong>Approach:</strong> Note narrow gates, sharp turns, slopes, overhead clearance and where vehicles usually park.</li>
@@ -66,11 +73,12 @@ export default function DumpsterRentalPage() {
 
         <section className={`${projectWidth} py-12 sm:py-16`}>
           <h2 className={projectTitle}>Delivery, Loading &amp; Pickup</h2>
-          <ol className="mt-6 grid list-decimal gap-7 pl-6 marker:font-extrabold md:grid-cols-3 md:gap-10">
-            <li><h3 className="text-lg font-extrabold">Agree On The Rental</h3><p className="mt-2 text-ink-soft">Confirm placement, dates, materials, weight limits and what the quote covers.</p></li>
-            <li><h3 className="text-lg font-extrabold">Load The Approved Material</h3><p className="mt-2 text-ink-soft">Once the trailer is delivered, follow the loading instructions. Ask first if the material or amount changes.</p></li>
-            <li><h3 className="text-lg font-extrabold">Keep Pickup Access Clear</h3><p className="mt-2 text-ink-soft">Make sure vehicles and debris leave room for pickup. Get in touch before the end of the rental if plans change.</p></li>
-          </ol>
+          <StepList steps={[
+            { title: "Agree On The Rental", body: "We nail down where the trailer goes, your dates, what you're loading, the weight limit and exactly what the quote covers." },
+            { title: "Load The Approved Material", body: "Once it's dropped off, fill it up. If your materials or the amount change partway through, give us a call first." },
+            { title: "Keep Pickup Access Clear", body: "Leave room around the trailer so we can hook up and go. If your plans shift, let us know before the rental ends." },
+          ]} />
+          <TrailerSpecs className="mt-8" />
         </section>
 
         <section className="border-y-[3px] border-ink bg-white">
@@ -78,35 +86,32 @@ export default function DumpsterRentalPage() {
             <div>
               <h2 className={projectTitle}>Materials &amp; Weight</h2>
               <p className="mt-4 leading-relaxed text-ink-soft">Dense debris can reach a weight limit with space still visible. Ask before loading concrete, dirt or shingles, and keep hazardous materials out. If you are planning mixed debris, list each material so we can tell you what can go in together.</p>
-              <div className="mt-4 grid gap-3">
-                <Link className={projectLink} href="/what-can-go-in-a-dumpster">Check Materials Before Loading</Link>
-                <Link className={projectLink} href="/dumpster-weight-limits">Understand Dumpster Weight Limits</Link>
-              </div>
+              <LinkPills links={[{ label: "Check Materials Before Loading", href: "/what-can-go-in-a-dumpster" }, { label: "Understand Dumpster Weight Limits", href: "/dumpster-weight-limits" }]} />
             </div>
             <div>
               <h2 className={projectTitle}>What To Confirm In Your Quote</h2>
               <p className="mt-4 leading-relaxed text-ink-soft">Ask about delivery and pickup, the rental dates, the accepted materials and the weight limit. Get the terms for extra time or a change in materials before booking.</p>
-              <Link href="/dumpster-rental-cost" className={`mt-4 inline-block ${projectLink}`}>Read The Dumpster Rental Cost Guide</Link>
+              <LinkPills links={[{ label: "Read The Dumpster Rental Cost Guide", href: "/dumpster-rental-cost" }]} />
             </div>
           </div>
         </section>
 
         <section className={`${projectWidth} py-12 sm:py-16`}>
           <h2 className={projectTitle}>Plan For Your Type Of Project</h2>
-          <dl className="mt-6 divide-y-2 divide-line border-y-2 border-line">
-            {Object.keys(dumpsterServices).map((slug) => (
-              <div key={slug} className="grid gap-1 py-4 sm:grid-cols-[0.65fr_1.35fr] sm:gap-5">
-                <dt><Link href={`/dumpster-rental/${slug}`} className={projectLink}>{useCases[slug][0]}</Link></dt>
-                <dd className="text-ink-soft">{useCases[slug][1]}</dd>
-              </div>
-            ))}
-          </dl>
+          <LinkCards
+            className="mt-7 sm:[&>li:last-child:nth-child(odd)]:col-span-2"
+            links={Object.keys(dumpsterServices).map((slug) => ({ label: useCases[slug][0], href: `/dumpster-rental/${slug}`, text: useCases[slug][1], icon: useIcons[slug] }))}
+          />
           <p className="mt-6 text-ink-soft">See the <Link href="/service-areas/lawrenceville" className={projectLink}>Lawrenceville service guide</Link> or <Link href="/service-areas" className={projectLink}>all listed service areas</Link> before requesting delivery. If you want a crew to do the lifting, look at <Link href="/junk-removal" className={projectLink}>full-service junk removal</Link>.</p>
         </section>
 
-        <div className="border-t-[3px] border-ink bg-white"><ProjectFaq title="Dumpster Rental FAQs" items={dumpsterFaqs} /></div>
+        <PhotoGallery title="The Trailer You'll Actually Get" intro="Every photo here is our own trailer on real jobs." />
+        <ProjectFaq title="Dumpster Rental FAQs" items={dumpsterFaqs} />
         <section className="border-t-[3px] border-ink bg-green">
-          <div className={`${projectWidth} py-10`}><h2 className={projectTitle}>Tell Us What You Plan To Load</h2><QuoteActions /></div>
+          <div className={`${projectWidth} flex flex-col gap-2 py-12 md:flex-row md:items-end md:justify-between`}>
+            <div><h2 className={projectTitle}>Tell Us What You Plan To Load</h2><p className="mt-3 font-bold">Licensed &amp; insured. Open 7 days, 8 AM to 8 PM.</p></div>
+            <QuoteActions />
+          </div>
         </section>
       </main>
       <SiteFooter />

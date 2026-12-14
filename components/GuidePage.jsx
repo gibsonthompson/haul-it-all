@@ -10,6 +10,7 @@ import {
   projectTitle,
   projectWidth,
 } from "@/components/ProjectPage";
+import { TrailerSpecs } from "@/components/SiteExtras";
 import { breadcrumbSchema, faqSchema, JsonLd, marketingMetadata } from "@/lib/schema";
 
 export function guideMetadata({ title, description, path }) {
@@ -65,6 +66,7 @@ export default function GuidePage({ guide }) {
           <div>
             <h2 className={projectTitle}>{section.title}</h2>
             <p className="mt-4 max-w-md leading-relaxed text-ink-soft">{section.intro}</p>
+            {guide.specs && <TrailerSpecs narrow />}
           </div>
           <div className="divide-y-2 divide-line border-y-2 border-line">
             {section.items.map((item) => (

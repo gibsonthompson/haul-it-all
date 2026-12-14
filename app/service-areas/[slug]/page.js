@@ -11,6 +11,7 @@ import {
   projectTitle,
   projectWidth,
 } from "@/components/ProjectPage";
+import { TrustStrip } from "@/components/SiteExtras";
 import { citySlugs, getCity, metroCities } from "@/lib/citiesData";
 import { breadcrumbSchema, faqSchema, JsonLd, marketingMetadata, serviceSchema } from "@/lib/schema";
 import { canonicalUrl } from "@/lib/site";
@@ -99,6 +100,7 @@ export default async function CityPage({ params }) {
               <h1 className={projectHeroTitle}>Junk Removal &amp; Dumpster Rental In {city.name}, GA</h1>
               <p className="mt-5 max-w-xl text-lg leading-relaxed">{city.sub}</p>
               <QuoteActions />
+              <TrustStrip />
             </div>
             <aside className="frame bg-white p-5 sm:p-7" aria-labelledby="local-option">
               <h2 className="font-display text-2xl !leading-tight sm:text-3xl" id="local-option">{city.local.title}</h2>

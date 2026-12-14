@@ -19,6 +19,8 @@ const P = {
   tag: <><path d="M3 12l8-8h7v7l-8 8z" /><circle cx="15" cy="9" r="1.4" /></>,
   star: <><path d="M12 3l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.9 6.7 19.2l1-5.8L3.5 9.2l5.9-.9z" /></>,
   plus: <><path d="M12 5v14M5 12h14" /></>,
+  fence: <><path d="M5 20V7l2-2 2 2v13M15 20V7l2-2 2 2v13M3 11h18M3 16h18" /></>,
+  deck: <><path d="M3 9h18M5 9v11M19 9v11M3 13.5h18M3 18h18" /></>,
 };
 
 export default function Icon({ name, className = "h-6 w-6", stroke = 2 }) {

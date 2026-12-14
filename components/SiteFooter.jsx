@@ -7,15 +7,15 @@ import Icon from "@/components/Icon";
 
 // Linked from every page so crawlers reach the deeper service pages.
 const POPULAR = [
-  { label: "Furniture removal", href: "/junk-removal/furniture-removal" },
-  { label: "Appliance removal", href: "/junk-removal/appliance-removal" },
-  { label: "Garage cleanouts", href: "/junk-removal/garage-cleanout" },
-  { label: "Estate cleanouts", href: "/junk-removal/estate-cleanout" },
-  { label: "Hot tub removal", href: "/junk-removal/hot-tub-removal" },
-  { label: "Construction debris", href: "/junk-removal/construction-debris-removal" },
-  { label: "Renovation dumpster", href: "/dumpster-rental/renovation-dumpster" },
-  { label: "Junk removal cost", href: "/junk-removal-cost" },
-  { label: "Dumpster rental cost", href: "/dumpster-rental-cost" },
+  { label: "Furniture Removal", href: "/junk-removal/furniture-removal" },
+  { label: "Appliance Removal", href: "/junk-removal/appliance-removal" },
+  { label: "Garage Cleanouts", href: "/junk-removal/garage-cleanout" },
+  { label: "Estate Cleanouts", href: "/junk-removal/estate-cleanout" },
+  { label: "Hot Tub Removal", href: "/junk-removal/hot-tub-removal" },
+  { label: "Construction Debris", href: "/junk-removal/construction-debris-removal" },
+  { label: "Renovation Dumpster", href: "/dumpster-rental/renovation-dumpster" },
+  { label: "Junk Removal Cost", href: "/junk-removal-cost" },
+  { label: "Dumpster Rental Cost", href: "/dumpster-rental-cost" },
 ];
 
 export default function SiteFooter() {
@@ -38,6 +38,8 @@ export default function SiteFooter() {
               <a href={site.phoneHref} className="flex items-center gap-2 font-extrabold hover:text-green">
                 <Icon name="phone" className="h-4 w-4" /> {site.phone}
               </a>
+              <p className="flex items-center gap-2 text-bone/80"><Icon name="clock" className="h-4 w-4 text-green" /> {site.hours.label}</p>
+              <p className="flex items-center gap-2 text-bone/80"><Icon name="shield" className="h-4 w-4 text-green" /> Licensed &amp; Insured</p>
             </div>
           </div>
           <div>
@@ -64,7 +66,7 @@ export default function SiteFooter() {
           </div>
         </div>
         <div className="mt-12 flex flex-col gap-2 border-t border-bone/15 pt-6 text-xs text-bone/50 sm:flex-row sm:items-center sm:justify-between">
-          <p>&copy; {new Date().getFullYear()} {site.legalName}. {site.name} is operated by {site.legalName}.</p>
+          <p>&copy; {new Date().getFullYear()} {site.legalName}. {site.name} is operated by {site.legalName}. Licensed and insured.</p>
           <p>Request availability for your project address.</p>
         </div>
       </div>
