@@ -1,12 +1,11 @@
 // app/llms.txt/route.js
-// Serves https://choosehaulitall.com/llms.txt, a plain-text summary written for
-// AI assistants (ChatGPT, Claude, Perplexity, Gemini). Generated from the same
-// data files as the site, so it never drifts from what the pages say.
+// Plain-text business summary and public page directory.
 
-import { site, areas, faqs, demolitionServices } from "@/lib/site";
+import { canonicalUrl, site, faqs, demolitionServices } from "@/lib/site";
 import { junkServices } from "@/lib/junkServicesData";
 import { dumpsterServices } from "@/lib/dumpsterServicesData";
 import { cities } from "@/lib/citiesData";
+import { customerGuides } from "@/lib/guidesData";
 
 export const dynamic = "force-static";
 
@@ -16,23 +15,20 @@ export function GET() {
   const dumpster = Object.values(dumpsterServices).map((s) => `- [${s.name}](${u}/dumpster-rental/${s.slug})`).join("\n");
   const demo = demolitionServices.map((d) => `- ${d.name}: ${d.blurb}`).join("\n");
   const cityLinks = Object.values(cities).map((c) => `- [${c.name}, GA](${u}/service-areas/${c.slug})`).join("\n");
+  const guides = customerGuides.map(({ title, path }) => `- [${title}](${canonicalUrl(path)})`).join("\n");
   const faq = faqs.map((f) => `Q: ${f.q}\nA: ${f.a}`).join("\n\n");
 
   const body = `# ${site.name}
 
-> ${site.name} provides junk removal, 16 ft driveway dumpster rental, and light demolition across metro Atlanta and North Georgia. Flat upfront pricing, same-week service (often same-day), and donation-first disposal. ${site.name} is operated by ${site.legalName}.
+> ${site.name} provides junk removal, 16-foot dumpster trailer rental and light demolition in Gainesville, the Lake Lanier area and the northern Atlanta suburbs.
 
 ## Key facts
 - Business: ${site.name} (operated by ${site.legalName})
-- Phone: ${site.phone} (call or text for a free quote)
+- Phone: ${site.phone}
 - Website: ${u}
-- Hours: Monday to Saturday, 7am to 7pm
-- Service area: ${site.regionLabel}, including ${areas.join(", ")}
-- Pricing: junk removal is priced by how much space the load takes in the truck, quoted as a flat price before work starts. Dumpster rental is a flat rate including delivery, pickup, a rental window, and a tonnage allowance; any per-ton overage is stated before booking.
-- Dumpster size: one 16 ft dump trailer, placed on boards to protect the driveway.
-- Not accepted: hazardous materials such as wet paint, chemicals, asbestos, and certain fluids.
-- Disposal: loads are sorted; usable items go to local donation centers and metal and appliances go to recyclers before anything goes to the landfill. Donation receipts on request.
-- Licensed and insured.
+- Address availability: see the linked local guides and request confirmation for the project address.
+- Dumpster: one 16-foot dump trailer. Request placement, material, weight and rental terms for the project.
+- Quote: send the city or ZIP code, requested dates and the project scope at ${u}/#quote.
 
 ## Main pages
 - [Home](${u}/)
@@ -52,14 +48,7 @@ ${dumpster}
 ${demo}
 
 ## Guides
-- [Junk removal cost](${u}/junk-removal-cost)
-- [Dumpster rental cost](${u}/dumpster-rental-cost)
-- [Will a 16 ft dumpster fit my project?](${u}/what-size-dumpster)
-- [Dumpster weight limits](${u}/dumpster-weight-limits)
-- [What can go in a dumpster](${u}/what-can-go-in-a-dumpster)
-- [Junk removal vs dumpster rental](${u}/junk-removal-vs-dumpster-rental)
-- [Where does junk go](${u}/where-does-junk-go)
-- [How to prepare for pickup](${u}/how-to-prepare)
+${guides}
 
 ## Town pages
 ${cityLinks}

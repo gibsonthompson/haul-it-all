@@ -1,143 +1,112 @@
+import Image from "next/image";
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import QuoteForm from "@/components/QuoteForm";
-import Faq from "@/components/Faq";
-import ImagePlaceholder from "@/components/ImagePlaceholder";
-import Icon from "@/components/Icon";
-import { Bear } from "@/components/Brand";
-import { JsonLd, serviceSchema, breadcrumbSchema, faqSchema } from "@/lib/schema";
-import { site, dumpsterSizes, dumpsterFaqs } from "@/lib/site";
+import { ProjectFaq, ProjectQuote, QuoteActions, projectHeroTitle, projectLink, projectTitle, projectWidth } from "@/components/ProjectPage";
+import { breadcrumbSchema, faqSchema, JsonLd, marketingMetadata, serviceSchema } from "@/lib/schema";
+import { dumpsterFaqs } from "@/lib/site";
 import { dumpsterServices } from "@/lib/dumpsterServicesData";
-import CityLinks from "@/components/CityLinks";
 
-export const metadata = {
-  title: "Dumpster Rental in North Atlanta & North Georgia",
-  description:
-    "16 ft dumpster rental in Alpharetta, Roswell, Marietta, Cumming, Gainesville, and across north Atlanta. Flat rate with tonnage included, no hidden fees.",
-  alternates: { canonical: "/dumpster-rental" },
+const path = "/dumpster-rental";
+const name = "Dumpster Rental";
+const description = "Request a 16-foot dumpster trailer rental in North Georgia. Check placement, materials, weight limits and pickup terms for your project.";
+
+export const metadata = marketingMetadata({ title: "16-Foot Dumpster Trailer Rental in North Georgia", description, path });
+
+const useCases = {
+  "cleanout-dumpster": ["Home Cleanouts", "List bulky furniture and the rooms you plan to clear."],
+  "moving-dumpster": ["Moving Cleanouts", "Work back from your move-out date and list what you plan to discard."],
+  "renovation-dumpster": ["Renovations", "List the flooring, drywall, cabinets or other materials separately."],
+  "roofing-dumpster": ["Roofing", "Share the roofing material and how much you expect to tear off."],
+  "concrete-dumpster": ["Concrete & Heavy Debris", "Ask whether dense materials can be accepted before you load."],
+  "yard-waste-dumpster": ["Yard Projects", "Describe the brush, limbs or other yard material and any mixed debris."],
+  "contractor-dumpster": ["Contractor Jobs", "Share project dates, site access and the type of debris each trade will generate."],
 };
 
 export default function DumpsterRentalPage() {
-  const box = dumpsterSizes[0];
   return (
     <>
-      <JsonLd data={serviceSchema({ name: "Dumpster Rental", description: metadata.description, path: "/dumpster-rental" })} />
-      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Dumpster Rental", path: "/dumpster-rental" }])} />
+      <JsonLd data={serviceSchema({ name, description, path })} />
+      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name, path }])} />
       <JsonLd data={faqSchema(dumpsterFaqs)} />
       <SiteHeader />
       <main>
-        {/* Hero */}
-        <section className="border-b-[3px] border-ink bg-green">
-          <div className="mx-auto grid max-w-6xl items-center gap-6 px-4 pb-10 pt-8 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:pb-14 lg:pt-12">
-            <div>
-              <nav className="mb-4 flex items-center gap-2 text-xs font-bold text-ink/70">
-                <Link href="/" className="hover:text-ink">Home</Link><span>/</span><span className="text-ink">Dumpster Rental</span>
-              </nav>
-              <h1 className="font-display leading-[0.95] text-ink">
-                <span className="block text-2xl text-ink/75 sm:text-3xl">Dumpster Rental In North Atlanta</span>
-                <span className="mt-2 block text-[3rem] sm:text-6xl">A Driveway Dumpster, Dropped When You Need It.</span>
-              </h1>
-              <p className="mt-5 max-w-lg text-lg font-medium leading-relaxed text-ink/80">
-                Flat-rate pricing with the tonnage included, so you know the cost
-                before we roll up. We text before we arrive and set it on boards
-                to protect your driveway.
-              </p>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Link href="#quote" className="rounded-full border-2 border-ink bg-ink px-6 py-3.5 text-base font-extrabold text-green transition-colors hover:bg-bone hover:text-ink">Check pricing</Link>
-                <a href={site.phoneHref} className="flex items-center gap-2 rounded-full border-2 border-ink bg-bone px-6 py-3.5 text-base font-extrabold text-ink transition-colors hover:bg-ink hover:text-green">
-                  <Icon name="phone" className="h-4 w-4" /> {site.phone}
-                </a>
-              </div>
-              <div className="mt-7 flex items-center gap-2 text-sm font-bold text-ink"><Icon name="truck" className="h-4 w-4" /> Contractors: ask about job-site rentals</div>
+        <section className={`${projectWidth} grid gap-7 py-10 md:grid-cols-2 md:items-center lg:py-14`}>
+          <div>
+            <h1 className={projectHeroTitle}>Dumpster Trailer Rental In North Georgia</h1>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-soft">Haul It All delivers one 16-foot dump trailer for you to load. When you request a rental, share what you are clearing and where the trailer would go. We can discuss placement, acceptable materials and pickup for projects around Gainesville, Lake Lanier and the northern Atlanta suburbs.</p>
+            <QuoteActions />
+          </div>
+          <figure className="frame overflow-hidden bg-white">
+            <div className="relative aspect-[4/3] overflow-hidden border-b-[3px] border-ink">
+              <Image src="/images/dumpster-trailer-hero.jpg" alt="Black dump trailer parked on a driveway with its hitch extending forward" fill priority sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-[50%_62%]" />
             </div>
-            <div className="flex justify-center lg:justify-end"><Bear className="w-full max-w-sm object-contain" /></div>
+            <figcaption className="px-4 py-3 text-sm font-extrabold">16-Foot Dump Trailer</figcaption>
+          </figure>
+        </section>
+
+        <ProjectQuote title="Check Trailer Fit And Availability" service="Dumpster Rental">
+          Tell us your city or ZIP code, project dates, materials and where you want the trailer placed. Include a photo of the approach and placement area if you can.
+        </ProjectQuote>
+
+        <section className="bg-green">
+          <div className={`${projectWidth} grid gap-8 py-12 sm:py-16 md:grid-cols-[0.85fr_1.15fr]`}>
+            <div>
+              <h2 className={projectTitle}>Check Placement Before You Book</h2>
+              <p className="mt-4 leading-relaxed">Trailer length is one part of the fit. Placement also needs space for the delivery vehicle to approach and for the trailer to be picked up.</p>
+              <Link href="/what-size-dumpster" className={`mt-4 inline-block ${projectLink}`}>Read The Trailer Fit Guide</Link>
+            </div>
+            <ul className="space-y-4 rounded-2xl border-[3px] border-ink bg-bone p-6">
+              <li><strong>Approach:</strong> Note narrow gates, sharp turns, slopes, overhead clearance and where vehicles usually park.</li>
+              <li><strong>Placement:</strong> Describe the surface and show how you will reach the trailer to load it.</li>
+              <li><strong>Permission:</strong> Check with the property owner or applicable local authority before planning placement in a shared or public area.</li>
+            </ul>
           </div>
         </section>
 
-        {/* Quote */}
-        <section id="quote" className="scroll-mt-20 border-b-[3px] border-ink bg-bone">
-          <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[0.9fr_1.1fr]">
-            <div>
-              <p className="eyebrow text-green-deep">Free, no obligation</p>
-              <h2 className="mt-3 font-display text-5xl text-ink sm:text-6xl">Check Your Price In Minutes.</h2>
-              <p className="mt-4 max-w-md text-base leading-relaxed text-ink-soft">Tell us the project and we'll confirm it's a fit and price it. Flat rate, tonnage included, no surprises on pickup day.</p>
-            </div>
-            <QuoteForm defaultService="Dumpster Rental" />
-          </div>
+        <section className={`${projectWidth} py-12 sm:py-16`}>
+          <h2 className={projectTitle}>Delivery, Loading &amp; Pickup</h2>
+          <ol className="mt-6 grid list-decimal gap-7 pl-6 marker:font-extrabold md:grid-cols-3 md:gap-10">
+            <li><h3 className="text-lg font-extrabold">Agree On The Rental</h3><p className="mt-2 text-ink-soft">Confirm placement, dates, materials, weight limits and what the quote covers.</p></li>
+            <li><h3 className="text-lg font-extrabold">Load The Approved Material</h3><p className="mt-2 text-ink-soft">Once the trailer is delivered, follow the loading instructions. Ask first if the material or amount changes.</p></li>
+            <li><h3 className="text-lg font-extrabold">Keep Pickup Access Clear</h3><p className="mt-2 text-ink-soft">Make sure vehicles and debris leave room for pickup. Get in touch before the end of the rental if plans change.</p></li>
+          </ol>
         </section>
 
-        {/* One size */}
-        <section className="border-b-[3px] border-ink bg-green">
-          <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-            <p className="eyebrow text-ink/70">One size, sized right</p>
-            <h2 className="mt-3 max-w-2xl font-display text-5xl text-ink sm:text-6xl">One Trailer That Fits Most Jobs.</h2>
-            <div className="mt-10 grid items-center gap-6 frame bg-bone p-8 sm:grid-cols-[auto_1fr] sm:gap-10 sm:p-10">
-              <span className="font-display text-7xl leading-none text-ink sm:text-8xl">16<span className="ml-2 align-top text-2xl font-bold text-ink-soft">FT</span></span>
-              <div>
-                <p className="text-base leading-relaxed text-ink-soft"><span className="font-extrabold text-ink">Best for:</span> {box.best}</p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {["Driveway-friendly", "Tonnage included", "Flat rate", "Load on your time"].map((c) => (
-                    <span key={c} className="rounded-full border-2 border-ink bg-green px-3 py-1 text-xs font-bold text-ink">{c}</span>
-                  ))}
-                </div>
+        <section className="border-y-[3px] border-ink bg-white">
+          <div className={`${projectWidth} grid gap-8 py-12 md:grid-cols-2`}>
+            <div>
+              <h2 className={projectTitle}>Materials &amp; Weight</h2>
+              <p className="mt-4 leading-relaxed text-ink-soft">Dense debris can reach a weight limit with space still visible. Ask before loading concrete, dirt or shingles, and keep hazardous materials out. If you are planning mixed debris, list each material so we can tell you what can go in together.</p>
+              <div className="mt-4 grid gap-3">
+                <Link className={projectLink} href="/what-can-go-in-a-dumpster">Check Materials Before Loading</Link>
+                <Link className={projectLink} href="/dumpster-weight-limits">Understand Dumpster Weight Limits</Link>
               </div>
             </div>
-            <p className="mt-4 text-xs font-medium text-ink/70">One flat-rate box that covers the vast majority of home projects. Overweight loads are billed per ton at a rate stated up front. No surprises on pickup day.</p>
+            <div>
+              <h2 className={projectTitle}>What To Confirm In Your Quote</h2>
+              <p className="mt-4 leading-relaxed text-ink-soft">Ask about delivery and pickup, the rental dates, the accepted materials and the weight limit. Get the terms for extra time or a change in materials before booking.</p>
+              <Link href="/dumpster-rental-cost" className={`mt-4 inline-block ${projectLink}`}>Read The Dumpster Rental Cost Guide</Link>
+            </div>
           </div>
         </section>
 
-        {/* Projects */}
-        <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-          <div className="grid items-center gap-8 md:grid-cols-2">
-            <div>
-              <p className="eyebrow text-green-deep">Jobs we load out</p>
-              <h2 className="mt-3 font-display text-4xl text-ink sm:text-5xl">Dumpster Rental For Every Kind Of Project</h2>
-              <p className="mt-4 text-base leading-relaxed text-ink-soft">Cleanouts, remodels, roof tear-offs, yard work, and contractor jobs. Pick your project to see what fits, how weight works, and what to expect.</p>
-            </div>
-            <ImagePlaceholder label="16 ft dumpster on a residential driveway" icon="house" tone="green" src="/images/dumpster-rental-driveway.jpg" className="aspect-[4/3] w-full" />
-          </div>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 sm:[&>*:last-child:nth-child(odd)]:col-span-2 lg:[&>*:last-child:nth-child(odd)]:col-span-1">
-            {Object.values(dumpsterServices).map((d) => (
-              <Link key={d.slug} href={`/dumpster-rental/${d.slug}`} className="group flex flex-col rounded-2xl border-2 border-ink bg-white p-5 transition-colors hover:bg-green">
-                <h3 className="font-display text-lg tracking-tight text-ink">{d.name}</h3>
-                <p className="mt-1 flex-1 text-sm leading-relaxed text-ink-soft group-hover:text-ink/80">{d.lede.split(". ")[0]}.</p>
-                <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-extrabold text-ink">See details <Icon name="arrow" className="h-3.5 w-3.5" /></span>
-              </Link>
+        <section className={`${projectWidth} py-12 sm:py-16`}>
+          <h2 className={projectTitle}>Plan For Your Type Of Project</h2>
+          <dl className="mt-6 divide-y-2 divide-line border-y-2 border-line">
+            {Object.keys(dumpsterServices).map((slug) => (
+              <div key={slug} className="grid gap-1 py-4 sm:grid-cols-[0.65fr_1.35fr] sm:gap-5">
+                <dt><Link href={`/dumpster-rental/${slug}`} className={projectLink}>{useCases[slug][0]}</Link></dt>
+                <dd className="text-ink-soft">{useCases[slug][1]}</dd>
+              </div>
             ))}
-          </div>
+          </dl>
+          <p className="mt-6 text-ink-soft">Check <Link href="/service-areas" className={projectLink}>service areas</Link> for your project address. If you want a crew to do the lifting, look at <Link href="/junk-removal" className={projectLink}>full-service junk removal</Link>.</p>
         </section>
 
-        {/* Towns */}
-        <section className="border-t-[3px] border-ink bg-ink text-bone">
-          <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-            <p className="eyebrow text-green">Near you</p>
-            <h2 className="mt-3 font-display text-4xl sm:text-5xl">Dumpster Rental Near You</h2>
-            <p className="mt-3 max-w-2xl text-base text-bone/75">We drop dumpsters in 25 towns across the north Atlanta suburbs and North Georgia. Pick yours for local details.</p>
-            <div className="mt-8"><CityLinks label="Dumpster rental" dark /></div>
-          </div>
-        </section>
-
-        {/* FAQ */}
-        <section className="border-y-[3px] border-ink bg-bone">
-          <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-            <div className="mx-auto max-w-2xl text-center">
-              <p className="eyebrow text-green-deep">Questions</p>
-              <h2 className="mt-3 font-display text-5xl text-ink sm:text-6xl">Dumpster Questions, Answered.</h2>
-            </div>
-            <div className="mt-10"><Faq items={dumpsterFaqs} /></div>
-          </div>
-        </section>
-
-        {/* Cross-link */}
-        <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-          <div className="flex flex-col items-start justify-between gap-6 frame bg-green p-8 text-ink sm:flex-row sm:items-center">
-            <div>
-              <h3 className="font-display text-3xl">Not Sure A Dumpster Is The Move?</h3>
-              <p className="mt-2 max-w-xl text-sm font-medium leading-relaxed text-ink/80">If you'd rather a crew just haul it all off in one visit, our junk removal service might save you the driveway space.</p>
-            </div>
-            <Link href="/junk-removal" className="shrink-0 rounded-full border-2 border-ink bg-ink px-6 py-3 text-sm font-extrabold text-green transition-colors hover:bg-bone hover:text-ink">See junk removal</Link>
-          </div>
+        <div className="border-t-[3px] border-ink bg-white"><ProjectFaq title="Dumpster Rental FAQs" items={dumpsterFaqs} /></div>
+        <section className="border-t-[3px] border-ink bg-green">
+          <div className={`${projectWidth} py-10`}><h2 className={projectTitle}>Tell Us What You Plan To Load</h2><QuoteActions /></div>
         </section>
       </main>
       <SiteFooter />

@@ -1,0 +1,2 @@
+# Haul It All Codex Context Package
+Extract into a temporary folder. Open the existing local Haul It All repository in Codex. Ask Codex to import these files, merging existing AGENTS.md and docs rather than overwriting user work. Paste START_CODEX.md into the session. The package includes universal standards and project-specific requirements. No production changes are made by extracting it. Review the first milestone before continuing.

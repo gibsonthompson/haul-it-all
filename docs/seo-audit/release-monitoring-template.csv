@@ -1,0 +1,12 @@
+window_start,window_end,release_sha,platform,metric,route_group,landing_path,baseline_value,current_value,unit,evidence_link,status,notes
+,,,Vercel,HTTP 5xx rate,All,,,,percent,,Pending,
+,,,Vercel,Quote endpoint errors,Quote API,,,,count,,Pending,
+,,,Operations,Notification failures,Quote API,,,,count,,Pending,
+,,,Google Search Console,Indexed URLs,All,,,,count,,Pending,
+,,,Google Search Console,Impressions,All,,,,count,,Pending,
+,,,Google Search Console,Clicks,All,,,,count,,Pending,
+,,,Google Search Console,CTR,All,,,,percent,,Pending,
+,,,Bing Webmaster Tools,Indexed URLs,All,,,,count,,Pending,
+,,,CRM,Qualified web leads,All,,,,count,,Pending,
+,,,AI prompt panel,Citations that link to Haul It All,All,,,,count,,Pending,
+,,,AI prompt panel,Mentions of Haul It All,All,,,,count,,Pending,

@@ -1,26 +1,20 @@
-import { site } from "@/lib/site";
+import { canonicalUrl } from "@/lib/site";
 
-// Private areas stay out of search. Everything public is open to search
-// engines AND to AI answer engines (ChatGPT, Claude, Perplexity, Gemini,
-// Apple), so the business can be cited when people ask an assistant who to
-// call. A bot that matches a named group ignores the "*" group, so each named
-// group repeats the same disallow list.
-const PRIVATE = ["/admin", "/admin-setup", "/api/", "/signup"];
-
-const AI_BOTS = [
-  "GPTBot", "OAI-SearchBot", "ChatGPT-User",
-  "ClaudeBot", "Claude-SearchBot", "Claude-User",
-  "PerplexityBot", "Perplexity-User",
-  "Google-Extended", "Applebot-Extended", "Bingbot",
+const privatePaths = ["/admin", "/admin-setup", "/api$", "/api/", "/signup"];
+const searchAndRetrieval = [
+  "Googlebot", "Bingbot", "OAI-SearchBot", "Claude-SearchBot", "PerplexityBot", "Applebot",
+  "ChatGPT-User", "Claude-User", "Perplexity-User",
 ];
+// Preserve the existing public access policy for model-use controls.
+const modelUse = ["GPTBot", "ClaudeBot", "Google-Extended", "Applebot-Extended"];
 
 export default function robots() {
   return {
-    rules: [
-      { userAgent: "*", allow: "/", disallow: PRIVATE },
-      ...AI_BOTS.map((userAgent) => ({ userAgent, allow: "/", disallow: PRIVATE })),
-    ],
-    sitemap: `${site.url}/sitemap.xml`,
-    host: site.url,
+    rules: ["*", searchAndRetrieval, modelUse].map((userAgent) => ({
+      userAgent,
+      allow: "/",
+      disallow: privatePaths,
+    })),
+    sitemap: canonicalUrl("/sitemap.xml"),
   };
 }
