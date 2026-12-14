@@ -7,9 +7,9 @@ import { demolitionServices } from "@/lib/site";
 
 const path = "/demolition";
 const name = "Light Demolition";
-const description = "Request a light demolition assessment for a shed, deck or fence in North Georgia. Review site access, attachments and debris removal before work begins.";
+const description = "Request a light demolition assessment for a shed, deck or fence in Lawrenceville or nearby metro Atlanta. Share site access and attachments.";
 
-export const metadata = marketingMetadata({ title: "Light Demolition in North Georgia", description, path });
+export const metadata = marketingMetadata({ title: "Light Demolition in Metro Atlanta", description, path });
 
 const demoFaqs = [
   { q: "What kinds of demolition can I request?", a: "Ask about light teardown for sheds, decks and fences. Photos of the structure and access help us determine whether the job is within scope." },
@@ -29,8 +29,8 @@ export default function DemolitionPage() {
         <section className="bg-ink text-bone">
           <div className={`${projectWidth} grid items-center gap-8 py-10 sm:py-14 md:grid-cols-[1.15fr_0.85fr]`}>
             <div className="[&_:focus-visible]:outline-green">
-              <h1 className={projectHeroTitle}>Light Demolition In North Georgia</h1>
-              <p className="mt-5 max-w-lg text-lg leading-relaxed text-bone/80">Make room for what comes next. If an old shed, deck or fence is still standing, send Haul It All photos so we can assess the teardown and what should be hauled away. We take requests near Gainesville, Lake Lanier and the northern Atlanta suburbs.</p>
+              <h1 className={projectHeroTitle}>Light Demolition In Metro Atlanta</h1>
+              <p className="mt-5 max-w-lg text-lg leading-relaxed text-bone/80">Make room for what comes next. If an old shed, deck or fence is still standing, send Haul It All photos so we can assess the teardown and what should be hauled away. We take requests in Lawrenceville and nearby metro Atlanta communities.</p>
               <QuoteActions dark />
             </div>
             <aside className="rounded-3xl border-2 border-green bg-green p-6 text-ink sm:p-8">
@@ -66,8 +66,7 @@ export default function DemolitionPage() {
               <h2 className={projectTitle}>What We Need To Assess First</h2>
               <p className="mt-4 leading-relaxed">Tell us if the structure supports something else, shares a wall or sits near a utility. Ask the local building department which approvals apply at your address. Flag suspected asbestos or other hazardous materials before anyone disturbs them. Hazardous-material removal is outside this service.</p>
               <ul className="mt-4 grid gap-2">
-                <li><a className={projectLink} href="https://www.gainesville.org/704/Building-Permit">City Of Gainesville Building Permits</a></li>
-                <li><a className={projectLink} href="https://www.hallcounty.org/207/Building-Inspections">Hall County Building Inspections</a></li>
+                <li><a className={projectLink} href="https://www.lawrencevillega.org/793/Demolition-Permit">City Of Lawrenceville Demolition Permits</a></li>
               </ul>
             </div>
             <div>

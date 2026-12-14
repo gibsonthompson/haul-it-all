@@ -9,9 +9,9 @@ import { dumpsterServices } from "@/lib/dumpsterServicesData";
 
 const path = "/dumpster-rental";
 const name = "Dumpster Rental";
-const description = "Request a 16-foot dumpster trailer rental in North Georgia. Check placement, materials, weight limits and pickup terms for your project.";
+const description = "Request a 16-foot dumpster trailer rental in Lawrenceville or nearby metro Atlanta. Confirm placement, materials, weight limits and pickup terms.";
 
-export const metadata = marketingMetadata({ title: "16-Foot Dumpster Trailer Rental in North Georgia", description, path });
+export const metadata = marketingMetadata({ title: "16-Foot Dumpster Trailer Rental in Metro Atlanta", description, path });
 
 const useCases = {
   "cleanout-dumpster": ["Home Cleanouts", "List bulky furniture and the rooms you plan to clear."],
@@ -33,8 +33,8 @@ export default function DumpsterRentalPage() {
       <main>
         <section className={`${projectWidth} grid gap-7 py-10 md:grid-cols-2 md:items-center lg:py-14`}>
           <div>
-            <h1 className={projectHeroTitle}>Dumpster Trailer Rental In North Georgia</h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-soft">Haul It All delivers one 16-foot dump trailer for you to load. When you request a rental, share what you are clearing and where the trailer would go. We can discuss placement, acceptable materials and pickup for projects around Gainesville, Lake Lanier and the northern Atlanta suburbs.</p>
+            <h1 className={projectHeroTitle}>Dumpster Trailer Rental In Metro Atlanta</h1>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-soft">Haul It All delivers one 16-foot dump trailer for you to load. When you request a rental, share what you are clearing and where the trailer would go. For projects in Lawrenceville and nearby metro Atlanta communities, include the delivery ZIP code, placement photos and preferred pickup date.</p>
             <QuoteActions />
           </div>
           <figure className="frame overflow-hidden bg-white">
@@ -101,7 +101,7 @@ export default function DumpsterRentalPage() {
               </div>
             ))}
           </dl>
-          <p className="mt-6 text-ink-soft">Check <Link href="/service-areas" className={projectLink}>service areas</Link> for your project address. If you want a crew to do the lifting, look at <Link href="/junk-removal" className={projectLink}>full-service junk removal</Link>.</p>
+          <p className="mt-6 text-ink-soft">See the <Link href="/service-areas/lawrenceville" className={projectLink}>Lawrenceville service guide</Link> or <Link href="/service-areas" className={projectLink}>all listed service areas</Link> before requesting delivery. If you want a crew to do the lifting, look at <Link href="/junk-removal" className={projectLink}>full-service junk removal</Link>.</p>
         </section>
 
         <div className="border-t-[3px] border-ink bg-white"><ProjectFaq title="Dumpster Rental FAQs" items={dumpsterFaqs} /></div>

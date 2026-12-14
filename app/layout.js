@@ -9,7 +9,7 @@ export const metadata = {
     default: `${site.name}: Junk Removal, Dumpster Rental & Light Demolition`,
     template: `%s · ${site.name}`,
   },
-  description: "Junk removal, 16-foot dumpster trailer rental and light demolition in North Georgia and the northern Atlanta suburbs.",
+  description: "Junk removal, 16-foot dumpster trailer rental and light demolition around Lawrenceville and metro Atlanta.",
   applicationName: site.name,
 };
 

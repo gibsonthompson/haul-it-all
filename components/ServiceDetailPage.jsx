@@ -99,7 +99,7 @@ export default function ServiceDetailPage({ details, hub, rental = false }) {
             {rental ? <Preparation items={details.prep} /> : (
               <div>
                 <h2 className="font-display text-2xl !leading-tight sm:text-3xl">Check Pickup Availability</h2>
-                <p className="mt-3 leading-relaxed text-ink-soft">Haul It All takes pickup requests in Gainesville, the Lake Lanier area and the northern Atlanta suburbs. Include your city or ZIP code so we can confirm availability for your address.</p>
+                <p className="mt-3 leading-relaxed text-ink-soft">Haul It All takes pickup requests around Lawrenceville and nearby metro Atlanta communities. Include your city or ZIP code so we can confirm availability for your address.</p>
                 <Link href="/service-areas" className={`mt-3 inline-block ${projectLink}`}>See Listed Service Areas</Link>
               </div>
             )}
@@ -113,7 +113,7 @@ export default function ServiceDetailPage({ details, hub, rental = false }) {
         {rental && (
           <section className={`${projectWidth} pt-10 sm:pt-14`}>
             <h2 className="font-display text-2xl !leading-tight sm:text-3xl">Check Delivery Availability</h2>
-            <p className="mt-3 max-w-2xl leading-relaxed text-ink-soft">Haul It All takes rental requests around Gainesville and Lake Lanier and in the northern Atlanta suburbs. Tell us where you want the trailer so we can confirm delivery access and availability.</p>
+            <p className="mt-3 max-w-2xl leading-relaxed text-ink-soft">Haul It All takes rental requests around Lawrenceville and nearby metro Atlanta communities. Tell us where you want the trailer so we can confirm delivery access and availability.</p>
             <Link href="/service-areas" className={`mt-3 inline-block ${projectLink}`}>See Listed Service Areas</Link>
           </section>
         )}

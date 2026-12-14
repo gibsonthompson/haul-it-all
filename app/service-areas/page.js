@@ -10,7 +10,7 @@ const path = "/service-areas";
 
 export const metadata = marketingMetadata({
   title: "Junk Removal & Dumpster Rental Service Areas",
-  description: "Explore local junk removal and dumpster rental guides around Gainesville, Lake Lanier and the northern Atlanta suburbs. Ask about your address.",
+  description: "Explore junk removal and dumpster rental guides for Lawrenceville, nearby Gwinnett County communities and the wider metro Atlanta area.",
   path,
 });
 
@@ -44,16 +44,16 @@ export default function ServiceAreasPage() {
               </nav>
               <h1 className="mt-5 font-display text-[2.6rem] leading-[0.95] text-ink sm:text-6xl lg:text-7xl">Junk Removal &amp; Dumpster Rental Service Areas</h1>
               <p className="mt-5 max-w-2xl text-lg font-medium leading-relaxed text-ink/80">
-                Find local collection and drop-off information, compare hiring a crew with renting a trailer, and request availability for your address.
+                Start with Lawrenceville and nearby metro Atlanta communities. Find local collection and drop-off information and check availability for a pickup or trailer rental.
               </p>
             </div>
           </div>
         </section>
 
         <CityGroup
-          eyebrow="North metro Atlanta"
-          title="North Atlanta Suburbs"
-          intro="Fulton, Cobb, DeKalb, Gwinnett, and Cherokee County cities just north of Atlanta."
+          eyebrow="Metro Atlanta"
+          title="Lawrenceville & Metro Atlanta"
+          intro="Start with Lawrenceville and nearby Gwinnett communities, or choose another listed metro Atlanta city."
           list={metroCities}
         />
         <CityGroup
