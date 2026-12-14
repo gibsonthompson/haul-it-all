@@ -118,12 +118,24 @@ try {
   const review = await desktop.newPage();
   try {
     await review.route("**/api/quote", (route) => route.abort());
-    for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [1440, 900]]) {
+    for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [1024, 768], [1280, 800], [1440, 900]]) {
       await review.setViewportSize({ width, height });
       for (const [path, filename] of [["/", "home"], ["/junk-removal", "junk-removal"], ["/dumpster-rental", "dumpster-rental"]]) {
         const response = await review.goto(new URL(path, origin).href, { waitUntil: "load" });
         assert.equal(response.status(), 200, path);
         await checkLayout(review, path, width);
+        const menuButton = review.getByRole("button", { name: "Open menu" });
+        assert.equal(await menuButton.isVisible(), width < 1280, `${path} menu visibility at ${width}px`);
+        if (width >= 1280) {
+          const linkLines = await review.getByRole("navigation", { name: "Main navigation" }).getByRole("link").evaluateAll(
+            (links) => links.map((link) => {
+              const text = document.createRange();
+              text.selectNodeContents(link);
+              return text.getClientRects().length;
+            }),
+          );
+          assert(linkLines.every((lines) => lines === 1), `${path} navigation must fit on one line at ${width}px`);
+        }
         const hero = review.locator("main figure img").first();
         assert(await hero.evaluate((image) => image.complete && image.naturalWidth > 0), `${path} hero must render at ${width}px`);
         if (width === 390 || width === 1440) {
