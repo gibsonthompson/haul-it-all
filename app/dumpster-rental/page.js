@@ -39,7 +39,7 @@ export default function DumpsterRentalPage() {
           </div>
           <figure className="frame overflow-hidden bg-white">
             <div className="relative aspect-[4/3] overflow-hidden border-b-[3px] border-ink">
-              <Image src="/images/dumpster-trailer-hero.jpg" alt="Black dump trailer parked on a driveway with its hitch extending forward" fill priority sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-[50%_62%]" />
+              <Image src="/images/truck-and-dump-trailer.webp" alt="Black tandem-axle dump trailer hitched to a white pickup" fill priority sizes="(min-width: 1152px) 540px, (min-width: 768px) 48vw, calc(100vw - 32px)" className="object-cover object-[50%_61%]" />
             </div>
             <figcaption className="px-4 py-3 text-sm font-extrabold">16-Foot Dump Trailer</figcaption>
           </figure>

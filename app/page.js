@@ -30,10 +30,10 @@ export default function HomePage() {
       <SiteHeader />
       <main>
         <section className="bg-green">
-          <div className={`${projectWidth} grid items-center gap-7 py-10 md:grid-cols-[1.25fr_0.75fr] lg:py-14`}>
+          <div className={`${projectWidth} grid items-center gap-6 py-8 sm:gap-7 sm:py-10 md:grid-cols-[1.25fr_0.75fr] lg:py-14`}>
             <div>
               <h1 className={projectHeroTitle}>Junk Removal &amp; Dumpster Rental In Lawrenceville &amp; Metro Atlanta</h1>
-              <p className="mt-5 max-w-xl text-lg leading-relaxed">
+              <p className="mt-4 max-w-xl text-base leading-relaxed sm:mt-5 sm:text-lg">
                 Haul It All helps you clear out a room, make space in the garage or plan for renovation debris.
                 Request a crew for junk removal, rent a 16-foot dumpster trailer to load yourself, or ask about light demolition.
                 We take requests in Lawrenceville and nearby metro Atlanta communities. Share your ZIP code so we can confirm availability.
@@ -41,7 +41,7 @@ export default function HomePage() {
               <QuoteActions />
             </div>
             <figure className="frame relative aspect-[4/3] overflow-hidden bg-ink">
-              <Image src="/images/junk-removal-loaded-truck.jpg" alt="Truck bed loaded with furniture and other bulky items" fill priority sizes="(min-width: 768px) 42vw, 100vw" className="object-cover object-[50%_40%]" />
+              <Image src="/images/junk-haul-furniture.webp" alt="Upholstered chairs, boxes and bags loaded for junk removal" fill priority sizes="(min-width: 1152px) 430px, (min-width: 768px) 38vw, calc(100vw - 32px)" className="object-cover object-[50%_80%]" />
             </figure>
           </div>
         </section>
@@ -65,8 +65,8 @@ export default function HomePage() {
 
         <section className="border-y-[3px] border-ink bg-white">
           <div className={`${projectWidth} grid items-center gap-7 py-12 md:grid-cols-2`}>
-            <figure className="frame relative aspect-[4/3] overflow-hidden bg-ink">
-              <Image src="/images/dumpster-trailer-hero.jpg" alt="Black dump trailer on a driveway with its hitch extending forward" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-[50%_62%]" />
+            <figure className="frame relative order-last aspect-[4/3] overflow-hidden bg-ink md:order-first">
+              <Image src="/images/truck-and-dump-trailer.webp" alt="Black tandem-axle dump trailer hitched to a white pickup" fill sizes="(min-width: 1152px) 540px, (min-width: 768px) 48vw, calc(100vw - 32px)" className="object-cover object-[50%_61%]" />
             </figure>
             <div>
               <h2 className={projectTitle}>Is A 16-Foot Trailer Right For Your Project?</h2>

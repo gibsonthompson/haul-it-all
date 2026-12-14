@@ -20,7 +20,7 @@ export default function RootLayout({ children }) {
         <link rel="preload" href="/fonts/anton-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>
-      <body className="min-h-screen pb-20 lg:pb-0">
+      <body className="min-h-screen pb-[calc(5rem+env(safe-area-inset-bottom))] lg:pb-0">
         {children}
         <MobileCallBar />
       </body>

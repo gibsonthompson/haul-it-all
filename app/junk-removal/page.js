@@ -47,7 +47,7 @@ export default function JunkRemovalPage() {
               <QuoteActions />
             </div>
             <figure className="frame relative aspect-[4/3] overflow-hidden bg-ink">
-              <Image src="/images/junk-removal-loaded-truck.jpg" alt="Furniture loaded into the back of a truck" fill priority sizes="(min-width: 768px) 42vw, 100vw" className="object-cover object-[50%_42%]" />
+              <Image src="/images/junk-haul-furniture.webp" alt="Upholstered chairs, boxes and bags loaded for junk removal" fill priority sizes="(min-width: 1152px) 430px, (min-width: 768px) 38vw, calc(100vw - 32px)" className="object-cover object-[50%_80%]" />
             </figure>
           </div>
         </section>

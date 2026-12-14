@@ -114,6 +114,26 @@ try {
       }
     }
   }
+  const landscape = await mobile.newPage();
+  try {
+    await landscape.setViewportSize({ width: 667, height: 375 });
+    await landscape.goto(new URL("/", origin).href, { waitUntil: "load" });
+    const menuButton = landscape.getByRole("button", { name: "Open menu" });
+    await menuButton.click();
+    const menu = landscape.locator("#mobile-navigation");
+    await menu.waitFor({ state: "visible" });
+    const menuEnd = await menu.evaluate((element) => element.getBoundingClientRect().bottom);
+    const callBarTop = await landscape.getByRole("link", { name: "Call", exact: true }).evaluate(
+      (element) => element.getBoundingClientRect().top,
+    );
+    assert(menuEnd <= callBarTop, "The scrollable mobile menu must fit above the call bar");
+    await landscape.keyboard.press("Tab");
+    await landscape.keyboard.press("Escape");
+    await menu.waitFor({ state: "hidden" });
+    assert(await menuButton.evaluate((element) => document.activeElement === element), "Escape must restore focus to the menu button");
+  } finally {
+    await landscape.close();
+  }
   const noScript = await browser.newContext({ javaScriptEnabled: false });
   try {
     const page = await noScript.newPage();
