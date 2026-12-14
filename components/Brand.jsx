@@ -1,12 +1,12 @@
-// The dancing bear logo. Because the hero/section green matches the logo's
-// own background exactly (#7FD957), on green the square blends and the bear
+// The raccoon logo (file kept at /bear.png so existing references keep working). Because the hero/section green matches the logo's
+// own background exactly (#7FD957), on green the square blends and the raccoon
 // appears to float. On other backgrounds it reads as a green badge.
 export function Bear({ className = "", float = false }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src="/bear.png"
-      alt="Haul It All dancing bear logo"
+      alt="Haul It All raccoon logo"
       className={className}
       style={float ? { mixBlendMode: "multiply" } : undefined}
     />
