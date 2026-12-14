@@ -102,7 +102,7 @@ export default function JunkRemovalPage() {
           </div>
         </section>
 
-        <PhotoGallery title="Recent Junk Removal Loads" intro="Real photos from our truck and trailer. Furniture, boxes, bags and everything in between." className="border-t-0" />
+        <PhotoGallery exclude={["/images/junk-haul-furniture.webp"]} title="Recent Junk Removal Loads" intro="Real photos from our truck and trailer. Furniture, boxes, bags and everything in between." className="border-t-0" />
 
         <section className={`${projectWidth} pt-12`}>
           <h2 className={projectTitle}>Check Pickup Availability In Your Area</h2>

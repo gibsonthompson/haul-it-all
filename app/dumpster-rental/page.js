@@ -105,7 +105,7 @@ export default function DumpsterRentalPage() {
           <p className="mt-6 text-ink-soft">See the <Link href="/service-areas/lawrenceville" className={projectLink}>Lawrenceville service guide</Link> or <Link href="/service-areas" className={projectLink}>all listed service areas</Link> before requesting delivery. If you want a crew to do the lifting, look at <Link href="/junk-removal" className={projectLink}>full-service junk removal</Link>.</p>
         </section>
 
-        <PhotoGallery title="The Trailer You'll Actually Get" intro="Every photo here is our own trailer on real jobs." />
+        <PhotoGallery exclude={["/images/truck-and-dump-trailer.webp"]} title="The Trailer You'll Actually Get" intro="Every photo here is our own trailer on real jobs." />
         <ProjectFaq title="Dumpster Rental FAQs" items={dumpsterFaqs} />
         <section className="border-t-[3px] border-ink bg-green">
           <div className={`${projectWidth} flex flex-col gap-2 py-12 md:flex-row md:items-end md:justify-between`}>

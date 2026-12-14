@@ -122,7 +122,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <PhotoGallery intro="No stock photos here. This is our trailer, our truck and the kind of loads we haul." />
+        <PhotoGallery exclude={["/images/junk-haul-furniture.webp", "/images/truck-and-dump-trailer.webp"]} intro="No stock photos here. This is our trailer, our truck and the kind of loads we haul." />
 
         <section id="areas" className={`${projectWidth} scroll-mt-20 py-12 sm:py-16`}>
           <h2 className={projectTitle}>Lawrenceville, Gwinnett County &amp; Nearby Communities</h2>

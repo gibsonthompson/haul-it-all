@@ -74,19 +74,44 @@ export function LinkCards({ links, className = "mt-6" }) {
   );
 }
 
-// Real job photos supplied by Gibson. Eight photos keeps the grid even.
+// Real job photos supplied by Gibson. Each photo appears once in the pool.
+// Pages pass `exclude` for photos already shown elsewhere on that page, and the
+// gallery trims to an even count so every row is full (4 across or 3 across).
 const PHOTOS = [
   { src: "/images/dumpster-rental-driveway.jpg", alt: "Haul It All dump trailer parked in a home driveway", caption: "Driveway Drop-Off", pos: "50% 60%" },
   { src: "/images/dumpster-full-load.jpg", alt: "Dump trailer loaded with boxes and household junk", caption: "Household Cleanout Load", pos: "50% 50%" },
+  { before: "/images/garage-before.jpg", after: "/images/garage-after.jpg", alt: "Garage before and after a Haul It All cleanout", caption: "Garage Cleanout, Before & After" },
   { src: "/images/junk-haul-furniture.webp", alt: "Office chairs, boxes and bags loaded for junk removal", caption: "Furniture Haul-Away", pos: "50% 75%" },
   { src: "/images/dump-trailer-doors-open.jpg", alt: "Dump trailer with rear barn doors open for loading", caption: "Barn Doors For Easy Loading", pos: "50% 55%" },
-  { src: "/images/dumpster-trailer-hero.jpg", alt: "Big Tex dump trailer set up beside a house", caption: "Ready To Load", pos: "50% 60%" },
   { src: "/images/dump-trailer-empty-driveway.jpg", alt: "Empty dump trailer bed with steel floor", caption: "Clean, Empty Bed", pos: "50% 50%" },
-  { src: "/images/truck-and-dump-trailer.webp", alt: "Black tandem-axle dump trailer hitched to a white pickup", caption: "Our Truck And Trailer", pos: "50% 60%" },
-  { src: "/images/dumpster-trailer-profile.jpg", alt: "Side view of the 16-foot dump trailer with 4-foot sides", caption: "16 Feet, 4-Foot Sides", pos: "50% 60%" },
+  { src: "/images/truck-and-dump-trailer.webp", alt: "Black tandem-axle dump trailer hitched to a white pickup", caption: "Our Truck And 16-Foot Trailer", pos: "50% 60%" },
+  { src: "/images/dumpster-trailer-hero.jpg", alt: "Big Tex 14TD dump trailer set up beside a house", caption: "Big Tex 14TD, Ready To Load", pos: "50% 60%" },
 ];
 
-export function PhotoGallery({ title = "Photos From Real Jobs", intro, className = "" }) {
+function Tile({ photo }) {
+  if (photo.before) {
+    return (
+      <div className="relative grid aspect-[4/5] grid-cols-2 gap-0.5 bg-ink">
+        {[["Before", photo.before], ["After", photo.after]].map(([label, src]) => (
+          <div key={label} className="relative">
+            <Image src={src} alt={`${photo.alt}: ${label.toLowerCase()}`} fill sizes="(min-width: 768px) 140px, 23vw" className="object-cover object-[50%_35%]" />
+            <span className="absolute left-1.5 top-1.5 rounded-full bg-ink px-2 py-0.5 text-[10px] font-extrabold text-green sm:text-xs">{label}</span>
+          </div>
+        ))}
+      </div>
+    );
+  }
+  return (
+    <div className="relative aspect-[4/5]">
+      <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 768px) 270px, 45vw" className="object-cover" style={{ objectPosition: photo.pos }} />
+    </div>
+  );
+}
+
+export function PhotoGallery({ title = "Photos From Real Jobs", intro, className = "", exclude = [] }) {
+  let photos = PHOTOS.filter((p) => !exclude.includes(p.src));
+  if (photos.length % 2) photos = photos.slice(0, -1);
+  const cols = photos.length % 4 === 0 ? "md:grid-cols-4" : "md:grid-cols-3";
   return (
     <section className={`border-y-[3px] border-ink bg-white ${className}`}>
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
@@ -97,14 +122,12 @@ export function PhotoGallery({ title = "Photos From Real Jobs", intro, className
           </div>
           {intro && <p className="max-w-md leading-relaxed text-ink-soft">{intro}</p>}
         </div>
-        <ul className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4">
-          {PHOTOS.map(({ src, alt, caption, pos }) => (
-            <li key={src}>
+        <ul className={`mt-8 grid grid-cols-2 gap-3 ${cols}`}>
+          {photos.map((photo) => (
+            <li key={photo.src || photo.before}>
               <figure className="overflow-hidden rounded-2xl border-2 border-ink bg-ink">
-                <div className="relative aspect-[4/5]">
-                  <Image src={src} alt={alt} fill sizes="(min-width: 768px) 270px, 45vw" className="object-cover" style={{ objectPosition: pos }} />
-                </div>
-                <figcaption className="bg-bone px-3 py-2 text-xs font-extrabold sm:text-sm">{caption}</figcaption>
+                <Tile photo={photo} />
+                <figcaption className="bg-bone px-3 py-2 text-xs font-extrabold sm:text-sm">{photo.caption}</figcaption>
               </figure>
             </li>
           ))}
