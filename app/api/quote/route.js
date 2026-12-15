@@ -16,6 +16,12 @@ const BUCKET = 'haul-lead-photos'
 const MAX_PHOTOS = 6
 const MAX_BYTES = 8 * 1024 * 1024
 
+// +16789942331 -> (678) 994-2331
+const formatPhone = (e164) => {
+  const d = String(e164 || '').replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '')
+  return d.length === 10 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : e164
+}
+
 const clean = (v, max = 500) => String(v ?? '').trim().slice(0, max)
 
 async function resolveOrgId(db) {
@@ -105,14 +111,12 @@ export async function POST(req) {
     const { data: recips } = await q
     to = (recips || []).map((r) => r.phone).filter(Boolean)
     if (!to.length && process.env.HAUL_ALERT_TO) to = [process.env.HAUL_ALERT_TO]
-    const text = [
-      `New ${service_type} lead: ${name}`,
-      phone,
-      location && `Area: ${location}`,
-      details && `"${details.slice(0, 160)}"`,
-      urls.length && `${urls.length} photo${urls.length > 1 ? 's' : ''}`,
-      `${site.url}/admin/leads/${lead.id}`,
-    ].filter(Boolean).join('\n')
+    // Haul It All branded alert. Photo links open the photos directly.
+    const lines = [`Haul It All: New ${service_type} Lead`, '', name, formatPhone(phone)]
+    if (location) lines.push(`Area: ${location}`)
+    if (details) lines.push(`"${details.slice(0, 160)}"`)
+    if (urls.length) lines.push('', urls.length > 1 ? 'Photos:' : 'Photo:', ...urls)
+    const text = lines.join('\n')
     await Promise.all(to.map((n) => sendSMS(n, text)))
   } catch (e) {
     console.error('alert failed', e?.message)
