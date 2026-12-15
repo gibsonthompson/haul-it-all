@@ -115,7 +115,9 @@ export async function POST(req) {
     const lines = [`Haul It All: New ${service_type} Lead`, '', name, formatPhone(phone)]
     if (location) lines.push(`Area: ${location}`)
     if (details) lines.push(`"${details.slice(0, 160)}"`)
-    if (urls.length) lines.push('', urls.length > 1 ? 'Photos:' : 'Photo:', ...urls)
+    // Branded links (served by app/p/[lead]/[n]) so the text shows choosehaulitall.com
+    const photoLinks = urls.map((_, i) => `${site.url}/p/${lead.id}/${i + 1}`)
+    if (photoLinks.length) lines.push('', photoLinks.length > 1 ? 'Photos:' : 'Photo:', ...photoLinks)
     const text = lines.join('\n')
     await Promise.all(to.map((n) => sendSMS(n, text)))
   } catch (e) {

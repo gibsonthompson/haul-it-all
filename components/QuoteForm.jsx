@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { site } from "@/lib/site";
+import { site, areas } from "@/lib/site";
 import Icon from "@/components/Icon";
 
 // value = what the admin pipeline stores (lib/pipeline.js SERVICE_OPTIONS)
@@ -12,6 +12,9 @@ const SERVICES = [
   { value: "Demolition", label: "Demolition" },
   { value: "Not Sure", label: "Not Sure Yet" },
 ];
+
+const CITY_OPTIONS = [...areas].sort((a, b) => a.localeCompare(b));
+const OTHER = "Other";
 
 const MAX_PHOTOS = 6;
 const BODY_BUDGET = 4 * 1024 * 1024; // Vercel caps request bodies near 4.5 MB
@@ -37,6 +40,8 @@ async function shrink(file) {
 export default function QuoteForm({ defaultService = "Junk Removal" }) {
   const pathname = usePathname();
   const [form, setForm] = useState({ name: "", phone: "", location: "", service: defaultService, details: "", company: "" });
+  const [city, setCity] = useState(""); // a listed city, OTHER, or "" (none picked)
+  const [otherLocation, setOtherLocation] = useState("");
   const [photos, setPhotos] = useState([]);
   const [status, setStatus] = useState("idle");
   const [error, setError] = useState("");
@@ -50,7 +55,8 @@ export default function QuoteForm({ defaultService = "Junk Removal" }) {
     setError("");
     try {
       const fd = new FormData();
-      for (const k of ["name", "phone", "location", "service", "details", "company"]) fd.append(k, form[k]);
+      for (const k of ["name", "phone", "service", "details", "company"]) fd.append(k, form[k]);
+      fd.append("location", city === OTHER ? otherLocation.trim() : city);
       fd.append("page", pathname || "/");
       let used = 0;
       for (const p of photos.slice(0, MAX_PHOTOS)) {
@@ -98,9 +104,19 @@ export default function QuoteForm({ defaultService = "Junk Removal" }) {
       </div>
 
       <div className="mt-3.5">
-        <Field label="City or zip">
-          <input value={form.location} onChange={set("location")} placeholder="Alpharetta or 30009" className={inputCls} style={{ fontSize: 16 }} />
-        </Field>
+        <span className="mb-1.5 block text-xs font-extrabold uppercase tracking-wide text-ink-soft">City</span>
+        <CityPicker value={city} onChange={setCity} />
+        {city === OTHER && (
+          <input
+            value={otherLocation}
+            onChange={(e) => setOtherLocation(e.target.value)}
+            aria-label="Your city or zip"
+            placeholder="Your city or zip"
+            autoFocus
+            className={`${inputCls} mt-2`}
+            style={{ fontSize: 16 }}
+          />
+        )}
       </div>
 
       <fieldset className="mt-3.5">
@@ -172,5 +188,103 @@ function Field({ label, required, children }) {
       </span>
       {children}
     </label>
+  );
+}
+
+// Custom city dropdown (no native select). Type to filter, arrow keys and
+// Enter to pick, Escape or a click outside to close. "Other" is always last.
+function CityPicker({ value, onChange }) {
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [active, setActive] = useState(0);
+  const wrap = useRef(null);
+  const listRef = useRef(null);
+
+  const q = query.trim().toLowerCase();
+  const options = [...CITY_OPTIONS.filter((c) => !q || c.toLowerCase().includes(q)), OTHER];
+
+  useEffect(() => {
+    if (!open) return;
+    const close = (e) => { if (wrap.current && !wrap.current.contains(e.target)) setOpen(false); };
+    document.addEventListener("pointerdown", close);
+    return () => document.removeEventListener("pointerdown", close);
+  }, [open]);
+
+  useEffect(() => {
+    listRef.current?.querySelector(`[data-i="${active}"]`)?.scrollIntoView({ block: "nearest" });
+  }, [active, open]);
+
+  function pick(c) {
+    onChange(c);
+    setQuery("");
+    setOpen(false);
+  }
+
+  function onKey(e) {
+    if (e.key === "ArrowDown") { e.preventDefault(); if (!open) setOpen(true); else setActive((a) => Math.min(a + 1, options.length - 1)); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); setActive((a) => Math.max(a - 1, 0)); }
+    else if (e.key === "Enter" && open) { e.preventDefault(); pick(options[active]); }
+    else if (e.key === "Escape") { setOpen(false); setQuery(""); }
+  }
+
+  return (
+    <div ref={wrap} className="relative">
+      <div className={`flex items-center rounded-xl border-2 bg-white transition-colors focus-within:border-ink ${open ? "border-ink" : "border-ink/25"}`}>
+        <svg viewBox="0 0 24 24" className="ml-3 h-4 w-4 shrink-0 text-green-deep" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" strokeLinejoin="round" /><circle cx="12" cy="9.5" r="2.5" /></svg>
+        <input
+          role="combobox"
+          aria-expanded={open}
+          aria-controls="city-options"
+          aria-label="City"
+          value={open ? query : value}
+          onChange={(e) => { setQuery(e.target.value); setActive(0); setOpen(true); }}
+          onFocus={() => { setOpen(true); setActive(0); }}
+          onClick={() => setOpen(true)}
+          onKeyDown={onKey}
+          placeholder={value || "Choose Your City"}
+          autoComplete="off"
+          className="w-full bg-transparent px-2.5 py-2.5 text-sm text-ink outline-none focus-visible:outline-none placeholder:text-ink-soft"
+          style={{ fontSize: 16, outline: "none" }}
+        />
+        <button
+          type="button"
+          tabIndex={-1}
+          aria-label={open ? "Close city list" : "Open city list"}
+          onClick={() => setOpen((o) => !o)}
+          className="px-3 py-2.5 text-ink"
+        >
+          <svg viewBox="0 0 20 20" className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 8l5 5 5-5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </button>
+      </div>
+      {open && (
+        <ul
+          id="city-options"
+          ref={listRef}
+          role="listbox"
+          className="absolute left-0 right-0 z-30 mt-1.5 max-h-60 overflow-auto rounded-xl border-2 border-ink bg-white p-1 shadow-[4px_4px_0_0_var(--color-ink)]"
+        >
+          {options.map((c, i) => {
+            const selected = c === value;
+            return (
+              <li
+                key={c}
+                data-i={i}
+                role="option"
+                aria-selected={selected}
+                onPointerDown={(e) => e.preventDefault()}
+                onClick={() => pick(c)}
+                onMouseEnter={() => setActive(i)}
+                className={`flex cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-sm font-bold ${
+                  i === active ? "bg-green text-ink" : "text-ink"
+                } ${c === OTHER ? "mt-1 border-t-2 border-ink/10 pt-2.5" : ""}`}
+              >
+                {c === OTHER ? "Other (Type Your City Or Zip)" : c}
+                {selected && <Icon name="check" className="h-4 w-4" stroke={3} />}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
   );
 }

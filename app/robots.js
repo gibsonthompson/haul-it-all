@@ -1,6 +1,6 @@
 import { canonicalUrl } from "@/lib/site";
 
-const privatePaths = ["/admin", "/admin-setup", "/api$", "/api/", "/signup"];
+const privatePaths = ["/admin", "/admin-setup", "/api$", "/api/", "/signup", "/p/"];
 const searchAndRetrieval = [
   "Googlebot", "Bingbot", "OAI-SearchBot", "Claude-SearchBot", "PerplexityBot", "Applebot",
   "ChatGPT-User", "Claude-User", "Perplexity-User",
